@@ -1726,7 +1726,7 @@ window.NileTrailsAdmin = (() => {
     `;
   }
 
-  function openFaqDrawer(st, idx, containerSelector, defaultScope = 'all') {
+  function openFaqDrawer(st, idx, containerSelector, defaultScope = null) {
     const isNew = idx === null || idx === undefined;
     const beforeSnap = captureSnapshot();
     const item = isNew
@@ -1734,15 +1734,25 @@ window.NileTrailsAdmin = (() => {
       : st.faqs[idx];
     if (!item) return;
 
+    const forkToPageScope = !isNew && defaultScope && defaultScope !== 'all' && item.scope !== defaultScope;
+    const preferredScope = forkToPageScope ? defaultScope : (item.scope || defaultScope || 'all');
+    const hasCustomScopeOpt = Boolean(preferredScope && !FAQ_SCOPES.some(([code]) => code === preferredScope));
+    const scopeOptionsHtml = [
+      hasCustomScopeOpt
+        ? `<option value="${esc(preferredScope)}" selected>${forkToPageScope ? `هذه الصفحة فقط (${esc(preferredScope)}) — نسخة مخصصة دون التأثير على باقي الصفحات` : `هذه الصفحة فقط (${esc(preferredScope)})`}</option>`
+        : '',
+      ...FAQ_SCOPES.map(([code, lbl]) => `<option value="${code}" ${preferredScope === code ? 'selected' : ''}>${esc(lbl)}</option>`)
+    ].join('');
+
     openSlideDrawer({
-      title: isNew ? 'إضافة سؤال شائع جديد' : 'تعديل السؤال والإجابة',
-      subtitle: 'يظهر تلقائياً في أسفل صفحات الموقع',
+      title: isNew ? 'إضافة سؤال شائع جديد' : (forkToPageScope ? 'تخصيص السؤال لهذه الصفحة فقط' : 'تعديل السؤال والإجابة'),
+      subtitle: forkToPageScope ? `لن يتأثر باقي الموقع — الحفظ سيتم لصفحة: ${defaultScope}` : 'يظهر تلقائياً في أسفل صفحات الموقع',
       bodyHtml: `
         <form id="adm-faq-drawer-form" class="adm-drawer-form">
           <div class="adm-form-grid">
             <label class="full-col">نطاق الظهور (الصفحة المستهدفة)
               <select name="scope">
-                ${FAQ_SCOPES.map(([code, lbl]) => `<option value="${code}" ${item.scope === code ? 'selected' : ''}>${esc(lbl)}</option>`).join('')}
+                ${scopeOptionsHtml}
               </select>
             </label>
             <label class="full-col">نص السؤال (English or Arabic) *
@@ -1767,18 +1777,20 @@ window.NileTrailsAdmin = (() => {
         $('#adm-faq-drawer-form', dlg)?.addEventListener('submit', async (e) => {
           e.preventDefault();
           const fd = new FormData(e.target);
+          const nextScope = String(fd.get('scope') || 'all');
+          const createCustomCopy = forkToPageScope && nextScope === defaultScope;
           const updated = {
-            id: item.id,
-            scope: fd.get('scope') || 'all',
+            id: createCustomCopy ? ('faq-' + Date.now()) : item.id,
+            scope: nextScope,
             question: fd.get('question'),
             answer: fd.get('answer'),
             enabled: fd.get('enabled') === 'on'
           };
           if (!Array.isArray(st.faqs)) st.faqs = [];
-          if (isNew) st.faqs.unshift(updated);
+          if (isNew || createCustomCopy) st.faqs.unshift(updated);
           else st.faqs[idx] = updated;
           dlg.close();
-          await saveAndRefresh(containerSelector, isNew ? 'تم إضافة السؤال بنجاح' : 'تم حفظ تعديل السؤال', beforeSnap);
+          await saveAndRefresh(containerSelector, createCustomCopy ? 'تم حفظ نسخة مخصصة لهذه الصفحة فقط ✓' : (isNew ? 'تم إضافة السؤال بنجاح' : 'تم حفظ تعديل السؤال'), beforeSnap);
         });
       }
     });
@@ -2439,7 +2451,8 @@ window.NileTrailsAdmin = (() => {
       if (idx >= 0) return openAddonDrawer(st, idx, targetCb);
     }
     if (targetId.startsWith('faq:')) {
-      const [, idOrNew, scope = 'all'] = targetId.split(':');
+      const [, idOrNew, ...scopeParts] = targetId.split(':');
+      const scope = scopeParts.join(':') || 'all';
       if (idOrNew === 'new') return openFaqDrawer(st, null, targetCb, scope);
       const idx = (st.faqs || []).findIndex(x => x.id === idOrNew);
       return openFaqDrawer(st, idx >= 0 ? idx : null, targetCb, scope);
@@ -2453,7 +2466,8 @@ window.NileTrailsAdmin = (() => {
       return openCustomPageDrawer(st, targetId.slice(5), targetCb);
     }
     if (targetId.startsWith('create:')) {
-      const [, kind, arg = ''] = targetId.split(':');
+      const [, kind, ...argParts] = targetId.split(':');
+      const arg = argParts.join(':') || '';
       if (kind === 'cruise' || kind === 'dahabiya') {
         const obj = buildDefaultVessel(kind === 'dahabiya');
         const list = kind === 'dahabiya' ? (st.dahabiyas = st.dahabiyas || []) : (st.cruises = st.cruises || []);

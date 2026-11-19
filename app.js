@@ -78,6 +78,38 @@
     return !isPreviewFrame() && isAdminAuthed() && Boolean(window.NileTrailsAdmin?.isEditMode?.());
   }
 
+  function getCurrentRouteScope(rawHash = location.hash) {
+    const cleanHash = String(rawHash || '').replace(/^#\/?/, '');
+    const qIdx = cleanHash.indexOf('?');
+    const pathPart = (qIdx >= 0 ? cleanHash.slice(0, qIdx) : cleanHash).replace(/^\/+|\/+$/g, '') || 'home';
+    if (qIdx < 0) return pathPart;
+    const qs = new URLSearchParams(cleanHash.slice(qIdx + 1));
+    const kept = [];
+    const cat = qs.get('category')?.trim().toLowerCase();
+    if (cat) kept.push(['category', cat]);
+    const prog = qs.get('program')?.trim();
+    if (prog) {
+      const seg = pathPart.split('/');
+      if ((seg[0] === 'nile-cruises' || seg[0] === 'dahabiyas') && seg[1]) {
+        const st = CMS.getState();
+        const arr = seg[0] === 'nile-cruises' ? (st.cruises || []) : (st.dahabiyas || []);
+        const vessel = arr.find(v => v.slug === seg[1]);
+        const defSlug = vessel?.programs?.[0]?.slug;
+        const defId = vessel?.programs?.[0]?.id;
+        if (prog !== defSlug && prog !== defId) kept.push(['program', prog]);
+      } else {
+        kept.push(['program', prog]);
+      }
+    }
+    const nights = qs.get('nights')?.trim();
+    if (nights && (pathPart === 'nile-cruises' || pathPart === 'dahabiyas')) {
+      kept.push(['nights', nights]);
+    }
+    if (!kept.length) return pathPart;
+    kept.sort((a, b) => a[0].localeCompare(b[0]));
+    return `${pathPart}?${new URLSearchParams(kept).toString()}`;
+  }
+
   function buildWhatsAppUrl(text = '') {
     const s = CMS.getState()?.settings || {};
     const digits = String(s.whatsapp || s.contactPhone || '').replace(/[^\d]/g, '');
@@ -357,7 +389,7 @@
     const priUrl = s.headerPrimaryUrl || 'plan-your-journey';
 
     const deletedList = Array.isArray(st.deletedElementTypes) ? st.deletedElementTypes : [];
-    const curScopeNorm = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/^\/+|\/+$/g, '') || 'home';
+    const curScopeNorm = getCurrentRouteScope();
 
     return `<header class="site-header ${live ? 'is-live-edit' : ''}">
       ${live ? `
@@ -411,7 +443,7 @@
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:dahabiya">⛵ إضافة ذهبية جديدة</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:sight">🏛 إضافة مزار سياحي جديد</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:addon">✨ إضافة Add-on / برنامج ملحق</button>
-                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:faq:all">❓ إضافة سؤال شائع (FAQ)</button>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:faq:${esc(curScopeNorm)}">❓ إضافة سؤال شائع لهذه الصفحة (FAQ)</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page">📄 إنشاء صفحة مخصصة جديدة</button>
               </div>
             </div>
@@ -588,30 +620,31 @@
     const cur = st.settings?.currencySymbol || '$';
     const showAddToggle = Boolean(opts.showAddToggle);
     const eager = Boolean(opts.eager);
+    const pageScoped = Boolean(opts.pageScoped);
     const seeMoreUrl = `beyond-the-nile/nubian-and-the-nile/${place.slug}`;
-    const imgPath = place.id ? `sightseeingPlaces[id=${place.id}].image` : '';
+    const imgPath = (!pageScoped && place.id) ? `sightseeingPlaces[id=${place.id}].image` : '';
 
     return `
-      <article class="sight-place-card" data-location="${esc(place.location)}"${liveListAttr('sightseeingPlaces', 'id:' + place.id, 'مزار سياحي', { preview: place.title })}>
+      <article class="sight-place-card" data-location="${esc(place.location)}"${!pageScoped ? liveListAttr('sightseeingPlaces', 'id:' + place.id, 'مزار سياحي', { preview: place.title }) : ''}>
         <div class="spc-photo">
           <a href="${p(seeMoreUrl)}">
             ${photo(place.image, place.title, '', eager, imgPath)}
           </a>
-          <span class="spc-loc-badge">📍 <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].location`)}>${esc(place.location)}</nt-tx></span>
-          ${place.duration ? `<span class="spc-dur-badge">⏱ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].duration`)}>${esc(place.duration)}</nt-tx></span>` : ''}
-          ${liveCardCtrl('sight:' + place.id, 'تعديل المزار')}
+          <span class="spc-loc-badge">📍 <nt-tx${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].location`) : ''}>${esc(place.location)}</nt-tx></span>
+          ${place.duration ? `<span class="spc-dur-badge">⏱ <nt-tx${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].duration`) : ''}>${esc(place.duration)}</nt-tx></span>` : ''}
+          ${!pageScoped ? liveCardCtrl('sight:' + place.id, 'تعديل المزار') : ''}
         </div>
         <div class="spc-body">
           <div class="spc-guide-tag">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
             <span>Sightseeing with Private Egyptologist Tour Guide</span>
           </div>
-          <h3><a href="${p(seeMoreUrl)}"${liveTextAttr(`sightseeingPlaces[id=${place.id}].title`)}>${esc(place.title)}</a></h3>
-          <p class="spc-desc"${liveTextAttr(`sightseeingPlaces[id=${place.id}].shortDesc`)}>${esc(place.shortDesc || place.highlights)}</p>
+          <h3><a href="${p(seeMoreUrl)}"${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].title`) : ''}>${esc(place.title)}</a></h3>
+          <p class="spc-desc"${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].shortDesc`) : ''}>${esc(place.shortDesc || place.highlights)}</p>
           <div class="spc-price-row">
             <div class="spc-price-box">
               <small>GUIDED TOUR PRICE</small>
-              <strong>${cur}${place.price} <span>/ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`)}>${esc(place.priceUnit || 'person')}</nt-tx></span></strong>
+              <strong>${cur}${place.price} <span>/ <nt-tx${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`) : ''}>${esc(place.priceUnit || 'person')}</nt-tx></span></strong>
             </div>
             <div class="spc-actions">
               <a href="${p(seeMoreUrl)}" class="spc-see-more-btn">See More <span>↗</span></a>
@@ -630,9 +663,10 @@
     `;
   }
 
-  function miniCard(item, kind, eager = false) {
+  function miniCard(item, kind, eager = false, opts = {}) {
     const st = CMS.getState();
     const cur = st.settings?.currencySymbol || '$';
+    const pageScoped = Boolean(opts.pageScoped);
     const isJ = kind === 'journey';
     const isPage = kind === 'custom-page';
     const slug = isPage ? 'page/' + item.slug : isJ ? 'journeys/' + item.slug : kind === 'destination' ? 'beyond-the-nile/' + item.slug : kind === 'story' ? 'nile-stories/' + item.slug : kind === 'dahabiya' ? 'dahabiyas/' + item.slug : 'nile-cruises/' + item.slug;
@@ -644,20 +678,20 @@
     const collKey = kind === 'cruise' ? 'cruises' : kind === 'dahabiya' ? 'dahabiyas' : isPage ? 'customPages' : isJ ? 'journeys' : kind === 'destination' ? 'destinations' : 'stories';
     const cardTarget = (kind === 'cruise' || kind === 'dahabiya') ? `vessel:${item.id}` : isPage ? `page:${item.id}` : `collection:${collKey}:${item.id || item.slug}`;
     const cardKindMap = { cruise: 'نايل كروز', dahabiya: 'ذهبية شراعية', journey: 'رحلة متكاملة', destination: 'وجهة سياحية', story: 'مقال نيلي', 'custom-page': 'صفحة مخصصة' };
-    const titlePath = item.id ? `${collKey}[id=${item.id}].${isPage || kind === 'cruise' || kind === 'dahabiya' || kind === 'story' ? 'title' : 'name'}` : '';
-    const subPath = item.id ? `${collKey}[id=${item.id}].${isPage ? 'heroSub' : 'sub'}` : '';
-    const mediaPath = item.id ? `${collKey}[id=${item.id}].${isPage ? 'heroImage' : 'image'}` : '';
+    const titlePath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage || kind === 'cruise' || kind === 'dahabiya' || kind === 'story' ? 'title' : 'name'}` : '';
+    const subPath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage ? 'heroSub' : 'sub'}` : '';
+    const mediaPath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage ? 'heroImage' : 'image'}` : '';
 
-    return `<article class="collection-card"${liveListAttr(collKey, 'id:' + (item.id || item.slug), cardKindMap[kind] || 'بطاقة', { preview: name })}>
+    return `<article class="collection-card"${!pageScoped ? liveListAttr(collKey, 'id:' + (item.id || item.slug), cardKindMap[kind] || 'بطاقة', { preview: name }) : ''}>
       <a class="card-photo" href="${p(slug)}">
         ${photo(item.image || item.heroImage, name, '', eager, mediaPath)}
         ${progsCount > 0 ? `<span class="card-prog-badge">${progsCount} Programs (3N · 4N · 7N)</span>` : ''}
         <span class="card-hover">View itinerary, facilities & book ↗</span>
-        ${liveCardCtrl(cardTarget, isPage ? 'تعديل الصفحة' : 'تعديل')}
+        ${!pageScoped ? liveCardCtrl(cardTarget, isPage ? 'تعديل الصفحة' : 'تعديل') : ''}
       </a>
       <div class="card-content">
         <div class="card-topline">
-          <span${item.id && item.tag ? liveTextAttr(`${collKey}[id=${item.id}].tag`) : ''}>${esc(item.tag || item.homeCardTag || meta)}</span>
+          <span${!pageScoped && item.id && item.tag ? liveTextAttr(`${collKey}[id=${item.id}].tag`) : ''}>${esc(item.tag || item.homeCardTag || meta)}</span>
           ${!isJ && kind !== 'destination' && kind !== 'story' && !isPage ? bookmark(item.slug) : ''}
         </div>
         <a href="${p(slug)}"><h3${liveTextAttr(titlePath)}>${esc(name)}</h3></a>
@@ -668,7 +702,7 @@
           <div class="card-programs-preview">
             <small>AVAILABLE SAILING PROGRAMS:</small>
             <ul>
-              ${item.programs.slice(0, 3).map(pr => `<li><a href="${p(slug + '?program=' + pr.slug)}">◈ <nt-tx${item.id && pr.id ? liveTextAttr(`${collKey}[id=${item.id}].programs[id=${pr.id}].${pr.tabLabel !== undefined ? 'tabLabel' : 'duration'}`) : ''}>${esc(pr.tabLabel || pr.duration)}</nt-tx> — <nt-tx${item.id && pr.id ? liveTextAttr(`${collKey}[id=${item.id}].programs[id=${pr.id}].${pr.tabSub !== undefined ? 'tabSub' : 'route'}`) : ''}>${esc(pr.tabSub || pr.route)}</nt-tx></a></li>`).join('')}
+              ${item.programs.slice(0, 3).map(pr => `<li><a href="${p(slug + '?program=' + pr.slug)}">◈ <nt-tx${!pageScoped && item.id && pr.id ? liveTextAttr(`${collKey}[id=${item.id}].programs[id=${pr.id}].${pr.tabLabel !== undefined ? 'tabLabel' : 'duration'}`) : ''}>${esc(pr.tabLabel || pr.duration)}</nt-tx> — <nt-tx${!pageScoped && item.id && pr.id ? liveTextAttr(`${collKey}[id=${item.id}].programs[id=${pr.id}].${pr.tabSub !== undefined ? 'tabSub' : 'route'}`) : ''}>${esc(pr.tabSub || pr.route)}</nt-tx></a></li>`).join('')}
             </ul>
           </div>
         ` : ''}
@@ -902,7 +936,8 @@
 
   function filterBar(type, selected = '') {
     const qs = new URLSearchParams(location.hash.split('?')[1] || '');
-    const cat = selected || qs.get('category') || '';
+    const cat = selected || (qs.get('category') || '').toLowerCase();
+    const nightsSel = qs.get('nights') || '';
     let opts = type === 'cruise' ? ['Luxury', 'Deluxe', 'Superior'] : ['Luxury', 'Deluxe', 'Private'];
     return `<div class="filters-wrap">
       <div class="filters-top">
@@ -927,7 +962,7 @@
         <label for="filter-duration">DURATION
           <select id="filter-duration">
             <option value="">Any duration</option>
-            ${[3, 4, 5, 7].map(n => `<option value="${n}">${n} nights</option>`).join('')}
+            ${[3, 4, 5, 7].map(n => `<option value="${n}" ${nightsSel === String(n) ? 'selected' : ''}>${n} nights</option>`).join('')}
           </select>
         </label>
         <label for="filter-sort">SORT BY
@@ -945,6 +980,15 @@
     const st = CMS.getState();
     let cruise = type === 'cruise';
     let arr = (cruise ? st.cruises : st.dahabiyas).filter(x => x.enabled !== false);
+    const qs = new URLSearchParams(location.hash.split('?')[1] || '');
+    const initCat = (qs.get('category') || '').trim().toLowerCase();
+    const initNight = (qs.get('nights') || '').trim();
+    const initialArr = arr.filter(x => {
+      const progs = Array.isArray(x.programs) ? x.programs : [];
+      const catOk = !initCat || String(x.tier || '').toLowerCase() === initCat;
+      const nightOk = !initNight || String(x.nights) === initNight || progs.some(pr => String(pr.nights) === initNight);
+      return catOk && nightOk;
+    });
     let title = cruise ? 'Nile Cruises' : 'Dahabiyas';
     let subtitle = cruise ? 'Each cruise offers 3, 4 & 7-night sailing programs, onboard facilities, guided sightseeing add-ons and flexible cabin tiers.' : 'The quieter, more intimate way to discover the Nile — complete with tailored sailing programs and private Egyptologist guides.';
     let vid = cruise ? V + 'hero-cruise-1.mp4' : V + 'hero-dahabiya-1.mp4';
@@ -960,10 +1004,10 @@
         ])}
         ${filterBar(type)}
         <div class="results-head">
-          <p id="results-count">${arr.length} experiences to explore</p>
+          <p id="results-count">${initialArr.length} experience${initialArr.length === 1 ? '' : 's'} to explore</p>
           <p>Select a vessel to view its detailed sailing programs, facilities & sightseeing add-ons.</p>
         </div>
-        <div class="card-grid three" id="results-grid">${arr.map(x => miniCard(x, type)).join('')}</div>
+        <div class="card-grid three" id="results-grid">${initialArr.length ? initialArr.map(x => miniCard(x, type)).join('') : '<div class="no-results">No exact matches. Try adjusting your filters, or ask us to find a tailored option.</div>'}</div>
         <div class="help-banner">
           <div>${label('NEED A SECOND OPINION?')}<h3>Not sure which ${cruise ? 'cruise program' : 'dahabiya program'} is right for you?</h3><p>Tell us a little about your plans. We will help you compare the possibilities.</p></div>
           ${button('Ask a Travel Designer', 'plan-your-journey', 'btn-outline')}
@@ -1214,9 +1258,8 @@
             </div>
 
             <div class="sight-cards-grid prog-sight-grid" id="prog-sight-grid">
-              ${sightseeingPlaces.map(pl => renderSightseeingCard(pl, { showAddToggle: true })).join('')}
+              ${sightseeingPlaces.map(pl => renderSightseeingCard(pl, { showAddToggle: true, pageScoped: true })).join('')}
             </div>
-            ${liveListAddBtn('sightseeingPlaces', 'مزار سياحي')}
           </section>
 
           <!-- 5. PRICING & SEASONAL CABIN CARDS (like nilecruisetrips.com) -->
@@ -1390,25 +1433,21 @@
                     <small>Combine your cruise with Cairo, Red Sea, Desert or another program</small>
                   </div>
                   <div class="addons-checkbox-grid">
-                    ${programExtensions.map(ad => {
-                      const isDirectAddon = addonsIdSet.has(ad.id);
-                      const ap = isDirectAddon ? `addons[id=${ad.id}]` : '';
-                      return `
-                      <label class="addon-select-card" for="addon-chk-${esc(ad.id)}"${isDirectAddon ? liveListAttr('addons', 'id:' + ad.id, 'إضافة برنامج', { preview: ad.title }) : ''}>
+                    ${programExtensions.map(ad => `
+                      <label class="addon-select-card" for="addon-chk-${esc(ad.id)}">
                         <input type="checkbox" id="addon-chk-${esc(ad.id)}" name="addons" value="${esc(ad.id)}" data-addon-title="${esc(ad.title)}" data-addon-price="${ad.price}" data-addon-unit="${esc(ad.priceUnit)}">
-                        <div class="addon-card-photo">${photo(ad.image, ad.title, '', false, isDirectAddon ? `${ap}.image` : '')}<span class="addon-dur-badge"${ap ? liveTextAttr(`${ap}.duration`) : ''}>${esc(ad.duration)}</span></div>
+                        <div class="addon-card-photo">${photo(ad.image, ad.title)}<span class="addon-dur-badge">${esc(ad.duration)}</span></div>
                         <div class="addon-card-info">
                           <div class="addon-card-top">
-                            <span class="addon-cat"${ap ? liveTextAttr(`${ap}.category`) : ''}>${esc(ad.category)}</span>
+                            <span class="addon-cat">${esc(ad.category)}</span>
                             <strong class="addon-price">+${cur}${ad.price} <small>${esc(ad.priceUnit)}</small></strong>
                           </div>
-                          <h4${ap ? liveTextAttr(`${ap}.title`) : ''}>${esc(ad.title)}</h4>
-                          <p${ap ? liveTextAttr(`${ap}.summary`) : ''}>${esc(ad.summary)}</p>
+                          <h4>${esc(ad.title)}</h4>
+                          <p>${esc(ad.summary)}</p>
                           <span class="addon-check-indicator"><i class="chk-box"></i> Add this program to my journey</span>
                         </div>
                       </label>
-                    `;
-                    }).join('')}
+                    `).join('')}
                   </div>
                 ` : ''}
 
@@ -1418,25 +1457,21 @@
                     <small>Flights, balloons & fast-track airport concierge</small>
                   </div>
                   <div class="addons-checkbox-grid">
-                    ${excursionsAndVip.map(ad => {
-                      const isDirectAddon = addonsIdSet.has(ad.id);
-                      const ap = isDirectAddon ? `addons[id=${ad.id}]` : '';
-                      return `
-                      <label class="addon-select-card" for="addon-chk-${esc(ad.id)}"${isDirectAddon ? liveListAttr('addons', 'id:' + ad.id, 'إضافة برنامج', { preview: ad.title }) : ''}>
+                    ${excursionsAndVip.map(ad => `
+                      <label class="addon-select-card" for="addon-chk-${esc(ad.id)}">
                         <input type="checkbox" id="addon-chk-${esc(ad.id)}" name="addons" value="${esc(ad.id)}" data-addon-title="${esc(ad.title)}" data-addon-price="${ad.price}" data-addon-unit="${esc(ad.priceUnit)}">
-                        <div class="addon-card-photo">${photo(ad.image, ad.title, '', false, isDirectAddon ? `${ap}.image` : '')}<span class="addon-dur-badge"${ap ? liveTextAttr(`${ap}.duration`) : ''}>${esc(ad.duration)}</span></div>
+                        <div class="addon-card-photo">${photo(ad.image, ad.title)}<span class="addon-dur-badge">${esc(ad.duration)}</span></div>
                         <div class="addon-card-info">
                           <div class="addon-card-top">
-                            <span class="addon-cat"${ap ? liveTextAttr(`${ap}.category`) : ''}>${esc(ad.category)}</span>
+                            <span class="addon-cat">${esc(ad.category)}</span>
                             <strong class="addon-price">+${cur}${ad.price} <small>${esc(ad.priceUnit)}</small></strong>
                           </div>
-                          <h4${ap ? liveTextAttr(`${ap}.title`) : ''}>${esc(ad.title)}</h4>
-                          <p${ap ? liveTextAttr(`${ap}.summary`) : ''}>${esc(ad.summary)}</p>
+                          <h4>${esc(ad.title)}</h4>
+                          <p>${esc(ad.summary)}</p>
                           <span class="addon-check-indicator"><i class="chk-box"></i> Add to my booking</span>
                         </div>
                       </label>
-                    `;
-                    }).join('')}
+                    `).join('')}
                   </div>
                 ` : ''}
               </fieldset>
@@ -1619,7 +1654,7 @@
       <section class="wrap related-section">
         ${sectionTitle('CONTINUE EXPLORING', 'Other ways to <em>sail the Nile.</em>')}
         <div class="card-grid three">
-          ${list.filter(i => i.slug !== slug && i.enabled !== false).slice(0, 3).map(i => miniCard(i, type)).join('')}
+          ${list.filter(i => i.slug !== slug && i.enabled !== false).slice(0, 3).map(i => miniCard(i, type, false, { pageScoped: true })).join('')}
         </div>
       </section>
     `;
@@ -1797,7 +1832,7 @@
         <section class="wrap section-space">
           ${sectionTitle('MORE PLACES IN NUBIAN & THE NILE', 'Explore other <em>guided monuments.</em>')}
           <div class="sight-cards-grid">
-            ${otherPlaces.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false })).join('')}
+            ${otherPlaces.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false, pageScoped: true })).join('')}
           </div>
         </section>
       `;
@@ -1953,7 +1988,7 @@
             <div class="wrap">
               ${sectionTitle(esc(blk.eyebrow || 'FEATURED CRUISES & PROGRAMS'), `<nt-tx${liveTextAttr(`customPages[id=${page.id}].blocks.${bIdx}.heading`, true)}>${blk.heading || 'Curated <em>Sailing Programs.</em>'}</nt-tx>`, esc(blk.sub || ''))}
               <div class="card-grid three">
-                ${picked.map(v => miniCard(v, v.kind || 'cruise')).join('')}
+                ${picked.map(v => miniCard(v, v.kind || 'cruise', false, { pageScoped: true })).join('')}
               </div>
             </div>
           </section>`;
@@ -1963,7 +1998,7 @@
           return `<section class="wrap section-space">
             ${sectionTitle(esc(blk.eyebrow || 'SIGHTSEEING & ADD-ONS'), `<nt-tx${liveTextAttr(`customPages[id=${page.id}].blocks.${bIdx}.heading`, true)}>${blk.heading || 'Customize with <em>Guided Tours.</em>'}</nt-tx>`, esc(blk.sub || ''))}
             <div class="sight-cards-grid">
-              ${places.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false })).join('')}
+              ${places.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false, pageScoped: true })).join('')}
             </div>
           </section>`;
         }
@@ -2008,7 +2043,7 @@
   function journeyDetail(j) {
     const st = CMS.getState();
     const journeys = (st.journeys || []).filter(x => x.enabled !== false);
-    return `${pageHero(`<span${liveTextAttr(j.id ? `journeys[id=${j.id}].name` : '')}>${esc(j.name)}</span>`, 'TAILOR-MADE JOURNEY', `<span${liveTextAttr(j.id ? `journeys[id=${j.id}].route` : '')}>${esc(j.route)}</span>`, j.image, isVideoMediaUrl(j.image) ? j.image : V + 'hero-cruise-2.mp4', { bgMediaPath: j.id ? `journeys[id=${j.id}].image` : '' })}${liveActionBar(`تحرير برنامج الرحلة: ${j.name}`, [{ target: `collection:journeys:${j.id || j.slug}`, label: '✏ تعديل هذه الرحلة', primary: true }])}<section class="wrap journey-detail section-space"><div class="editorial-lede">${label('A JOURNEY TO MAKE YOUR OWN')}<h2>Explore more, <em>your way.</em></h2><p${liveTextAttr(j.id ? `journeys[id=${j.id}].summary` : '')}>${esc(j.summary)} We can adapt the pace, accommodation, Nile sailing experience and extensions to suit you.</p></div><div class="journey-details-grid"><div><h3>The journey at a glance</h3><div class="route-steps">${j.route.split(' · ').map((r, i) => `<div><span>0${i + 1}</span><strong>${esc(r)}</strong></div>`).join('')}</div><h3>Shape this experience around you</h3><p>Prefer longer on the river? Want time for a different part of Egypt? Each route is a suggested direction — not a rigid departure or fixed tour.</p></div><aside class="journey-aside"><h3>Your route. Your rhythm.</h3><p>Our travel designer will help turn this journey concept into a personalised itinerary.</p>${button('Customise This Journey', `plan-your-journey?interest=journey&experience=${j.slug}`, 'btn-gold')}</aside></div></section><section class="wrap related-section">${sectionTitle('KEEP DISCOVERING', 'More ideas, <em>more possibilities.</em>')}<div class="card-grid three">${journeys.filter(x => x.slug !== j.slug).slice(0, 3).map(x => miniCard(x, 'journey')).join('')}</div></section>`;
+    return `${pageHero(`<span${liveTextAttr(j.id ? `journeys[id=${j.id}].name` : '')}>${esc(j.name)}</span>`, 'TAILOR-MADE JOURNEY', `<span${liveTextAttr(j.id ? `journeys[id=${j.id}].route` : '')}>${esc(j.route)}</span>`, j.image, isVideoMediaUrl(j.image) ? j.image : V + 'hero-cruise-2.mp4', { bgMediaPath: j.id ? `journeys[id=${j.id}].image` : '' })}${liveActionBar(`تحرير برنامج الرحلة: ${j.name}`, [{ target: `collection:journeys:${j.id || j.slug}`, label: '✏ تعديل هذه الرحلة', primary: true }])}<section class="wrap journey-detail section-space"><div class="editorial-lede">${label('A JOURNEY TO MAKE YOUR OWN')}<h2>Explore more, <em>your way.</em></h2><p${liveTextAttr(j.id ? `journeys[id=${j.id}].summary` : '')}>${esc(j.summary)} We can adapt the pace, accommodation, Nile sailing experience and extensions to suit you.</p></div><div class="journey-details-grid"><div><h3>The journey at a glance</h3><div class="route-steps">${j.route.split(' · ').map((r, i) => `<div><span>0${i + 1}</span><strong>${esc(r)}</strong></div>`).join('')}</div><h3>Shape this experience around you</h3><p>Prefer longer on the river? Want time for a different part of Egypt? Each route is a suggested direction — not a rigid departure or fixed tour.</p></div><aside class="journey-aside"><h3>Your route. Your rhythm.</h3><p>Our travel designer will help turn this journey concept into a personalised itinerary.</p>${button('Customise This Journey', `plan-your-journey?interest=journey&experience=${j.slug}`, 'btn-gold')}</aside></div></section><section class="wrap related-section">${sectionTitle('KEEP DISCOVERING', 'More ideas, <em>more possibilities.</em>')}<div class="card-grid three">${journeys.filter(x => x.slug !== j.slug).slice(0, 3).map(x => miniCard(x, 'journey', false, { pageScoped: true })).join('')}</div></section>`;
   }
 
   function destinationsPage() {
@@ -2020,7 +2055,7 @@
         ${liveActionBar('إدارة المزارات والوجهات', [{ target: 'create:sight', label: '+ إضافة مزار سياحي جديد', primary: true }])}
         ${sectionTitle('FEATURED SECTION · NUBIAN AND THE NILE', 'Main Places to Visit <em>During a Nile Cruise.</em>', 'Discover the 15 iconic temples, tombs and Nubian villages along the Nile with private Egyptologist tour guides and transparent pricing.', button('Open Nubian & the Nile (All 15 Places)', 'beyond-the-nile/nubian-and-the-nile', 'btn-gold'))}
         <div class="sight-cards-grid">
-          ${places.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false })).join('')}
+          ${places.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false, pageScoped: true })).join('')}
         </div>
       </section>
       <section class="wrap section-space" style="padding-top:0">
@@ -2111,8 +2146,9 @@
     return `<section class="notfound wrap"><span>404</span><h1>A different route awaits.</h1><p>That page isn’t part of this journey. Return to the NileTrails homepage.</p>${button('Back to Home', '', 'btn-primary')}</section>`;
   }
 
-  function renderPageFaqSection(scope = 'all') {
+  function renderPageFaqSection(scope = 'all', exactScope = '') {
     const st = CMS.getState();
+    const pageScope = exactScope || getCurrentRouteScope();
     const allEnabled = (st.faqs || CMS.DEFAULT_FAQS || []).filter(f => f && f.enabled !== false);
     if (!allEnabled.length) return isLiveEdit() ? `<section class="faq-section wrap section-space" id="page-faq">${liveListAddBtn('faqs', 'سؤال شائع')}</section>` : '';
 
@@ -2124,13 +2160,17 @@
       picked.push(item);
     };
 
-    // 1. Page-specific FAQs first
-    allEnabled.filter(f => f.scope === scope).forEach(pushItem);
-    // 2. Global FAQs next
+    // 1. Exact page-specific FAQs first (e.g. nile-cruises?category=deluxe or nile-cruises/deluxe-nile-cruise-3-nights)
+    allEnabled.filter(f => f.scope === pageScope).forEach(pushItem);
+    // 2. Section FAQs next (only if section scope differs from exact pageScope)
+    if (scope && scope !== 'all' && scope !== pageScope) {
+      allEnabled.filter(f => f.scope === scope).forEach(pushItem);
+    }
+    // 3. Global FAQs next
     allEnabled.filter(f => !f.scope || f.scope === 'all').forEach(pushItem);
-    // 3. Ensure every page always shows helpful FAQs even if custom filters exist
+    // 4. Never pull custom FAQs from other specific pages as fallback
     if (picked.length < 4) {
-      allEnabled.forEach(pushItem);
+      allEnabled.filter(f => !f.scope || f.scope === 'all' || f.scope === scope || f.scope === pageScope).forEach(pushItem);
     }
 
     const visibleFaqs = picked.slice(0, 7);
@@ -2146,8 +2186,8 @@
 
     return `
       <section class="faq-section accordion wrap section-space" id="page-faq" aria-labelledby="page-faq-heading">
-        ${liveActionBar(`الأسئلة الشائعة (${scope})`, [
-          { target: `create:faq:${scope}`, label: '+ إضافة سؤال جديد لهذه الصفحة', primary: true }
+        ${liveActionBar(`الأسئلة الشائعة (${pageScope})`, [
+          { target: `create:faq:${pageScope}`, label: '+ إضافة سؤال جديد لهذه الصفحة', primary: true }
         ])}
         <div class="faq-header-row">
           <div>
@@ -2160,12 +2200,14 @@
           </button>
         </div>
         <div class="faq-list">
-          ${visibleFaqs.map((faq, idx) => `
-            <details class="faq-item"${idx === 0 ? ' open' : ''}${liveListAttr('faqs', 'id:' + faq.id, 'سؤال شائع', { preview: faq.question })}>
-              <summary><b class="faq-q-text"${liveTextAttr(`faqs[id=${faq.id}].question`)}>${esc(faq.question)}</b>${isLiveEdit() ? `<button type="button" class="nt-live-faq-edit" data-live-edit-sec="faq:${esc(faq.id)}:${esc(scope)}">✏ تعديل</button>` : ''}</summary>
-              <div class="faq-answer"><p${liveTextAttr(`faqs[id=${faq.id}].answer`)}>${esc(faq.answer)}</p></div>
-            </details>
-          `).join('')}
+          ${visibleFaqs.map((faq, idx) => {
+            const isOwned = faq.scope === pageScope;
+            return `
+            <details class="faq-item"${idx === 0 ? ' open' : ''}${isOwned ? liveListAttr('faqs', 'id:' + faq.id, 'سؤال شائع', { preview: faq.question }) : ''}>
+              <summary><b class="faq-q-text"${isOwned ? liveTextAttr(`faqs[id=${faq.id}].question`) : ''}>${esc(faq.question)}</b>${isLiveEdit() ? `<button type="button" class="nt-live-faq-edit" data-live-edit-sec="faq:${esc(faq.id)}:${esc(pageScope)}">✏ تعديل</button>` : ''}</summary>
+              <div class="faq-answer"><p${isOwned ? liveTextAttr(`faqs[id=${faq.id}].answer`) : ''}>${esc(faq.answer)}</p></div>
+            </details>`;
+          }).join('')}
         </div>
         ${liveListAddBtn('faqs', 'سؤال شائع')}
       </section>
@@ -2240,7 +2282,7 @@
     if (!rootEl) return;
     const overrides = CMS.getState().textOverrides || {};
     const live = forceLive !== undefined ? forceLive : isLiveEdit();
-    const routeScope = location.hash.replace(/^#\/?/, '').split('?')[0].replace(/^\/+|\/+$/g, '') || 'home';
+    const routeScope = getCurrentRouteScope();
     const occCounts = new Map();
 
     const getRegion = (el) => {
@@ -2449,10 +2491,6 @@
      ======================================================================= */
   const LIVE_CHROME_SEL = '.nt-live-sec-bar, .nt-live-inline-bar, .nt-live-card-ctrl, .nt-live-faq-edit, .nt-live-list-add-wrap, .nt-live-toolbar, .nt-live-popover, #nt-el-studio-bar, #nt-el-inspector';
   const SHELL_PROTECTED_SEL = 'html, body, #app, main, header.site-header, .header-inner, .logo, footer.site-footer, .nt-live-sec, .hero-video-wrap, .nct-hero-shade, .tile-shade, .hero-gradient';
-
-  function getCurrentRouteScope() {
-    return location.hash.replace(/^#\/?/, '').split('?')[0].replace(/^\/+|\/+$/g, '') || 'home';
-  }
 
   function isLiveChromeElement(el) {
     return Boolean(el && el.nodeType === 1 && el.matches?.(LIVE_CHROME_SEL));
@@ -4479,7 +4517,10 @@
           const fbData = (fbKey === 'DEFAULT_FACILITIES' || fbKey === 'signaturePoints' || fbKey === 'cabins')
             ? getSampleForListPath(listPath, fbKey, bp)
             : undefined;
-          const sampleItem = getSampleForListPath(listPath, fbKey, bp);
+          let sampleItem = getSampleForListPath(listPath, fbKey, bp);
+          if (listPath === 'faqs' && sampleItem && typeof sampleItem === 'object') {
+            sampleItem = { ...sampleItem, scope: getCurrentRouteScope() };
+          }
           await adm?.addListItemOfType?.(listPath, null, { kindLabel: kind, fallbackData: fbData, sampleItem }, () => route({ preserveScroll: true }));
         });
       });
@@ -4773,7 +4814,7 @@
       }
       $$('.filters-fields select').forEach(x => x.addEventListener('change', update));
       $('#reset-filters')?.addEventListener('click', () => { $$('.filters-fields select').forEach(e => e.value = ''); update(); });
-      update();
+      syncSaves();
     }
 
     function syncSaves() {
