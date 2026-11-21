@@ -3977,6 +3977,20 @@ video.nt-insp-thumb {
   border-radius: 0 999px 999px 0;
   color: #eed3a8;
 }
+.nt-dropmenu-live-actions {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px dashed #d6c3a5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nt-dropmenu-live-actions .nt-live-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 11.5px;
+  padding: 6px 10px;
+}
 
 @media (max-width: 700px) {
   .site-header.is-live-edit ~ #main .nct-subnav { position: static; }

@@ -2897,6 +2897,21 @@ window.NileTrailsAdmin = (() => {
             </div>
           </div>
 
+          <div class="adm-placement-box" style="margin:0 0 14px;padding:12px 14px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px">
+            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">2. 📍 وضع أو إضافة رابط هذه الصفحة داخل أي Drop Menu بالهيدر:</span>
+            <div class="adm-form-grid">
+              <label>اختر الـ Drop Menu لإدراج هذه الصفحة بداخله
+                <select name="poDropMenu">
+                  <option value="">— بدون تغيير في القوائم المنسدلة —</option>
+                  ${getAvailableNavParentOptions(st).filter(o => o.value !== 'none' && o.value !== 'top').map(o => `<option value="${esc(o.value)}" ${targetObj.navParent === o.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
+                </select>
+              </label>
+              <label>الاسم المعروض داخل الـ Drop Menu
+                <input type="text" name="poNavLabel" value="${esc(targetObj.navLabel || targetObj.title || '')}" placeholder="اسم الصفحة في القائمة المنسدلة">
+              </label>
+            </div>
+          </div>
+
           <div class="adm-form-grid">
             <label>عنوان الصفحة <input type="text" name="title" value="${esc(targetObj.title || '')}"></label>
             <label>الفئة (Tier)
@@ -3035,6 +3050,26 @@ window.NileTrailsAdmin = (() => {
             booking: fd.get('cs_booking') === 'on'
           };
           targetObj.blocks = draftBlocks;
+          const poDropMenu = (fd.get('poDropMenu') || '').trim();
+          if (poDropMenu) {
+            targetObj.navParent = poDropMenu;
+            targetObj.navLabel = (fd.get('poNavLabel') || targetObj.title || '').trim();
+            if (!st.settings) st.settings = {};
+            if (!st.settings.dropMenus || typeof st.settings.dropMenus !== 'object') st.settings.dropMenus = {};
+            if (!Array.isArray(st.settings.dropMenus[poDropMenu])) {
+              st.settings.dropMenus[poDropMenu] = getResolvedMenuChildren(st, poDropMenu).map(([l, u]) => ({ label: l, url: u }));
+            }
+            const cleanUrl = String(resolved.scope || '').replace(/^#\/?/, '');
+            const existing = st.settings.dropMenus[poDropMenu].find(x => x && String(x.url || '').replace(/^#\/?/, '') === cleanUrl);
+            if (existing) {
+              existing.label = targetObj.navLabel || targetObj.title || cleanUrl;
+            } else {
+              st.settings.dropMenus[poDropMenu].push({
+                label: targetObj.navLabel || targetObj.title || cleanUrl,
+                url: cleanUrl
+              });
+            }
+          }
           dlg.close();
           await finishSave(targetOrCb, `تم حفظ إعدادات ونوع الصفحة (${nextType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'}) ✓`, beforeSnap);
         });
@@ -3042,12 +3077,539 @@ window.NileTrailsAdmin = (() => {
     });
   }
 
-  function openCustomPageDrawer(st, pageId, targetOrCb) {
+  const BASE_NAV_MENUS = [
+    { key: 'nile-cruises', icon: '🚢', defaultLabel: 'Nile Cruises', defaultUrl: 'nile-cruises' },
+    { key: 'dahabiyas', icon: '⛵', defaultLabel: 'Dahabiyas', defaultUrl: 'dahabiyas' },
+    { key: 'journeys', icon: '🗺️', defaultLabel: 'Journeys', defaultUrl: 'journeys' },
+    { key: 'beyond-the-nile', icon: '🏛️', defaultLabel: 'Beyond the Nile', defaultUrl: 'beyond-the-nile' },
+    { key: 'nile-stories', icon: '📖', defaultLabel: 'Nile Stories', defaultUrl: 'nile-stories' },
+    { key: 'about', icon: 'ℹ️', defaultLabel: 'About', defaultUrl: 'about' }
+  ];
+
+  function getAvailableNavParentOptions(st) {
+    const s = st?.settings || {};
+    const navLabels = s.navLabels || {};
+    const opts = BASE_NAV_MENUS.map(m => ({
+      value: m.key,
+      label: `${m.icon} داخل قائمة (Drop Menu): ${navLabels[m.key] || m.defaultLabel}`,
+      menuName: navLabels[m.key] || m.defaultLabel
+    }));
+    const customNav = Array.isArray(s.customNavItems) ? s.customNavItems : [];
+    customNav.forEach((ci, idx) => {
+      if (!ci || !ci.label) return;
+      const k = ci.key || ('custom-nav-' + idx);
+      opts.push({
+        value: k,
+        label: `📂 داخل قائمة مخصصة (Drop Menu): ${ci.label}`,
+        menuName: ci.label
+      });
+    });
+    opts.push({ value: 'top', label: '⭐ كقائمة رئيسية مستقلة في الهيدر العلوي (Top-Level Menu)', menuName: 'Top-Level' });
+    opts.push({ value: 'none', label: '🚫 عدم إظهارها في القوائم العلوية (رابط مباشر فقط)', menuName: 'None' });
+    return opts;
+  }
+
+  function getDefaultDropMenuChildren(st, key) {
+    const activeCruises = (st?.cruises || []).filter(c => c.enabled !== false);
+    const activeDahabiyas = (st?.dahabiyas || []).filter(d => d.enabled !== false);
+    const activeJourneys = (st?.journeys || []).filter(j => j.enabled !== false);
+    const activeDestinations = (st?.destinations || []).filter(d => d.enabled !== false);
+    switch (key) {
+      case 'nile-cruises':
+        return [
+          ['All Nile Cruises', 'nile-cruises'],
+          ['Luxury Cruises', 'nile-cruises?category=luxury'],
+          ['Deluxe Cruises', 'nile-cruises?category=deluxe'],
+          ...activeCruises.slice(0, 4).map(c => [`${c.title} (${c.nights}N)`, `nile-cruises/${c.slug}`]),
+          ['Superior Cruises', 'nile-cruises?category=superior']
+        ];
+      case 'dahabiyas':
+        return [
+          ['Explore Dahabiyas', 'dahabiyas'],
+          ['Luxury Sailing', 'dahabiyas?category=luxury'],
+          ['Deluxe Traditional', 'dahabiyas?category=deluxe'],
+          ['Private Dahabiyas', 'dahabiyas?category=private'],
+          ...activeDahabiyas.map(d => [d.title, `dahabiyas/${d.slug}`]),
+          ['Why Dahabiyas', 'dahabiyas/why-sail-by-dahabiya']
+        ];
+      case 'journeys':
+        return activeJourneys.map(j => [j.name, 'journeys/' + j.slug]);
+      case 'beyond-the-nile':
+        return [
+          ['Nubian and the Nile (Sightseeing & Tours)', 'beyond-the-nile/nubian-and-the-nile'],
+          ...activeDestinations.filter(d => d.slug !== 'nubian-and-the-nile').map(d => [d.name, 'beyond-the-nile/' + d.slug])
+        ];
+      case 'nile-stories':
+        return [
+          ['All stories', 'nile-stories'],
+          ['Nile Cruise Guide', 'nile-stories?category=nile-cruise-guide'],
+          ['Dahabiya Life', 'nile-stories?category=dahabiya-life'],
+          ['Travel Tips', 'nile-stories']
+        ];
+      case 'about':
+        return [
+          ['Our Story', 'about/our-story'],
+          ['Why NileTrails', 'about/why-niletrails'],
+          ['Our Team', 'about/our-team'],
+          ['Travel Information', 'travel-information'],
+          ['Contact', 'contact']
+        ];
+      default: {
+        const customNav = Array.isArray(st?.settings?.customNavItems) ? st.settings.customNavItems : [];
+        const match = customNav.find((ci, idx) => (ci.key || ('custom-nav-' + idx)) === key);
+        if (match) return [[match.label, match.url || '']];
+        return [];
+      }
+    }
+  }
+
+  function getResolvedMenuChildren(st, key) {
+    const customDrop = st?.settings?.dropMenus?.[key];
+    const hasCustomDrop = Array.isArray(customDrop);
+    let list = hasCustomDrop
+      ? customDrop.filter(it => it && it.label).map(it => [it.label, String(it.url || '').replace(/^#\/?/, '')])
+      : getDefaultDropMenuChildren(st, key).map(([l, u]) => [l, u]);
+
+    const customPagesForMenu = (st?.customPages || []).filter(cp =>
+      cp && cp.enabled !== false && cp.showInNavbar !== false && cp.navParent !== 'none' && (cp.navParent || 'about') === key
+    );
+    customPagesForMenu.forEach(cp => {
+      const pageUrl = `page/${cp.slug}`;
+      const pageLbl = cp.navLabel || cp.title;
+      const existingIdx = list.findIndex(([, u]) => String(u).replace(/^#\/?/, '') === pageUrl);
+      if (existingIdx >= 0) {
+        if (!hasCustomDrop) list[existingIdx][0] = pageLbl;
+      } else {
+        if (cp.navPosition === 'start') {
+          list.unshift([pageLbl, pageUrl]);
+        } else if (!hasCustomDrop && (key === 'nile-cruises' || key === 'dahabiyas') && list.length > 0) {
+          list.splice(list.length - 1, 0, [pageLbl, pageUrl]);
+        } else {
+          list.push([pageLbl, pageUrl]);
+        }
+      }
+    });
+    return list;
+  }
+
+  function syncPagePlacementInDropMenus(st, pg, prevNavParent = '') {
+    if (!st || !pg) return;
+    if (!st.settings) st.settings = {};
+    if (!st.settings.dropMenus || typeof st.settings.dropMenus !== 'object') return;
+    const pageUrl = `page/${pg.slug}`;
+    const pageLbl = pg.navLabel || pg.title;
+
+    // Remove from previous parent or all menus if showInNavbar is false
+    for (const [mKey, arr] of Object.entries(st.settings.dropMenus)) {
+      if (!Array.isArray(arr)) continue;
+      if (!pg.showInNavbar || pg.navParent === 'none' || pg.navParent === 'top' || (mKey !== pg.navParent)) {
+        st.settings.dropMenus[mKey] = arr.filter(it => it && String(it.url || '').replace(/^#\/?/, '') !== pageUrl && it.pageId !== pg.id);
+      }
+    }
+
+    // Add or update in target parent if that menu has a custom dropMenus array
+    const targetKey = pg.navParent;
+    if (pg.showInNavbar && targetKey && targetKey !== 'none' && targetKey !== 'top' && Array.isArray(st.settings.dropMenus[targetKey])) {
+      const arr = st.settings.dropMenus[targetKey];
+      const idx = arr.findIndex(it => it && (String(it.url || '').replace(/^#\/?/, '') === pageUrl || it.pageId === pg.id));
+      if (idx >= 0) {
+        arr[idx].label = pageLbl;
+        arr[idx].url = pageUrl;
+        arr[idx].pageId = pg.id;
+      } else {
+        const entry = { label: pageLbl, url: pageUrl, pageId: pg.id };
+        if (pg.navPosition === 'start') arr.unshift(entry);
+        else arr.push(entry);
+      }
+    }
+  }
+
+  function buildAllSiteUrlPickerOptions(st) {
+    const cruises = (st?.cruises || []).filter(c => c.enabled !== false);
+    const dahabiyas = (st?.dahabiyas || []).filter(d => d.enabled !== false);
+    const sights = (st?.sightseeingPlaces || []).filter(s => s.enabled !== false);
+    const pages = (st?.customPages || []).filter(p => p.enabled !== false);
+    return `
+      <option value="">— اختر صفحة جاهزة أو اتركها لتوليد صفحة جديدة تلقائياً —</option>
+      <optgroup label="صفحات الموقع الأساسية">
+        <option value="nile-cruises">كل النايل كروز (All Nile Cruises)</option>
+        <option value="nile-cruises?category=luxury">Luxury Cruises</option>
+        <option value="nile-cruises?category=deluxe">Deluxe Cruises</option>
+        <option value="nile-cruises?category=superior">Superior Cruises</option>
+        <option value="dahabiyas">كل الذهبيات (All Dahabiyas)</option>
+        <option value="dahabiyas/why-sail-by-dahabiya">Why Dahabiyas</option>
+        <option value="beyond-the-nile/nubian-and-the-nile">المزارات السياحية (Nubian & the Nile)</option>
+        <option value="journeys">برامج الرحلات (Journeys)</option>
+        <option value="plan-your-journey">خطط رحلتك (Plan Your Journey)</option>
+        <option value="nile-stories">المقالات والقصص (Nile Stories)</option>
+        <option value="about/our-story">من نحن (Our Story)</option>
+        <option value="about/why-niletrails">لماذا NileTrails</option>
+        <option value="about/our-team">فريق العمل (Our Team)</option>
+        <option value="travel-information">معلومات السفر (Travel Information)</option>
+        <option value="contact">تواصل معنا (Contact)</option>
+      </optgroup>
+      ${pages.length ? `
+        <optgroup label="الصفحات المخصصة وصفحات الكروز (${pages.length})">
+          ${pages.map(p => `<option value="page/${esc(p.slug)}">${p.pageType === 'cruise' ? '🚢' : '📄'} ${esc(p.title)} (page/${esc(p.slug)})</option>`).join('')}
+        </optgroup>
+      ` : ''}
+      ${cruises.length ? `
+        <optgroup label="النايل كروز (${cruises.length})">
+          ${cruises.map(c => `<option value="nile-cruises/${esc(c.slug)}">🚢 ${esc(c.title)}</option>`).join('')}
+        </optgroup>
+      ` : ''}
+      ${dahabiyas.length ? `
+        <optgroup label="الذهبيات الشراعية (${dahabiyas.length})">
+          ${dahabiyas.map(d => `<option value="dahabiyas/${esc(d.slug)}">⛵ ${esc(d.title)}</option>`).join('')}
+        </optgroup>
+      ` : ''}
+      ${sights.length ? `
+        <optgroup label="المزارات السياحية (${sights.length})">
+          ${sights.slice(0, 15).map(s => `<option value="beyond-the-nile/nubian-and-the-nile/${esc(s.slug)}">🏛️ ${esc(s.title)}</option>`).join('')}
+        </optgroup>
+      ` : ''}
+    `;
+  }
+
+  function openDropMenuDrawer(st, initialMenuKey = 'nile-cruises', targetOrCb = null) {
+    if (!st.settings) st.settings = {};
+    const s = st.settings;
+    if (!s.navLabels) s.navLabels = {};
+    if (!s.dropMenus || typeof s.dropMenus !== 'object') s.dropMenus = {};
+    const beforeSnap = captureSnapshot();
+
+    const getAllMenusMeta = () => {
+      const hiddenSet = new Set(s.hiddenNavKeys || []);
+      const list = BASE_NAV_MENUS.map(m => ({
+        key: m.key,
+        icon: m.icon,
+        label: s.navLabels?.[m.key] || m.defaultLabel,
+        url: m.defaultUrl,
+        visible: !hiddenSet.has(m.key),
+        isCustomTop: false
+      }));
+      (s.customNavItems || []).forEach((ci, idx) => {
+        if (!ci || !ci.label) return;
+        const k = ci.key || ('custom-nav-' + idx);
+        ci.key = k;
+        list.push({
+          key: k,
+          icon: '📂',
+          label: ci.label,
+          url: ci.url || '',
+          visible: !hiddenSet.has(k),
+          isCustomTop: true
+        });
+      });
+      return list;
+    };
+
+    let activeKey = initialMenuKey && initialMenuKey !== 'all' ? initialMenuKey : 'nile-cruises';
+    const allMenusInit = getAllMenusMeta();
+    if (!allMenusInit.some(m => m.key === activeKey)) activeKey = allMenusInit[0]?.key || 'nile-cruises';
+
+    let draftItemsByKey = {};
+    const ensureDraftForKey = (k) => {
+      if (!draftItemsByKey[k]) {
+        draftItemsByKey[k] = getResolvedMenuChildren(st, k).map(([lbl, u]) => ({
+          label: lbl,
+          url: String(u || '').replace(/^#\/?/, '')
+        }));
+      }
+      return draftItemsByKey[k];
+    };
+    ensureDraftForKey(activeKey);
+
+    openSlideDrawer({
+      title: 'تحرير القوائم المنسدلة (Drop Menus) وإضافة الصفحات إليها',
+      subtitle: 'اختر أي قائمة منسدلة لتعديل عناصرها، ترتيبها، حذفها، أو إضافة صفحات جديدة بداخلها فوراً',
+      bodyHtml: `
+        <form id="adm-dropmenu-form" class="adm-drawer-form">
+          <div style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <span class="adm-field-lbl" style="font-weight:800;color:#0d2a3a">1. اختر القائمة المنسدلة (Drop Menu) المراد تعديلها:</span>
+              <button type="button" class="adm-btn-outline-sm" id="btn-dm-new-top">+ إنشاء قائمة رئيسية (Drop Menu) جديدة بالهيدر</button>
+            </div>
+            <div id="dm-tabs-bar" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          </div>
+
+          <div id="dm-active-head-box" style="padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:14px"></div>
+
+          <div class="adm-drawer-sec-head" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <h4 id="dm-items-heading" style="margin:0">عناصر القائمة المنسدلة (Drop Menu Items)</h4>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="adm-btn-primary-sm" id="btn-dm-add-item">+ إضافة عنصر / رابط في هذه القائمة</button>
+              <button type="button" class="adm-btn-gold-sm" id="btn-dm-create-page-here">📄 + إنشاء صفحة جديدة داخل هذه القائمة</button>
+              <button type="button" class="adm-btn-outline-sm" id="btn-dm-reset-menu" title="استعادة العناصر الافتراضية لهذه القائمة">↺ الافتراضي</button>
+            </div>
+          </div>
+
+          <p style="margin:0 0 10px;font-size:12px;color:#475569;background:#fffbeb;border:1px solid #fde68a;padding:8px 12px;border-radius:8px">
+            💡 <strong>ملاحظة ذكية:</strong> عند إضافة عنصر جديد في الـ Drop Menu وكتابة اسمه، إذا تركت حقل الرابط فارغاً فسيقوم النظام <strong>تلقائياً بإنشاء صفحة جديدة كاملة بنفس الاسم</strong> وربطها بهذا العنصر!
+          </p>
+
+          <div id="dm-items-list" style="display:grid;gap:10px"></div>
+        </form>
+      `,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-dropmenu-form" class="adm-btn-gold">حفظ وتحديث الـ Drop Menu ✓</button>`,
+      onOpen: (dlg) => {
+        const tabsBar = $('#dm-tabs-bar', dlg);
+        const headBox = $('#dm-active-head-box', dlg);
+        const itemsList = $('#dm-items-list', dlg);
+        const itemsHeading = $('#dm-items-heading', dlg);
+        const urlOptionsHtml = buildAllSiteUrlPickerOptions(st);
+
+        const syncCurrentDomToDraft = () => {
+          const curMenuMeta = getAllMenusMeta().find(m => m.key === activeKey);
+          const lblInp = $('#dm-menu-title', headBox);
+          const urlInp = $('#dm-menu-url', headBox);
+          const visChk = $('#dm-menu-visible', headBox);
+          if (curMenuMeta && lblInp) {
+            const nextLbl = lblInp.value.trim() || curMenuMeta.label;
+            if (curMenuMeta.isCustomTop) {
+              const ci = (s.customNavItems || []).find(x => x.key === activeKey);
+              if (ci) {
+                ci.label = nextLbl;
+                if (urlInp) ci.url = urlInp.value.trim();
+              }
+            } else {
+              s.navLabels[activeKey] = nextLbl;
+            }
+          }
+          if (visChk) {
+            const hiddenSet = new Set(s.hiddenNavKeys || []);
+            if (visChk.checked) hiddenSet.delete(activeKey);
+            else hiddenSet.add(activeKey);
+            s.hiddenNavKeys = [...hiddenSet];
+          }
+
+          const rows = $$('.dm-item-row', itemsList);
+          if (rows.length || draftItemsByKey[activeKey]) {
+            draftItemsByKey[activeKey] = rows.map(r => ({
+              label: r.querySelector('.dm-it-label')?.value ?? '',
+              url: r.querySelector('.dm-it-url')?.value?.trim() ?? ''
+            }));
+          }
+        };
+
+        const renderActiveMenuEditor = () => {
+          const menus = getAllMenusMeta();
+          const curMenu = menus.find(m => m.key === activeKey) || menus[0];
+          if (!curMenu) return;
+          activeKey = curMenu.key;
+          const items = ensureDraftForKey(activeKey);
+
+          tabsBar.innerHTML = menus.map(m => `
+            <button type="button" class="${m.key === activeKey ? 'adm-btn-gold-sm' : 'adm-btn-outline-sm'}" data-dm-tab="${esc(m.key)}" style="display:inline-flex;align-items:center;gap:5px">
+              <span>${m.icon}</span>
+              <span>${esc(m.label)}</span>
+              ${!m.visible ? '<small style="color:#dc2626">(مخفي)</small>' : ''}
+            </button>
+          `).join('');
+
+          headBox.innerHTML = `
+            <div class="adm-form-grid" style="align-items:end">
+              <label>عنوان القائمة الرئيسية في الهيدر (Drop Menu Title)
+                <input type="text" id="dm-menu-title" value="${esc(curMenu.label)}">
+              </label>
+              ${curMenu.isCustomTop ? `
+                <label>الرابط الأساسي للقائمة (URL)
+                  <input type="text" id="dm-menu-url" value="${esc(curMenu.url)}" dir="ltr" placeholder="page/...">
+                </label>
+              ` : `
+                <div>
+                  <label class="adm-switch" style="padding-bottom:8px">
+                    <input type="checkbox" id="dm-menu-visible" ${curMenu.visible ? 'checked' : ''}>
+                    <span>إظهار قائمة "${esc(curMenu.label)}" في الهيدر العلوي</span>
+                  </label>
+                </div>
+              `}
+            </div>
+          `;
+
+          if (itemsHeading) {
+            itemsHeading.textContent = `عناصر القائمة المنسدلة "${curMenu.label}" (${items.length})`;
+          }
+
+          itemsList.innerHTML = items.length ? items.map((it, idx) => `
+            <div class="adm-repeater-card dm-item-row" data-dm-idx="${idx}" style="padding:10px 12px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+                <strong style="font-size:12.5px;color:#0d2a3a">#${idx + 1} — ${esc(it.label || 'عنصر جديد')}</strong>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="adm-btn-outline-sm" data-dm-move="${idx}:-1" ${idx === 0 ? 'disabled' : ''} title="تحريك لأعلى">↑</button>
+                  <button type="button" class="adm-btn-outline-sm" data-dm-move="${idx}:1" ${idx === items.length - 1 ? 'disabled' : ''} title="تحريك لأسفل">↓</button>
+                  <button type="button" class="adm-btn-danger-sm" data-dm-del="${idx}" title="حذف من القائمة المنسدلة">🗑 حذف</button>
+                </div>
+              </div>
+              <div class="adm-form-grid">
+                <label>الاسم المعروض في الـ Drop Menu *
+                  <input type="text" class="dm-it-label" value="${esc(it.label)}" placeholder="مثال: Luxury Dahabiya أو عروض الشتاء" required>
+                </label>
+                <label>الرابط (اتركه فارغاً لإنشاء صفحة جديدة بنفس الاسم تلقائياً)
+                  <input type="text" class="dm-it-url" value="${esc(it.url)}" dir="ltr" placeholder="تلقائي: page/...">
+                </label>
+                <label class="full-col">أو اختر صفحة موجودة من الموقع لربطها بهذا العنصر
+                  <select class="dm-it-pick">${urlOptionsHtml}</select>
+                </label>
+              </div>
+            </div>
+          `).join('') : '<div class="adm-empty" style="padding:20px">لا توجد عناصر في هذه القائمة المنسدلة حالياً — اضغط "+ إضافة عنصر" أو "📄 + إنشاء صفحة جديدة داخل هذه القائمة".</div>';
+        };
+
+        renderActiveMenuEditor();
+
+        tabsBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-dm-tab]');
+          if (!btn) return;
+          syncCurrentDomToDraft();
+          activeKey = btn.dataset.dmTab;
+          ensureDraftForKey(activeKey);
+          renderActiveMenuEditor();
+        });
+
+        $('#btn-dm-new-top', dlg)?.addEventListener('click', () => {
+          syncCurrentDomToDraft();
+          if (!Array.isArray(s.customNavItems)) s.customNavItems = [];
+          const newKey = 'custom-nav-' + Date.now().toString(36).slice(-4);
+          const newTitle = 'New Menu';
+          const pg = ensureLinkedCustomPage(st, { title: newTitle });
+          s.customNavItems.push({
+            id: newKey,
+            key: newKey,
+            label: newTitle,
+            url: 'page/' + pg.slug
+          });
+          draftItemsByKey[newKey] = [{ label: newTitle, url: 'page/' + pg.slug }];
+          activeKey = newKey;
+          renderActiveMenuEditor();
+        });
+
+        $('#btn-dm-add-item', dlg)?.addEventListener('click', () => {
+          syncCurrentDomToDraft();
+          const arr = ensureDraftForKey(activeKey);
+          arr.push({ label: 'صفحة أو رابط جديد', url: '' });
+          renderActiveMenuEditor();
+          const lastInputs = $$('.dm-it-label', itemsList);
+          const lastInp = lastInputs[lastInputs.length - 1];
+          if (lastInp) { lastInp.focus(); lastInp.select(); }
+        });
+
+        $('#btn-dm-create-page-here', dlg)?.addEventListener('click', () => {
+          syncCurrentDomToDraft();
+          const pType = (activeKey === 'nile-cruises' || activeKey === 'dahabiyas') ? 'cruise' : 'standard';
+          const pg = buildDefaultCustomPage(pType);
+          pg.navParent = activeKey;
+          pg.showInNavbar = true;
+          st.customPages = st.customPages || [];
+          st.customPages.push(pg);
+          dlg.close();
+          openCustomPageDrawer(st, pg.id, targetOrCb, { isNewWizard: true });
+        });
+
+        $('#btn-dm-reset-menu', dlg)?.addEventListener('click', () => {
+          delete s.dropMenus[activeKey];
+          draftItemsByKey[activeKey] = getDefaultDropMenuChildren(st, activeKey).map(([l, u]) => ({ label: l, url: u }));
+          renderActiveMenuEditor();
+          showToast('تمت استعادة العناصر الافتراضية للقائمة — اضغط حفظ للتأكيد');
+        });
+
+        itemsList.addEventListener('click', (e) => {
+          const mv = e.target.closest('[data-dm-move]');
+          if (mv) {
+            syncCurrentDomToDraft();
+            const [idxStr, dirStr] = mv.dataset.dmMove.split(':');
+            const idx = Number(idxStr), dir = Number(dirStr);
+            const arr = ensureDraftForKey(activeKey);
+            const targetIdx = idx + dir;
+            if (targetIdx >= 0 && targetIdx < arr.length) {
+              [arr[idx], arr[targetIdx]] = [arr[targetIdx], arr[idx]];
+              renderActiveMenuEditor();
+            }
+            return;
+          }
+          const del = e.target.closest('[data-dm-del]');
+          if (del) {
+            syncCurrentDomToDraft();
+            const idx = Number(del.dataset.dmDel);
+            const arr = ensureDraftForKey(activeKey);
+            arr.splice(idx, 1);
+            renderActiveMenuEditor();
+          }
+        });
+
+        itemsList.addEventListener('change', (e) => {
+          const pick = e.target.closest('.dm-it-pick');
+          if (pick && pick.value) {
+            const row = pick.closest('.dm-item-row');
+            const urlInp = row?.querySelector('.dm-it-url');
+            if (urlInp) urlInp.value = pick.value;
+          }
+        });
+
+        $('#btn-drawer-cancel', dlg)?.addEventListener('click', () => dlg.close());
+        $('#adm-dropmenu-form', dlg)?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          syncCurrentDomToDraft();
+
+          for (const [mKey, items] of Object.entries(draftItemsByKey)) {
+            const cleanItems = [];
+            for (const it of items) {
+              const lbl = String(it.label || '').trim();
+              if (!lbl) continue;
+              let u = String(it.url || '').trim().replace(/^#\/?/, '');
+              if (!u) {
+                const pType = (mKey === 'nile-cruises' || mKey === 'dahabiyas') ? 'cruise' : 'standard';
+                const pg = ensureLinkedCustomPage(st, { title: lbl, pageType: pType });
+                pg.navParent = mKey;
+                pg.showInNavbar = true;
+                pg.navLabel = lbl;
+                u = `page/${pg.slug}`;
+              } else if (u.startsWith('page/')) {
+                const slug = u.slice(5);
+                const existingPg = (st.customPages || []).find(p => p && p.slug === slug);
+                if (existingPg) {
+                  existingPg.navParent = mKey;
+                  existingPg.showInNavbar = true;
+                  existingPg.navLabel = lbl;
+                } else {
+                  const pType = (mKey === 'nile-cruises' || mKey === 'dahabiyas') ? 'cruise' : 'standard';
+                  const createdPg = ensureLinkedCustomPage(st, { title: lbl, slug, pageType: pType });
+                  createdPg.navParent = mKey;
+                  createdPg.showInNavbar = true;
+                  createdPg.navLabel = lbl;
+                  u = `page/${createdPg.slug}`;
+                }
+              }
+              cleanItems.push({ label: lbl, url: u });
+            }
+            s.dropMenus[mKey] = cleanItems;
+
+            // Any customPage that previously had navParent === mKey but is no longer in cleanItems gets showInNavbar = false
+            const activeUrlsInMenu = new Set(cleanItems.map(x => x.url));
+            (st.customPages || []).forEach(cp => {
+              if (cp && (cp.navParent || 'about') === mKey && cp.showInNavbar !== false) {
+                if (!activeUrlsInMenu.has(`page/${cp.slug}`)) {
+                  cp.showInNavbar = false;
+                }
+              }
+            });
+          }
+
+          st.settings = s;
+          dlg.close();
+          await finishSave(targetOrCb, 'تم حفظ وتحديث القوائم المنسدلة (Drop Menus) بنجاح ✓', beforeSnap);
+        });
+      }
+    });
+  }
+
+  function openCustomPageDrawer(st, pageId, targetOrCb, opts = {}) {
     const pg = (st.customPages || []).find(p => p.id === pageId);
     if (!pg) return;
     const beforeSnap = captureSnapshot();
     if (pg.pageType === 'cruise') ensureCustomPageCruiseDefaults(pg);
     let draftBlocks = JSON.parse(JSON.stringify(pg.blocks || []));
+    const prevNavParent = pg.navParent || 'about';
 
     const renderBlocks = (wrap) => {
       wrap.innerHTML = draftBlocks.map((blk, i) => {
@@ -3084,14 +3646,18 @@ window.NileTrailsAdmin = (() => {
 
     const isCruise = pg.pageType === 'cruise';
     const cs = pg.cruiseSections || {};
+    const navOptions = getAvailableNavParentOptions(st);
+    const currentPlacement = (pg.showInNavbar === false || pg.navParent === 'none')
+      ? 'none'
+      : (pg.navParent || (isCruise ? 'nile-cruises' : 'beyond-the-nile'));
 
     openSlideDrawer({
-      title: `تحرير وتحديد نوع الصفحة: ${pg.title}`,
+      title: opts.isNewWizard ? '📄 إنشاء صفحة جديدة وتحديد مكان وضعها في الـ Drop Menu' : `تحرير الصفحة ومكان وضعها: ${pg.title}`,
       subtitle: `/#/page/${pg.slug}`,
       bodyHtml: `
         <form id="adm-live-page-form" class="adm-drawer-form">
           <div class="adm-page-type-box" style="margin:0 0 14px;padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">
-            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">نوع الصفحة (هل هي صفحة عادية أم صفحة لـ Cruise؟)</span>
+            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">1. نوع الصفحة (هل هي صفحة عادية أم صفحة لـ Cruise؟)</span>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
               <label style="display:flex;align-items:flex-start;gap:8px;padding:10px;border-radius:8px;border:2px solid ${!isCruise ? '#c7a36a' : '#e2e8f0'};background:#fff;cursor:pointer">
                 <input type="radio" name="pageType" value="standard" ${!isCruise ? 'checked' : ''} data-live-ptype-radio>
@@ -3110,8 +3676,33 @@ window.NileTrailsAdmin = (() => {
             </div>
           </div>
 
+          <div class="adm-placement-box" style="margin:0 0 14px;padding:12px 14px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px">
+            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">2. 📍 أين سيتم وضع هذه الصفحة؟ (اختر الـ Drop Menu في الهيدر وأماكن الظهور)</span>
+            <div class="adm-form-grid">
+              <label class="full-col">اختر القائمة المنسدلة (Drop Menu) التي ستوضع الصفحة بداخلها *
+                <select name="navPlacement" id="live-page-nav-placement" style="font-weight:700;border-color:#d97706">
+                  ${navOptions.map(o => `<option value="${esc(o.value)}" ${currentPlacement === o.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}
+                </select>
+              </label>
+              <label>الاسم المعروض داخل الـ Drop Menu (اتركه فارغاً لاستخدام عنوان الصفحة)
+                <input type="text" name="navLabel" value="${esc(pg.navLabel || '')}" placeholder="افتراضياً: نفس عنوان الصفحة">
+              </label>
+              <label>ترتيب ظهور الصفحة داخل الـ Drop Menu
+                <select name="navPosition">
+                  <option value="end" ${pg.navPosition !== 'start' ? 'selected' : ''}>في نهاية القائمة المنسدلة</option>
+                  <option value="start" ${pg.navPosition === 'start' ? 'selected' : ''}>في بداية القائمة المنسدلة (أول عنصر)</option>
+                </select>
+              </label>
+            </div>
+            <div class="adm-toggles-row" style="margin-top:10px;background:#fff;border-color:#fde68a">
+              <label class="adm-switch"><input type="checkbox" name="enabled" ${pg.enabled !== false ? 'checked' : ''}><span>الصفحة منشورة</span></label>
+              <label class="adm-switch"><input type="checkbox" name="showOnHome" ${pg.showOnHome ? 'checked' : ''}><span>إظهار بطاقة بالصفحة الرئيسية</span></label>
+              <label class="adm-switch"><input type="checkbox" name="showInFooter" ${pg.showInFooter ? 'checked' : ''}><span>إظهار الرابط في الفوتر</span></label>
+            </div>
+          </div>
+
           <div class="adm-form-grid">
-            <label>عنوان الصفحة * <input type="text" name="title" value="${esc(pg.title)}" required autofocus></label>
+            <label>3. عنوان الصفحة (يُنشئ الرابط تلقائياً بنفس الاسم) * <input type="text" name="title" value="${esc(pg.title)}" required autofocus></label>
             <label>الوسم العلوي (Eyebrow) <input type="text" name="heroEyebrow" value="${esc(pg.heroEyebrow || pg.eyebrow || '')}"></label>
             <div class="full-col">${mediaFieldHtml('heroImage', 'صورة الغلاف (أو فيديو الخلفية)', pg.heroImage || 'assets/egypt-temple.webp', false)}</div>
             <label class="full-col">الوصف الرئيسي <textarea name="heroSub" rows="2">${esc(pg.heroSub || pg.subtitle || '')}</textarea></label>
@@ -3149,12 +3740,6 @@ window.NileTrailsAdmin = (() => {
             </div>
           </div>
 
-          <div class="adm-toggles-row" style="margin-top:10px">
-            <label class="adm-switch"><input type="checkbox" name="enabled" ${pg.enabled !== false ? 'checked' : ''}><span>منشورة</span></label>
-            <label class="adm-switch"><input type="checkbox" name="showInNavbar" ${pg.showInNavbar ? 'checked' : ''}><span>بالقائمة العلوية</span></label>
-            <label class="adm-switch"><input type="checkbox" name="showOnHome" ${pg.showOnHome ? 'checked' : ''}><span>بالرئيسية</span></label>
-            <label class="adm-switch"><input type="checkbox" name="showInFooter" ${pg.showInFooter ? 'checked' : ''}><span>بالفوتر</span></label>
-          </div>
           <hr class="adm-sep">
           <div class="adm-drawer-sec-head" style="flex-wrap:wrap;gap:8px">
             <h4>بلوكات المحتوى (${draftBlocks.length})</h4>
@@ -3171,7 +3756,7 @@ window.NileTrailsAdmin = (() => {
           <div id="live-page-blocks" style="display:grid;gap:10px"></div>
         </form>
       `,
-      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-live-page-form" class="adm-btn-gold">حفظ وتطبيق ✓</button>`,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-live-page-form" class="adm-btn-gold">${opts.isNewWizard ? 'إنشاء الصفحة ووضعها في القائمة الآن ✓' : 'حفظ وتطبيق ✓'}</button>`,
       onOpen: (dlg) => {
         const blkWrap = $('#live-page-blocks', dlg);
         renderBlocks(blkWrap);
@@ -3232,7 +3817,14 @@ window.NileTrailsAdmin = (() => {
           syncBlocksFromDom();
           const fd = new FormData(e.target);
           pg.pageType = fd.get('pageType') === 'cruise' ? 'cruise' : 'standard';
-          pg.title = fd.get('title');
+          const nextTitle = (fd.get('title') || '').trim() || pg.title;
+          const oldSlug = pg.slug;
+          pg.title = nextTitle;
+          const nextSlug = buildUniqueSlugForList(st.customPages || [], pg, nextTitle, 'page');
+          if (nextSlug && nextSlug !== oldSlug) {
+            pg.slug = nextSlug;
+            if (oldSlug) migrateRouteScopeData(st, 'page/' + oldSlug, 'page/' + nextSlug);
+          }
           pg.heroEyebrow = fd.get('heroEyebrow');
           pg.eyebrow = pg.heroEyebrow;
           pg.heroImage = fd.get('heroImage');
@@ -3260,13 +3852,25 @@ window.NileTrailsAdmin = (() => {
               booking: fd.get('cs_booking') === 'on'
             };
           }
+          const navPlacement = fd.get('navPlacement') || 'beyond-the-nile';
           pg.enabled = fd.get('enabled') === 'on';
-          pg.showInNavbar = fd.get('showInNavbar') === 'on';
+          pg.showInNavbar = navPlacement !== 'none';
+          pg.navParent = navPlacement === 'none' ? 'none' : navPlacement;
+          pg.navLabel = (fd.get('navLabel') || '').trim();
+          pg.navPosition = fd.get('navPosition') === 'start' ? 'start' : 'end';
           pg.showOnHome = fd.get('showOnHome') === 'on';
           pg.showInFooter = fd.get('showInFooter') === 'on';
           pg.blocks = draftBlocks;
+          syncPagePlacementInDropMenus(st, pg, prevNavParent);
           dlg.close();
-          await finishSave(targetOrCb, `تم حفظ صفحة "${pg.title}" (${pg.pageType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'})`, beforeSnap);
+          const chosenOpt = navOptions.find(o => o.value === navPlacement);
+          const placeTxt = navPlacement === 'none' ? '' : ` ووضعها في (${chosenOpt?.menuName || navPlacement})`;
+          await finishSave(() => {
+            if (opts.isNewWizard || location.hash.startsWith('#/page/' + oldSlug)) {
+              location.hash = `#/page/${pg.slug}`;
+            }
+            if (typeof targetOrCb === 'function') targetOrCb();
+          }, `تم حفظ صفحة "${pg.title}" (${pg.pageType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'})${placeTxt} ✓`, beforeSnap);
         });
       }
     });
@@ -3485,6 +4089,10 @@ window.NileTrailsAdmin = (() => {
       const scope = targetId.startsWith('page-options:') ? targetId.slice(13) : '';
       return openPageOptionsDrawer(st, scope, targetCb);
     }
+    if (targetId === 'dropmenus-all' || targetId.startsWith('dropmenu:')) {
+      const mKey = targetId.startsWith('dropmenu:') ? targetId.slice(9) : 'nile-cruises';
+      return openDropMenuDrawer(st, mKey, targetCb);
+    }
     if (targetId.startsWith('create:')) {
       const [, kind, ...argParts] = targetId.split(':');
       const arg = argParts.join(':') || '';
@@ -3520,13 +4128,16 @@ window.NileTrailsAdmin = (() => {
       if (kind === 'faq') {
         return openFaqDrawer(st, null, targetCb, arg || 'all');
       }
-      if (kind === 'page') {
+      if (kind === 'page-wizard' || kind === 'page-in-menu' || kind === 'page') {
         st.customPages = st.customPages || [];
-        const pType = arg === 'cruise' ? 'cruise' : 'standard';
+        const preMenu = kind === 'page-in-menu' ? (arg || 'nile-cruises') : (arg === 'cruise' ? 'nile-cruises' : 'beyond-the-nile');
+        const pType = (arg === 'cruise' || preMenu === 'nile-cruises' || preMenu === 'dahabiyas') ? 'cruise' : 'standard';
         const pg = buildDefaultCustomPage(pType);
+        pg.navParent = preMenu;
+        pg.showInNavbar = true;
         st.customPages.push(pg);
-        await commitAndFinish(pType === 'cruise' ? 'تم إنشاء صفحة كروز جديدة 🚢' : 'تم إنشاء صفحة عادية جديدة 📄');
-        return openCustomPageDrawer(st, pg.id, targetCb);
+        await commitAndFinish(pType === 'cruise' ? 'تم إنشاء صفحة كروز جديدة 🚢 — حدد اسمها والـ Drop Menu الخاص بها' : 'تم إنشاء صفحة جديدة 📄 — حدد اسمها والـ Drop Menu الخاص بها');
+        return openCustomPageDrawer(st, pg.id, targetCb, { isNewWizard: true });
       }
     }
 
@@ -3649,12 +4260,16 @@ window.NileTrailsAdmin = (() => {
               <label>رابط الزر الأساسي <input type="text" name="headerPrimaryUrl" value="${esc(s.headerPrimaryUrl || 'plan-your-journey')}" dir="ltr"></label>
             </div>
             <hr class="adm-sep">
-            <h4 style="margin:0 0 10px">تعديل وإخفاء القوائم الرئيسية بالهيدر</h4>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+              <h4 style="margin:0">تعديل وإخفاء القوائم الرئيسية والـ Drop Menus بالهيدر</h4>
+              <button type="button" class="adm-btn-gold-sm" data-open-dropmenu="nile-cruises">☰ إدارة عناصر جميع الـ Drop Menus</button>
+            </div>
             <div style="display:grid;gap:8px;margin-bottom:16px">
               ${navKeys.map(([k, defLbl]) => `
-                <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dce3e9;padding:8px 12px;border-radius:6px">
+                <div style="display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dce3e9;padding:8px 12px;border-radius:6px;flex-wrap:wrap">
                   <label class="adm-switch" style="min-width:85px"><input type="checkbox" name="showNav_${k}" ${!hiddenKeys.has(k) ? 'checked' : ''}><span>إظهار</span></label>
-                  <input type="text" name="lblNav_${k}" value="${esc(s.navLabels?.[k] || defLbl)}" style="flex:1;padding:7px 10px;border:1px solid #cbd3da;border-radius:4px">
+                  <input type="text" name="lblNav_${k}" value="${esc(s.navLabels?.[k] || defLbl)}" style="flex:1;min-width:160px;padding:7px 10px;border:1px solid #cbd3da;border-radius:4px">
+                  <button type="button" class="adm-btn-outline-sm" data-open-dropmenu="${esc(k)}">✏ تعديل الـ Drop Menu (${getResolvedMenuChildren(st, k).length})</button>
                 </div>
               `).join('')}
             </div>
@@ -3676,6 +4291,13 @@ window.NileTrailsAdmin = (() => {
         footerHtml: `<button type="button" class="adm-btn-outline" id="btn-live-cancel">إلغاء</button><button type="submit" form="live-sec-form" class="adm-btn-gold">حفظ وتحديث الهيدر ✓</button>`,
         onOpen: (dlg) => {
           $('#btn-live-cancel', dlg)?.addEventListener('click', () => dlg.close());
+          $$('[data-open-dropmenu]', dlg).forEach(b => {
+            b.addEventListener('click', () => {
+              const mk = b.dataset.openDropmenu || 'nile-cruises';
+              dlg.close();
+              openDropMenuDrawer(st, mk, targetCb);
+            });
+          });
           const bindDel = (root) => $$('.btn-del-cn', root).forEach(b => b.addEventListener('click', () => b.closest('.adm-custom-nav-row')?.remove()));
           bindDel(dlg);
           $('#btn-add-custom-nav', dlg)?.addEventListener('click', () => {
@@ -5341,6 +5963,10 @@ window.NileTrailsAdmin = (() => {
     ensureLinkedCustomPage,
     syncDomLinkAndCustomPage,
     DEFAULT_HOME_EXPERIENCES_DATA,
+    getResolvedMenuChildren,
+    getDefaultDropMenuChildren,
+    openDropMenuDrawer,
+    syncPagePlacementInDropMenus,
     ensureCustomPageCruiseDefaults,
     resolvePageTypeTarget,
     openLiveEditor: openLiveSectionEditor,

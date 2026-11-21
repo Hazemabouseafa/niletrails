@@ -280,33 +280,24 @@
 
   function getMenus() {
     const st = CMS.getState();
+    const adm = window.NileTrailsAdmin;
     const activeCruises = (st.cruises || []).filter(c => c.enabled !== false);
     const activeDahabiyas = (st.dahabiyas || []).filter(d => d.enabled !== false);
     const activeJourneys = (st.journeys || []).filter(j => j.enabled !== false);
     const activeDestinations = (st.destinations || []).filter(d => d.enabled !== false);
-    const customPages = (st.customPages || []).filter(cp => cp.enabled !== false && cp.showInNavbar);
+    const customPages = (st.customPages || []).filter(cp => cp.enabled !== false && cp.showInNavbar !== false && cp.navParent !== 'none');
 
-    // Ensure "Nubian and the Nile" is prominently first under Beyond the Nile
-    const beyondChildren = [
-      ['Nubian and the Nile (Sightseeing & Tours)', 'beyond-the-nile/nubian-and-the-nile'],
-      ...activeDestinations.filter(d => d.slug !== 'nubian-and-the-nile').map(d => [d.name, 'beyond-the-nile/' + d.slug])
-    ];
-
-    const customByParent = {};
     const topCustomMenus = [];
     customPages.forEach(cp => {
-      const pageUrl = `page/${cp.slug}`;
       if (cp.navParent === 'top') {
+        const pageUrl = `page/${cp.slug}`;
+        const pageLbl = cp.navLabel || cp.title;
         topCustomMenus.push({
           key: cp.slug,
-          name: cp.title,
+          name: pageLbl,
           url: pageUrl,
-          children: [[cp.title, pageUrl]]
+          children: adm?.getResolvedMenuChildren ? adm.getResolvedMenuChildren(st, cp.slug) : [[pageLbl, pageUrl]]
         });
-      } else {
-        const parentKey = cp.navParent || 'about';
-        if (!customByParent[parentKey]) customByParent[parentKey] = [];
-        customByParent[parentKey].push([cp.title, pageUrl]);
       }
     });
 
@@ -314,85 +305,87 @@
     const hiddenSet = new Set(st.settings?.hiddenNavKeys || []);
     const customNavItems = (st.settings?.customNavItems || [])
       .filter(ci => ci && ci.label)
-      .map((ci, idx) => ({
-        key: 'custom-nav-' + idx,
-        name: ci.label,
-        url: ci.url || '',
-        children: [[ci.label, ci.url || '']]
-      }));
+      .map((ci, idx) => {
+        const k = ci.key || ('custom-nav-' + idx);
+        const resolvedKids = adm?.getResolvedMenuChildren ? adm.getResolvedMenuChildren(st, k) : [[ci.label, ci.url || '']];
+        return {
+          key: k,
+          name: ci.label,
+          url: ci.url || (resolvedKids[0]?.[1] || ''),
+          children: resolvedKids.length ? resolvedKids : [[ci.label, ci.url || '']]
+        };
+      });
+
+    const resolveKids = (key, fallbackList) => {
+      if (adm?.getResolvedMenuChildren) return adm.getResolvedMenuChildren(st, key);
+      return fallbackList;
+    };
+
+    const beyondChildren = [
+      ['Nubian and the Nile (Sightseeing & Tours)', 'beyond-the-nile/nubian-and-the-nile'],
+      ...activeDestinations.filter(d => d.slug !== 'nubian-and-the-nile').map(d => [d.name, 'beyond-the-nile/' + d.slug])
+    ];
 
     const baseMenus = [
       {
         key: 'nile-cruises',
         name: navLabels['nile-cruises'] || 'Nile Cruises',
         url: 'nile-cruises',
-        children: [
+        children: resolveKids('nile-cruises', [
           ['All Nile Cruises', 'nile-cruises'],
           ['Luxury Cruises', 'nile-cruises?category=luxury'],
           ['Deluxe Cruises', 'nile-cruises?category=deluxe'],
           ...activeCruises.slice(0, 4).map(c => [`${c.title} (${c.nights}N)`, `nile-cruises/${c.slug}`]),
-          ...(customByParent['nile-cruises'] || []),
-          // Superior Cruises is ALWAYS the last option in Nile Cruises dropdown
           ['Superior Cruises', 'nile-cruises?category=superior']
-        ]
+        ])
       },
       {
         key: 'dahabiyas',
         name: navLabels['dahabiyas'] || 'Dahabiyas',
         url: 'dahabiyas',
-        children: [
+        children: resolveKids('dahabiyas', [
           ['Explore Dahabiyas', 'dahabiyas'],
           ['Luxury Sailing', 'dahabiyas?category=luxury'],
           ['Deluxe Traditional', 'dahabiyas?category=deluxe'],
           ['Private Dahabiyas', 'dahabiyas?category=private'],
           ...activeDahabiyas.map(d => [d.title, `dahabiyas/${d.slug}`]),
-          ...(customByParent['dahabiyas'] || []),
-          // Why Dahabiyas is ALWAYS the last option in Dahabiyas dropdown
           ['Why Dahabiyas', 'dahabiyas/why-sail-by-dahabiya']
-        ]
+        ])
       },
       {
         key: 'journeys',
         name: navLabels['journeys'] || 'Journeys',
         url: 'journeys',
-        children: [
-          ...activeJourneys.map(j => [j.name, 'journeys/' + j.slug]),
-          ...(customByParent['journeys'] || [])
-        ]
+        children: resolveKids('journeys', activeJourneys.map(j => [j.name, 'journeys/' + j.slug]))
       },
       {
         key: 'beyond-the-nile',
         name: navLabels['beyond-the-nile'] || 'Beyond the Nile',
         url: 'beyond-the-nile',
-        children: [
-          ...beyondChildren,
-          ...(customByParent['beyond-the-nile'] || [])
-        ]
+        children: resolveKids('beyond-the-nile', beyondChildren)
       },
       {
         key: 'nile-stories',
         name: navLabels['nile-stories'] || 'Nile Stories',
         url: 'nile-stories',
-        children: [
+        children: resolveKids('nile-stories', [
           ['All stories', 'nile-stories'],
           ['Nile Cruise Guide', 'nile-stories?category=nile-cruise-guide'],
           ['Dahabiya Life', 'nile-stories?category=dahabiya-life'],
-          ['Travel Tips', 'nile-stories'],
-          ...(customByParent['nile-stories'] || [])
-        ]
+          ['Travel Tips', 'nile-stories']
+        ])
       },
       {
         key: 'about',
         name: navLabels['about'] || 'About',
         url: 'about',
-        children: [
+        children: resolveKids('about', [
           ['Our Story', 'about/our-story'],
           ['Why NileTrails', 'about/why-niletrails'],
           ['Our Team', 'about/our-team'],
           ['Travel Information', 'travel-information'],
-          ['Contact', 'contact'],
-          ...(customByParent['about'] || [])
-        ]
+          ['Contact', 'contact']
+        ])
       },
       ...topCustomMenus,
       ...customNavItems
@@ -438,7 +431,8 @@
             <div class="nt-live-seg nt-page-type-seg" role="group" aria-label="تحديد نوع الصفحة">
               <button type="button" class="nt-live-btn ${curPageType === 'standard' ? 'is-primary' : ''}" data-live-edit-sec="set-page-type:${esc(curScopeNorm)}:standard" title="تحديد نوع الصفحة: صفحة عادية (محتوى وبلوكات مرنة)">📄 عادية</button>
               <button type="button" class="nt-live-btn ${curPageType === 'cruise' ? 'is-primary' : ''}" data-live-edit-sec="set-page-type:${esc(curScopeNorm)}:cruise" title="تحديد نوع الصفحة: صفحة كروز (برنامج إبحار، أيام، كبائن، أسعار وحجز)">🚢 كروز</button>
-              <button type="button" class="nt-live-btn" data-live-edit-sec="page-options:${esc(curScopeNorm)}" title="فتح إعدادات ونوع وخيارات الصفحة الحالية">⚙ خيارات الصفحة</button>
+              <button type="button" class="nt-live-btn" data-live-edit-sec="page-options:${esc(curScopeNorm)}" title="فتح إعدادات ونوع وخيارات الصفحة الحالية ومكان وضعها في الـ Drop Menu">⚙ خيارات الصفحة</button>
+              <button type="button" class="nt-live-btn is-primary" data-live-edit-sec="create:page-wizard" title="إنشاء صفحة جديدة وتحديد مكان وضعها في أي Drop Menu">📄+ صفحة جديدة</button>
             </div>
           </div>
           <div class="nt-live-toolbar-actions">
@@ -473,18 +467,19 @@
             <div class="nt-live-pop-anchor">
               <button type="button" class="nt-live-btn is-primary" popovertarget="nt-live-create-pop">+ إضافة ▾</button>
               <div id="nt-live-create-pop" popover class="nt-live-popover" dir="rtl">
-                <div class="nt-live-pop-head">إنشاء صفحة أو عنصر جديد في الموقع</div>
-                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page:standard">📄 إنشاء صفحة عادية جديدة (Standard Page)</button>
-                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page:cruise">🚢 إنشاء صفحة كروز جديدة (Cruise Page)</button>
-                <button type="button" class="nt-live-pop-item" data-live-edit-sec="page-options:${esc(curScopeNorm)}">⚙ تحديد نوع وخيارات الصفحة الحالية</button>
+                <div class="nt-live-pop-head">إنشاء صفحة أو تعديل القوائم المنسدلة</div>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page-wizard">📄 إنشاء صفحة جديدة وتحديد الـ Drop Menu الخاص بها</button>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page:cruise">🚢 إنشاء صفحة كروز جديدة وتحديد الـ Drop Menu</button>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="dropmenus-all">☰ تعديل القوائم المنسدلة (Drop Menus) وإضافة روابط</button>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="page-options:${esc(curScopeNorm)}">⚙ تحديد نوع وخيارات ومكان وضع الصفحة الحالية</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:cruise">🚢 إضافة نايل كروز جديد للأسطول</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:dahabiya">⛵ إضافة ذهبية جديدة للأسطول</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:sight">🏛 إضافة مزار سياحي جديد</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:addon">✨ إضافة Add-on / برنامج ملحق</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:faq:${esc(curScopeNorm)}">❓ إضافة سؤال شائع لهذه الصفحة (FAQ)</button>
-                <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:page">📄 صفحة مخصصة سريعة</button>
               </div>
             </div>
+            <button type="button" class="nt-live-btn" data-live-edit-sec="dropmenus-all" title="تعديل القوائم المنسدلة (Drop Menus) وترتيب عناصرها وإضافة صفحات بداخلها">☰ Drop Menu</button>
             <button type="button" class="nt-live-btn" data-live-edit-sec="header">☰ الهيدر</button>
             <button type="button" class="nt-live-btn" data-live-edit-sec="theme">🎨 التصميم</button>
             <button type="button" class="nt-live-btn" data-live-edit-sec="footer">⬇ الفوتر</button>
@@ -501,12 +496,18 @@
           ${menus.map(m => {
             const hasNavKey = st.settings?.navLabels && Object.prototype.hasOwnProperty.call(st.settings.navLabels, m.key);
             return `
-            <div class="nav-group">
-              <a class="nav-link" href="${p(m.url)}"><nt-tx${hasNavKey ? liveTextAttr(`settings.navLabels.${m.key}`) : ''}>${esc(m.name)}</nt-tx>${m.children?.length > 1 ? '<span class="chevron">⌄</span>' : ''}</a>
-              ${m.children?.length ? `
+            <div class="nav-group" data-nav-key="${esc(m.key)}">
+              <a class="nav-link" href="${p(m.url)}"><nt-tx${hasNavKey ? liveTextAttr(`settings.navLabels.${m.key}`) : ''}>${esc(m.name)}</nt-tx>${(m.children?.length > 1 || live) ? '<span class="chevron">⌄</span>' : ''}</a>
+              ${(m.children?.length || live) ? `
                 <div class="mega-menu">
                   <div class="menu-overline">Explore ${esc(m.name)}</div>
-                  ${m.children.map(([title, url]) => `<a href="${p(url)}">${esc(title)}<span>↗</span></a>`).join('')}
+                  ${(m.children || []).map(([title, url]) => `<a href="${p(url)}">${esc(title)}<span>↗</span></a>`).join('')}
+                  ${live ? `
+                    <div class="nt-dropmenu-live-actions" dir="rtl">
+                      <button type="button" class="nt-live-btn is-primary" data-live-edit-sec="dropmenu:${esc(m.key)}" title="تعديل عناصر وترتيب القائمة المنسدلة ${esc(m.name)}">✏ تعديل قائمة ${esc(m.name)}</button>
+                      <button type="button" class="nt-live-btn" data-live-edit-sec="create:page-in-menu:${esc(m.key)}" title="إنشاء صفحة جديدة ووضعها مباشرة داخل قائمة ${esc(m.name)}">📄 + إضافة صفحة هنا</button>
+                    </div>
+                  ` : ''}
                 </div>
               ` : ''}
             </div>
