@@ -148,6 +148,13 @@
     '03 / Full onboard cruise facilities & private Egyptologist guides'
   ];
 
+  const DEFAULT_HOME_EXPERIENCES = [
+    { id: 'exp-1', title: 'Nile Cruises', desc: 'Curated 3, 4 & 7-night programs with onboard facilities & private Egyptologist.', url: 'nile-cruises', image: IMG.cruise },
+    { id: 'exp-2', title: 'Dahabiyas', desc: 'Tradition, intimacy and the unhurried art of wind-powered sailing.', url: 'dahabiyas', image: IMG.sailing },
+    { id: 'exp-3', title: 'Nubian & the Nile', desc: '15 iconic temples, tombs & Nubian villages with private tour guide.', url: 'beyond-the-nile/nubian-and-the-nile', image: IMG.temple },
+    { id: 'exp-4', title: 'Beyond the Nile', desc: 'Cairo, Red Sea, White Desert, Oases and extraordinary stories.', url: 'beyond-the-nile', image: IMG.temple }
+  ];
+
   function getDefaultCabinsForPrice(basePrice = 750) {
     return [
       { id: 'triple-cabin', name: 'Triple Cabin', priceDelta: -20, desc: '3 persons sharing' },
@@ -168,12 +175,14 @@
     'signaturePoints': 'Private Egyptologist guide & tailor-made river pacing',
     'addons': { id: 'addon-new', title: 'New Program Extension', category: 'VIP Extension', duration: '1 Day', price: 180, priceUnit: 'per person', summary: 'Tailored extension — click to edit inline.', image: 'assets/egypt-temple.webp', enabled: true, showOnHome: true },
     'sightseeingPlaces': { id: 'sight-new', slug: 'new-excursion', title: 'New Guided Excursion', location: 'Luxor – East Bank', duration: 'Half Day', price: 85, priceUnit: 'person', shortDesc: 'Private guided tour — click to edit inline.', image: 'assets/sight-karnak.jpg', enabled: true },
-    'experiences': { id: 'exp-new', title: 'New Nile Experience', desc: 'Explore the river at your own pace.', url: 'nile-cruises', image: 'assets/nile-sailing.webp' }
+    'experiences': { id: 'exp-new', title: 'New Nile Experience', desc: 'Explore the river at your own pace.', url: 'nile-cruises', image: 'assets/nile-sailing.webp' },
+    'items': { num: '01', title: 'New Featured Experience', desc: 'Click to edit title, image and description — a dedicated link & page are created automatically.', text: 'Click to edit title, image and description.', image: 'assets/nile-sailing.webp' }
   };
 
   function getSampleForListPath(listPath, fallbackKey = '', basePrice = 750) {
     if (fallbackKey === 'DEFAULT_FACILITIES') return [...(CMS.DEFAULT_FACILITIES || [FALLBACK_SAMPLES.facilities])];
     if (fallbackKey === 'signaturePoints') return [...DEFAULT_SIG_POINTS];
+    if (fallbackKey === 'DEFAULT_HOME_EXPERIENCES') return JSON.parse(JSON.stringify(DEFAULT_HOME_EXPERIENCES));
     if (fallbackKey === 'cabins') return getDefaultCabinsForPrice(basePrice);
     const tail = String(listPath || '').split('.').pop();
     return FALLBACK_SAMPLES[fallbackKey] || FALLBACK_SAMPLES[tail] || 'New Element — click to edit';
@@ -673,7 +682,7 @@
           <div class="spc-price-row">
             <div class="spc-price-box">
               <small>GUIDED TOUR PRICE</small>
-              <strong>${cur}${place.price} <span>/ <nt-tx${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`) : ''}>${esc(place.priceUnit || 'person')}</nt-tx></span></strong>
+              <strong>${cur}<span${!pageScoped && place.id ? liveTextAttr(`sightseeingPlaces[id=${place.id}].price`) : ''}>${place.price}</span> <span>/ <nt-tx${!pageScoped ? liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`) : ''}>${esc(place.priceUnit || 'person')}</nt-tx></span></strong>
             </div>
             <div class="spc-actions">
               <a href="${p(seeMoreUrl)}" class="spc-see-more-btn">See More <span>↗</span></a>
@@ -710,6 +719,7 @@
     const titlePath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage || kind === 'cruise' || kind === 'dahabiya' || kind === 'story' ? 'title' : 'name'}` : '';
     const subPath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage ? 'heroSub' : 'sub'}` : '';
     const mediaPath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].${isPage ? 'heroImage' : 'image'}` : '';
+    const pricePath = (!pageScoped && item.id) ? `${collKey}[id=${item.id}].basePrice` : '';
 
     return `<article class="collection-card"${!pageScoped ? liveListAttr(collKey, 'id:' + (item.id || item.slug), cardKindMap[kind] || 'بطاقة', { preview: name }) : ''}>
       <a class="card-photo" href="${p(slug)}">
@@ -736,7 +746,7 @@
           </div>
         ` : ''}
         <div class="card-footer">
-          <span>${minPrice ? `From <strong>${cur}${minPrice}</strong> / person` : (kind === 'cruise' || kind === 'dahabiya' ? 'Tailored quotation' : kind === 'journey' ? 'Designed around you' : 'Discover more')}</span>
+          <span>${minPrice ? `From <strong>${cur}<span${liveTextAttr(pricePath)}>${minPrice}</span></strong> / person` : (kind === 'cruise' || kind === 'dahabiya' ? 'Tailored quotation' : kind === 'journey' ? 'Designed around you' : 'Discover more')}</span>
           <a href="${p(slug)}" aria-label="Explore ${esc(name)}">↗</a>
         </div>
       </div>
@@ -744,11 +754,11 @@
   }
 
   function experienceCard(image, n, name, text, href, classname = '', eager = false, expId = '') {
-    const hasExp = expId && (CMS.getState().homeConfig?.experiences || []).some(e => e.id === expId);
-    const titlePath = hasExp ? `homeConfig.experiences[id=${expId}].title` : '';
-    const descPath = hasExp ? `homeConfig.experiences[id=${expId}].desc` : '';
-    const mediaPath = hasExp ? `homeConfig.experiences[id=${expId}].image` : '';
-    return `<a class="experience-tile ${classname}" href="${p(href)}"${hasExp ? liveListAttr('homeConfig.experiences', 'id:' + expId, 'تجربة رئيسية', { preview: name }) : ''}><div class="tile-image">${photo(image, name, '', eager, mediaPath)}</div><div class="tile-shade"></div>${liveCardCtrl('experiences', 'تعديل الكارت')}<div class="tile-top">0${n}<span>EXPERIENCE</span></div><div class="tile-bottom"><h3${liveTextAttr(titlePath)}>${name}</h3><p${liveTextAttr(descPath)}>${text}</p><span>Explore this way <b>↗</b></span></div></a>`;
+    const titlePath = expId ? `homeConfig.experiences[id=${expId}].title` : '';
+    const descPath = expId ? `homeConfig.experiences[id=${expId}].desc` : '';
+    const mediaPath = expId ? `homeConfig.experiences[id=${expId}].image` : '';
+    const hasCustomArray = Array.isArray(CMS.getState().homeConfig?.experiences) && CMS.getState().homeConfig.experiences.length > 0;
+    return `<a class="experience-tile ${classname}" href="${p(href)}"${expId ? liveListAttr('homeConfig.experiences', 'id:' + expId, 'بطاقة تجربة (صورة ولينك)', { fallbackKey: hasCustomArray ? '' : 'DEFAULT_HOME_EXPERIENCES', preview: name }) : ''}><div class="tile-image">${photo(image, name, '', eager, mediaPath)}</div><div class="tile-shade"></div>${liveCardCtrl('experiences', 'تعديل الكارت')}<div class="tile-top">0${n}<span>EXPERIENCE</span></div><div class="tile-bottom"><h3${liveTextAttr(titlePath)}>${name}</h3><p${liveTextAttr(descPath)}>${text}</p><span>Explore this way <b>↗</b></span></div></a>`;
   }
 
   function home() {
@@ -768,12 +778,7 @@
       ? hc.heroVideo
       : (isVideoMediaUrl(hc.heroImage) ? hc.heroImage : (hc.heroVideo === '' ? '' : V + 'hero-main.mp4'));
     const heroVideoSrc = isVideoMediaUrl(rawHeroMedia) ? rawHeroMedia : '';
-    const experiencesList = (Array.isArray(hc.experiences) && hc.experiences.length) ? hc.experiences : [
-      { id: 'exp-1', title: 'Nile Cruises', desc: 'Curated 3, 4 & 7-night programs with onboard facilities & private Egyptologist.', url: 'nile-cruises', image: IMG.cruise },
-      { id: 'exp-2', title: 'Dahabiyas', desc: 'Tradition, intimacy and the unhurried art of wind-powered sailing.', url: 'dahabiyas', image: IMG.sailing },
-      { id: 'exp-3', title: 'Nubian & the Nile', desc: '15 iconic temples, tombs & Nubian villages with private tour guide.', url: 'beyond-the-nile/nubian-and-the-nile', image: IMG.temple },
-      { id: 'exp-4', title: 'Beyond the Nile', desc: 'Cairo, Red Sea, White Desert, Oases and extraordinary stories.', url: 'beyond-the-nile', image: IMG.temple }
-    ];
+    const experiencesList = (Array.isArray(hc.experiences) && hc.experiences.length) ? hc.experiences : DEFAULT_HOME_EXPERIENCES;
     const sigPoints = Array.isArray(hc.signaturePoints) ? hc.signaturePoints : DEFAULT_SIG_POINTS;
 
     const sectionRenderers = {
@@ -821,6 +826,7 @@
           <div class="experience-layout">
             ${experiencesList.map((exp, idx) => experienceCard(exp.image || IMG.sailing, idx + 1, esc(exp.title), esc(exp.desc), exp.url || 'nile-cruises', idx === 0 ? 'tile-large' : '', true, exp.id || '')).join('')}
           </div>
+          ${liveListAddBtn('homeConfig.experiences', 'بطاقة تجربة (صورة ولينك)', Array.isArray(hc.experiences) && hc.experiences.length ? '' : 'DEFAULT_HOME_EXPERIENCES')}
         </section>`,
       featuredCruises: () => featuredCruises.length ? `
         <section class="featured-section section-space">
@@ -829,6 +835,7 @@
             <div class="card-grid three">
               ${featuredCruises.slice(0, 6).map(x => miniCard(x, x.kind || 'cruise', true)).join('')}
             </div>
+            ${liveListAddBtn('cruises', 'نايل كروز')}
           </div>
         </section>` : '',
       sightseeingHome: () => sightseeing.length ? `
@@ -837,6 +844,7 @@
           <div class="sight-cards-grid">
             ${sightseeing.slice(0, 6).map(pl => renderSightseeingCard(pl, { showAddToggle: false, eager: true })).join('')}
           </div>
+          ${liveListAddBtn('sightseeingPlaces', 'مزار سياحي')}
           <div style="text-align:center;margin-top:32px">
             ${button(`<nt-tx${liveTextAttr('homeConfig.sightBtnText')}>${esc(hc.sightBtnText || 'Explore All 15 Sightseeing Places & Prices')}</nt-tx>`, 'beyond-the-nile/nubian-and-the-nile', 'btn-gold')}
           </div>
@@ -874,7 +882,7 @@
                   ${liveCardCtrl('addon:' + ad.id, 'تعديل الإضافة')}
                 </div>
                 <div class="card-content">
-                  <div class="card-topline"><span${liveTextAttr(`addons[id=${ad.id}].category`)}>${esc(ad.category)}</span><strong>+${cur}${ad.price} <small>${esc(ad.priceUnit)}</small></strong></div>
+                  <div class="card-topline"><span${liveTextAttr(`addons[id=${ad.id}].category`)}>${esc(ad.category)}</span><strong>+${cur}<span${liveTextAttr(`addons[id=${ad.id}].price`)}>${ad.price}</span> <small${liveTextAttr(`addons[id=${ad.id}].priceUnit`)}>${esc(ad.priceUnit)}</small></strong></div>
                   <h3${liveTextAttr(`addons[id=${ad.id}].title`)}>${esc(ad.title)}</h3>
                   <p class="card-excerpt"${liveTextAttr(`addons[id=${ad.id}].summary`)}>${esc(ad.summary)}</p>
                   <div class="card-footer">
@@ -885,6 +893,7 @@
               </article>
             `).join('')}
           </div>
+          ${liveListAddBtn('addons', 'إضافة برنامج')}
         </section>` : '',
       journeysFeature: () => `
         <section class="journey-feature">
@@ -896,8 +905,8 @@
               ${button(`<nt-tx${liveTextAttr('homeConfig.journeysBtnText')}>${esc(hc.journeysBtnText || 'Explore Journeys')}</nt-tx>`, hc.journeysBtnUrl || 'journeys', 'btn-gold')}
             </div>
             <div class="journey-feature-tiles">
-              <a href="${p('journeys/classic-nile-journey')}" class="journey-feature-card">${photo(hc.journeysCard1Image || IMG.temple, hc.journeysCard1Title || 'Classic Nile Journey', '', false, 'homeConfig.journeysCard1Image')}${liveCardCtrl('journeysFeature', 'تعديل الكارت')}<div><small${liveTextAttr('homeConfig.journeysCard1Sub')}>${esc(hc.journeysCard1Sub || '01 / THE ESSENTIALS')}</small><h3${liveTextAttr('homeConfig.journeysCard1Title')}>${esc(hc.journeysCard1Title || 'Classic Nile Journey')}</h3><span>Discover the route ↗</span></div></a>
-              <a href="${p('beyond-the-nile/nubian-and-the-nile')}" class="journey-feature-card lower">${photo(hc.journeysCard2Image || IMG.sailing, hc.journeysCard2Title || 'Nubian & the Nile Sightseeing', '', false, 'homeConfig.journeysCard2Image')}${liveCardCtrl('journeysFeature', 'تعديل الكارت')}<div><small${liveTextAttr('homeConfig.journeysCard2Sub')}>${esc(hc.journeysCard2Sub || '02 / BEYOND THE NILE')}</small><h3${liveTextAttr('homeConfig.journeysCard2Title')}>${esc(hc.journeysCard2Title || 'Nubian & the Nile Sightseeing')}</h3><span>Explore 15 iconic places ↗</span></div></a>
+              <a href="${p(hc.journeysCard1Url || 'journeys/classic-nile-journey')}" class="journey-feature-card">${photo(hc.journeysCard1Image || IMG.temple, hc.journeysCard1Title || 'Classic Nile Journey', '', false, 'homeConfig.journeysCard1Image')}${liveCardCtrl('journeysFeature', 'تعديل الكارت')}<div><small${liveTextAttr('homeConfig.journeysCard1Sub')}>${esc(hc.journeysCard1Sub || '01 / THE ESSENTIALS')}</small><h3${liveTextAttr('homeConfig.journeysCard1Title')}>${esc(hc.journeysCard1Title || 'Classic Nile Journey')}</h3><span>Discover the route ↗</span></div></a>
+              <a href="${p(hc.journeysCard2Url || 'beyond-the-nile/nubian-and-the-nile')}" class="journey-feature-card lower">${photo(hc.journeysCard2Image || IMG.sailing, hc.journeysCard2Title || 'Nubian & the Nile Sightseeing', '', false, 'homeConfig.journeysCard2Image')}${liveCardCtrl('journeysFeature', 'تعديل الكارت')}<div><small${liveTextAttr('homeConfig.journeysCard2Sub')}>${esc(hc.journeysCard2Sub || '02 / BEYOND THE NILE')}</small><h3${liveTextAttr('homeConfig.journeysCard2Title')}>${esc(hc.journeysCard2Title || 'Nubian & the Nile Sightseeing')}</h3><span>Explore 15 iconic places ↗</span></div></a>
             </div>
           </div>
         </section>`,
@@ -907,6 +916,7 @@
           <div class="story-row">
             ${activeStories.slice(0, 3).map(s => `<a href="${p('nile-stories/' + s.slug)}" class="story-tile"${liveListAttr('stories', 'id:' + s.id, 'مقال نيلي', { preview: s.title })}>${photo(s.image, s.title, '', false, `stories[id=${s.id}].image`)}${liveCardCtrl('collection:stories:' + s.id, 'تعديل المقال')}<div><span${liveTextAttr(`stories[id=${s.id}].category`)}>${esc(s.category)}</span><h3${liveTextAttr(`stories[id=${s.id}].title`)}>${esc(s.title)}</h3><small>Read the story ↗</small></div></a>`).join('')}
           </div>
+          ${liveListAddBtn('stories', 'مقال نيلي')}
         </section>` : '',
       closingBanner: () => {
         const closingSrc = hc.closingImage || IMG.temple;
@@ -1229,7 +1239,7 @@
                   <button type="button" class="nct-jtab ${isAct ? 'active' : ''}" data-prog-switch="${esc(prog.slug)}" role="tab" aria-selected="${isAct}"${liveListAttr(`${vPath}.programs`, 'id:' + prog.id, 'برنامج كروز', { preview: tabTitle })}>
                     <span${liveTextAttr(`${tp}.${prog.tabLabel !== undefined ? 'tabLabel' : 'duration'}`)}>${esc(tabTitle)}</span>
                     <small${liveTextAttr(`${tp}.${prog.tabSub !== undefined ? 'tabSub' : 'route'}`)}>${esc(tabSub)}</small>
-                    <em class="nct-jtab-price">From ${cur}${prog.basePrice} pp</em>
+                    <em class="nct-jtab-price">From ${cur}<span${liveTextAttr(`${tp}.basePrice`)}>${prog.basePrice}</span> pp</em>
                   </button>
                 `;
               }).join('')}
@@ -1342,7 +1352,7 @@
                 <div class="nct-pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18v10H3zM3 11h18M7 7V5h10v2"/></svg></div>
                 <h4>Triple Cabin</h4>
                 <div class="nct-pc-sub">3 persons sharing</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerTriple}" data-winter="${winterTriple}">${summerTriple}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="triple" data-prog-path="${esc(progPath)}" data-summer="${summerTriple}" data-winter="${winterTriple}"${liveTextAttr(`${progPath}.pricingSeasons.summer.triple`)}>${summerTriple}</span><span> /pp</span></div>
                 <div class="nct-pc-note">per person, full board</div>
               </div>
               <div class="nct-pcard pop is-selected" data-select-cabin="Double Cabin" role="button" tabindex="0" aria-label="Select Double Cabin">
@@ -1350,14 +1360,14 @@
                 <div class="nct-pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18v10H3zM3 11h18"/></svg></div>
                 <h4>Double Cabin</h4>
                 <div class="nct-pc-sub">2 persons sharing</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerDouble}" data-winter="${winterDouble}">${summerDouble}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="double" data-prog-path="${esc(progPath)}" data-summer="${summerDouble}" data-winter="${winterDouble}"${liveTextAttr(`${progPath}.pricingSeasons.summer.double`)}>${summerDouble}</span><span> /pp</span></div>
                 <div class="nct-pc-note">most chosen by couples</div>
               </div>
               <div class="nct-pcard" data-select-cabin="Single Cabin" role="button" tabindex="0" aria-label="Select Single Cabin">
                 <div class="nct-pc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16v10H4zM4 11h16"/></svg></div>
                 <h4>Single Cabin</h4>
                 <div class="nct-pc-sub">Private occupancy</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerSingle}" data-winter="${winterSingle}">${summerSingle}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="single" data-prog-path="${esc(progPath)}" data-summer="${summerSingle}" data-winter="${winterSingle}"${liveTextAttr(`${progPath}.pricingSeasons.summer.single`)}>${summerSingle}</span><span> /pp</span></div>
                 <div class="nct-pc-note">sole-use supplement included</div>
               </div>
             </div>
@@ -1431,10 +1441,10 @@
                     <label class="cabin-radio-card" for="cabin-${esc(cb.id || idx)}"${liveListAttr(`${progPath}.cabins`, 'idx:' + idx, 'فئة كابينة', { fallbackKey: hasProgCabins ? '' : 'cabins', basePrice: activeProg.basePrice, preview: cb.name })}>
                       <input type="radio" id="cabin-${esc(cb.id || idx)}" name="cabinName" value="${esc(cb.name)}" data-cabin-delta="${Number(cb.priceDelta) || 0}" ${idx === 1 || (idx === 0 && cabins.length === 1) ? 'checked' : ''}>
                       <div class="cabin-card-top">
-                        <strong${hasProgCabins ? liveTextAttr(`${progPath}.cabins.${idx}.name`) : ''}>${esc(cb.name)}</strong>
-                        <span class="cabin-price-tag">${Number(cb.priceDelta) > 0 ? `+${cur}${cb.priceDelta} pp` : Number(cb.priceDelta) < 0 ? `${cur}${cb.priceDelta} pp` : `Standard (${cur}${basePrice} pp)`}</span>
+                        <strong${liveTextAttr(`${progPath}.cabins.${idx}.name`)}>${esc(cb.name)}</strong>
+                        <span class="cabin-price-tag">${Number(cb.priceDelta) > 0 ? `+${cur}<span${liveTextAttr(`${progPath}.cabins.${idx}.priceDelta`)}>${cb.priceDelta}</span> pp` : Number(cb.priceDelta) < 0 ? `${cur}<span${liveTextAttr(`${progPath}.cabins.${idx}.priceDelta`)}>${cb.priceDelta}</span> pp` : `Standard (${cur}<span${liveTextAttr(`${progPath}.basePrice`)}>${basePrice}</span> pp)`}</span>
                       </div>
-                      <small${hasProgCabins ? liveTextAttr(`${progPath}.cabins.${idx}.desc`) : ''}>${esc(cb.desc || '')}</small>
+                      <small${liveTextAttr(`${progPath}.cabins.${idx}.desc`)}>${esc(cb.desc || '')}</small>
                     </label>
                   `).join('')}
                 </div>
@@ -1765,7 +1775,7 @@
               ${photo(place.image, place.title, '', false, `sightseeingPlaces[id=${place.id}].image`)}
               <div class="sight-detail-price-pill">
                 <small>GUIDED EXCURSION PRICE</small>
-                <strong>${cur}${place.price} <span>/ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`)}>${esc(place.priceUnit || 'per person')}</nt-tx></span></strong>
+                <strong>${cur}<span${liveTextAttr(`sightseeingPlaces[id=${place.id}].price`)}>${place.price}</span> <span>/ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`)}>${esc(place.priceUnit || 'per person')}</nt-tx></span></strong>
               </div>
             </div>
 
@@ -1869,7 +1879,7 @@
             <div class="nct-bookcard">
               <div class="nct-bc-top">
                 <div class="nct-bc-from">Guided Sightseeing Rate</div>
-                <div class="nct-bc-price">${cur}${place.price} <span>/ ${esc(place.priceUnit || 'person')}</span></div>
+                <div class="nct-bc-price">${cur}<span${liveTextAttr(`sightseeingPlaces[id=${place.id}].price`)}>${place.price}</span> <span>/ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${place.id}].priceUnit`)}>${esc(place.priceUnit || 'person')}</nt-tx></span></div>
                 <div class="nct-bc-rate"><span class="stars">★★★★★</span> Private Egyptologist & Tickets</div>
               </div>
               <div class="nct-bc-body">
@@ -1961,10 +1971,10 @@
               <tbody>
                 ${places.map(pl => `
                   <tr>
-                    <td><span class="tbl-loc-badge">📍 ${esc(pl.location)}</span></td>
-                    <td><strong>${esc(pl.title)}</strong></td>
-                    <td>${esc(pl.highlights)}</td>
-                    <td><strong class="tbl-price">${cur}${pl.price}</strong> <small>/ ${esc(pl.priceUnit || 'pp')}</small></td>
+                    <td><span class="tbl-loc-badge">📍 <nt-tx${liveTextAttr(`sightseeingPlaces[id=${pl.id}].location`)}>${esc(pl.location)}</nt-tx></span></td>
+                    <td><strong${liveTextAttr(`sightseeingPlaces[id=${pl.id}].title`)}>${esc(pl.title)}</strong></td>
+                    <td${liveTextAttr(`sightseeingPlaces[id=${pl.id}].highlights`)}>${esc(pl.highlights)}</td>
+                    <td><strong class="tbl-price">${cur}<span${liveTextAttr(`sightseeingPlaces[id=${pl.id}].price`)}>${pl.price}</span></strong> <small>/ <nt-tx${liveTextAttr(`sightseeingPlaces[id=${pl.id}].priceUnit`)}>${esc(pl.priceUnit || 'pp')}</nt-tx></small></td>
                     <td><a href="${p('beyond-the-nile/nubian-and-the-nile/' + pl.slug)}" class="tbl-seemore-link">See More ↗</a></td>
                   </tr>
                 `).join('')}
@@ -1996,16 +2006,28 @@
         case 'cards-grid':
           return `<section class="wrap section-space">
             ${sectionTitle(esc(blk.eyebrow || 'HIGHLIGHTS'), `<span${liveTextAttr(`${bPath}.heading`, true)}>${blk.heading || 'Key Highlights'}</span>`)}
-            <div class="three-notes">
-              ${(blk.items || []).map((it, idx) => `
-                <div${liveListAttr(`${bPath}.items`, 'idx:' + idx, 'بطاقة عرض', { preview: it.title })}>
-                  <b>0${idx + 1}</b>
-                  <h3${liveTextAttr(`${bPath}.items.${idx}.title`)}>${esc(it.title)}</h3>
-                  <p${liveTextAttr(`${bPath}.items.${idx}.${it.desc !== undefined ? 'desc' : 'text'}`)}>${esc(it.desc || it.text || '')}</p>
-                </div>
-              `).join('')}
+            <div class="card-grid three">
+              ${(blk.items || []).map((it, idx) => {
+                const itUrl = it.url || ('page/' + (window.NileTrailsAdmin?.slugify?.(it.title) || ('card-' + (idx + 1))));
+                return `
+                <article class="collection-card"${liveListAttr(`${bPath}.items`, 'idx:' + idx, 'بطاقة صورة ولينك', { preview: it.title })}>
+                  <a class="card-photo" href="${p(itUrl)}">
+                    ${photo(it.image || pageHeroImage || IMG.sailing, it.title || '', '', false, `${bPath}.items.${idx}.image`)}
+                    <span class="card-hover">Open page ↗</span>
+                  </a>
+                  <div class="card-content">
+                    <div class="card-topline"><span>0${idx + 1}</span></div>
+                    <a href="${p(itUrl)}"><h3${liveTextAttr(`${bPath}.items.${idx}.title`)}>${esc(it.title)}</h3></a>
+                    <p class="card-excerpt"${liveTextAttr(`${bPath}.items.${idx}.${it.desc !== undefined ? 'desc' : 'text'}`)}>${esc(it.desc || it.text || '')}</p>
+                    <div class="card-footer">
+                      <span>Explore details</span>
+                      <a href="${p(itUrl)}" aria-label="Explore ${esc(it.title)}">↗</a>
+                    </div>
+                  </div>
+                </article>
+              `;}).join('')}
             </div>
-            ${liveListAddBtn(`${bPath}.items`, 'بطاقة عرض')}
+            ${liveListAddBtn(`${bPath}.items`, 'بطاقة صورة ولينك')}
           </section>`;
         case 'cta-banner':
           return `<section class="wrap section-space" style="text-align:center">
@@ -2311,20 +2333,20 @@
               <div class="nct-pcard" data-select-cabin="Triple Cabin" role="button" tabindex="0">
                 <h4>Triple Cabin</h4>
                 <div class="nct-pc-sub">3 persons sharing</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerTriple}" data-winter="${winterTriple}">${summerTriple}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="triple" data-prog-path="${esc(basePath)}" data-summer="${summerTriple}" data-winter="${winterTriple}"${liveTextAttr(`${basePath}.pricingSeasons.summer.triple`)}>${summerTriple}</span><span> /pp</span></div>
                 <div class="nct-pc-note">per person, full board</div>
               </div>
               <div class="nct-pcard pop is-selected" data-select-cabin="Double Cabin" role="button" tabindex="0">
                 <span class="nct-pop-tag">MOST POPULAR</span>
                 <h4>Double Cabin</h4>
                 <div class="nct-pc-sub">2 persons sharing</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerDouble}" data-winter="${winterDouble}">${summerDouble}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="double" data-prog-path="${esc(basePath)}" data-summer="${summerDouble}" data-winter="${winterDouble}"${liveTextAttr(`${basePath}.pricingSeasons.summer.double`)}>${summerDouble}</span><span> /pp</span></div>
                 <div class="nct-pc-note">most chosen by couples</div>
               </div>
               <div class="nct-pcard" data-select-cabin="Single Cabin" role="button" tabindex="0">
                 <h4>Single Cabin</h4>
                 <div class="nct-pc-sub">Private occupancy</div>
-                <div class="nct-pc-price">${cur}<span class="nct-pv" data-summer="${summerSingle}" data-winter="${winterSingle}">${summerSingle}</span><span> /pp</span></div>
+                <div class="nct-pc-price">${cur}<span class="nct-pv" data-tier="single" data-prog-path="${esc(basePath)}" data-summer="${summerSingle}" data-winter="${winterSingle}"${liveTextAttr(`${basePath}.pricingSeasons.summer.single`)}>${summerSingle}</span><span> /pp</span></div>
                 <div class="nct-pc-note">sole-use supplement included</div>
               </div>
             </div>
@@ -2392,7 +2414,7 @@
                       <input type="radio" id="cabin-${esc(cb.id || idx)}" name="cabinName" value="${esc(cb.name)}" data-cabin-delta="${Number(cb.priceDelta) || 0}" ${idx === 1 || (idx === 0 && cabins.length === 1) ? 'checked' : ''}>
                       <div class="cabin-card-top">
                         <strong${liveTextAttr(`${basePath}.cabins.${idx}.name`)}>${esc(cb.name)}</strong>
-                        <span class="cabin-price-tag">${Number(cb.priceDelta) > 0 ? `+${cur}${cb.priceDelta} pp` : Number(cb.priceDelta) < 0 ? `${cur}${cb.priceDelta} pp` : `Standard (${cur}${basePrice} pp)`}</span>
+                        <span class="cabin-price-tag">${Number(cb.priceDelta) > 0 ? `+${cur}<span${liveTextAttr(`${basePath}.cabins.${idx}.priceDelta`)}>${cb.priceDelta}</span> pp` : Number(cb.priceDelta) < 0 ? `${cur}<span${liveTextAttr(`${basePath}.cabins.${idx}.priceDelta`)}>${cb.priceDelta}</span> pp` : `Standard (${cur}<span${liveTextAttr(`${basePath}.basePrice`)}>${basePrice}</span> pp)`}</span>
                       </div>
                       <small${liveTextAttr(`${basePath}.cabins.${idx}.desc`)}>${esc(cb.desc || '')}</small>
                     </label>
@@ -2544,7 +2566,20 @@
         </aside>` : ''}
       </section>
       ${renderPageBlocksList(page.blocks || [], basePath, page.title, page.heroEyebrow || 'EXPLORE', page.heroImage)}
+      ${renderLivePageAddBlockBar(curScope)}
     `;
+  }
+
+  function renderLivePageAddBlockBar(curScope) {
+    if (!isLiveEdit() || !curScope || curScope.startsWith('admin')) return '';
+    return liveActionBar('إضافة قسم جديد في هذه الصفحة مباشرة (Live Section Builder)', [
+      { target: `add-page-block:${curScope}:cards-grid`, label: '🖼🔗 + شبكة كروت (صور وروابط)', primary: true },
+      { target: `add-page-block:${curScope}:text-image`, label: '📝 + نص وصورة / فيديو' },
+      { target: `add-page-block:${curScope}:cruise-itinerary`, label: '📅 + جدول أيام كروز' },
+      { target: `add-page-block:${curScope}:cruise-pricing`, label: '💲 + بطاقات أسعار كروز' },
+      { target: `add-page-block:${curScope}:highlights`, label: '✦ + شريط مميزات' },
+      { target: `add-page-block:${curScope}:cta-banner`, label: '📣 + بانر زر وإجراء CTA' }
+    ]);
   }
 
   function customPageView(slug) {
@@ -2568,7 +2603,8 @@
         { target: 'create:page:standard', label: '+ صفحة عادية جديدة 📄' },
         { target: 'create:page:cruise', label: '+ صفحة كروز جديدة 🚢' }
       ])}
-      ${renderPageBlocksList(page.blocks || [], `customPages[id=${page.id}]`, page.title, pageEyebrow, page.heroImage)}`;
+      ${renderPageBlocksList(page.blocks || [], `customPages[id=${page.id}]`, page.title, pageEyebrow, page.heroImage)}
+      ${renderLivePageAddBlockBar(curScope)}`;
     return liveSecWrap(`page:${page.id}`, `صفحة مخصصة: ${page.title}`, html);
   }
 
@@ -2911,6 +2947,24 @@
     };
 
     walk(rootEl);
+
+    // Sync any page-scoped sightseeing or addon price text overrides into checkbox data attributes for the live calculator
+    $$('.sight-place-card', rootEl).forEach(card => {
+      const priceEl = card.querySelector('.spc-price-box strong');
+      const chk = card.querySelector('.sight-journey-checkbox');
+      if (priceEl && chk) {
+        const m = priceEl.textContent.match(/\d+(?:\.\d+)?/);
+        if (m) chk.dataset.sightPrice = m[0];
+      }
+    });
+    $$('.addon-select-card', rootEl).forEach(card => {
+      const priceEl = card.querySelector('.addon-price');
+      const chk = card.querySelector('input[name="addons"]');
+      if (priceEl && chk) {
+        const m = priceEl.textContent.match(/\d+(?:\.\d+)?/);
+        if (m) chk.dataset.addonPrice = m[0];
+      }
+    });
   }
 
   function startInlineTextEdit(el, opts = {}) {
@@ -2959,7 +3013,67 @@
         }
         syncToolbarHistoryButtons();
         await savePromise;
+
+        if (!path && utxKey) {
+          // 1. If edited price inside a page-scoped sightseeing or addon card, sync its calculator data attribute
+          const sightCard = el.closest('.sight-place-card');
+          if (sightCard && el.closest('.spc-price-box')) {
+            const chk = sightCard.querySelector('.sight-journey-checkbox');
+            const m = String(rawNext).match(/\d+(?:\.\d+)?/);
+            if (chk && m) {
+              chk.dataset.sightPrice = m[0];
+              document.getElementById('program-workspace')?.dispatchEvent(new CustomEvent('niletrails:recalc'));
+            }
+          }
+          const addonCard = el.closest('.addon-select-card');
+          if (addonCard && el.closest('.addon-price')) {
+            const chk = addonCard.querySelector('input[name="addons"]');
+            const m = String(rawNext).match(/\d+(?:\.\d+)?/);
+            if (chk && m) {
+              chk.dataset.addonPrice = m[0];
+              document.getElementById('program-workspace')?.dispatchEvent(new CustomEvent('niletrails:recalc'));
+            }
+          }
+
+          // 2. If edited title/heading of an element with an image & link (or linked card), auto-update its link & target page with the same name
+          const linkHost = el.closest('a[href], [data-nt-auto-link], .nt-blk-imglink, .experience-tile, .collection-card, .story-tile, .journey-feature-card, .sight-place-card, article, figure');
+          const anchors = linkHost ? (linkHost.tagName === 'A' ? [linkHost] : [...linkHost.querySelectorAll('a[href]')]) : [];
+          const isHeadingForLink = anchors.length > 0 && !el.closest('.spc-price-box, .addon-price, .card-footer') && (
+            el.matches('h1, h2, h3, h4, h5, h6, strong, b, .nt-imglink-title') ||
+            (el.closest('a[href]') && !linkHost.querySelector('h1, h2, h3, h4, h5, h6'))
+          );
+          if (isHeadingForLink && !anchors[0].dataset?.ntCustomHref) {
+            const curHref = anchors[0].getAttribute('href') || '';
+            if (!/^(https?:|mailto:|tel:|javascript:)/i.test(curHref)) {
+              const oldSlugMatch = curHref.match(/#\/page\/([^/?#]+)/);
+              const oldSlug = oldSlugMatch ? oldSlugMatch[1] : '';
+              const domHost = el.closest('[data-nt-dom-id]');
+              const reg = resolveDomRegionForEl(linkHost);
+              const linkTargetSels = reg?.root ? anchors.map(a => JSON.stringify(buildDomDescriptor(a, reg.root))).filter(Boolean) : [];
+              const mediaInfo = findPrimaryMedia(linkHost);
+              const descEl = linkHost.querySelector('p');
+              const syncRes = await adm?.syncDomLinkAndCustomPage?.({
+                regionKey: reg?.key || getCurrentRouteScope(),
+                domId: domHost?.dataset?.ntDomId || '',
+                oldSlug,
+                linkTargetSels,
+                title: el.textContent.trim(),
+                image: mediaInfo?.src || '',
+                desc: descEl?.textContent?.trim() || ''
+              });
+              if (syncRes?.href) {
+                anchors.forEach(a => a.setAttribute('href', syncRes.href));
+              }
+            }
+          }
+        }
+
         syncToolbarHistoryButtons();
+        if (path && /(\.|^)(price|basePrice|priceDelta|nights|double|triple|single|title|name|tabLabel)$/i.test(path)) {
+          captureStudioRestoreState(studioTrackedEl || el);
+          route({ preserveScroll: true });
+          return;
+        }
       } else if (!rawNext.length) {
         if (isHtml) el.innerHTML = origContent;
         else el.textContent = origContent;
@@ -3078,7 +3192,12 @@
     const steps = [];
     let cur = el;
     let anchorId = '';
+    let anchorDomId = '';
     while (cur && cur !== regionRoot) {
+      if (cur !== el && cur.dataset?.ntDomId) {
+        anchorDomId = cur.dataset.ntDomId;
+        break;
+      }
       if (cur !== el && cur.id && cur.id !== 'app' && cur.id !== 'main' && regionRoot.querySelectorAll('#' + CSS.escape(cur.id)).length === 1) {
         anchorId = cur.id;
         break;
@@ -3092,6 +3211,9 @@
       cur = pNode;
     }
     const parentKids = getSemanticChildren(getSemanticParent(el));
+    if (anchorDomId) {
+      return { domId: anchorDomId, steps, insertIndex: Math.max(0, parentKids.indexOf(el)) };
+    }
     return { anchorId, steps, insertIndex: Math.max(0, parentKids.indexOf(el)) };
   }
 
@@ -3101,8 +3223,13 @@
     try { desc = typeof rawSel === 'string' ? JSON.parse(rawSel) : rawSel; } catch { return null; }
     if (!desc) return null;
     if (desc.isRoot) return regionRoot;
-    if (desc.domId) return regionRoot.querySelector(`[data-nt-dom-id="${CSS.escape(desc.domId)}"]`);
-    let cur = desc.anchorId ? regionRoot.querySelector('#' + CSS.escape(desc.anchorId)) : regionRoot;
+    let cur = null;
+    if (desc.domId) {
+      cur = regionRoot.querySelector(`[data-nt-dom-id="${CSS.escape(desc.domId)}"]`);
+      if (!cur || !desc.steps || !desc.steps.length) return cur;
+    } else {
+      cur = desc.anchorId ? regionRoot.querySelector('#' + CSS.escape(desc.anchorId)) : regionRoot;
+    }
     if (!cur) return null;
     for (const step of (desc.steps || [])) {
       const kids = getSemanticChildren(cur);
@@ -3422,6 +3549,7 @@
 
   const BRAND_COLOR_SWATCHES = ['#0d2a3a', '#c7a36a', '#1c3948', '#21784e', '#fcfaf6', '#ffffff', '#b91c1c'];
   const INSERT_BLOCK_PRESETS = [
+    { key: 'image-link', icon: '🖼🔗', label: 'صورة ولينك (صفحة)', html: '<a href="#/page/new-linked-card" class="experience-tile nt-blk-imglink" data-nt-auto-link="1" style="display:block;min-height:280px;margin:14px 0;text-decoration:none"><div class="tile-image"><img src="assets/nile-sailing.webp" alt="بطاقة جديدة" loading="lazy"></div><div class="tile-shade"></div><div class="tile-top">NEW<span>EXPERIENCE</span></div><div class="tile-bottom"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>' },
     { key: 'heading', icon: 'H', label: 'عنوان رئيسي', html: '<h3 class="nt-blk-heading" style="margin:12px 0;font-family:var(--serif);color:var(--navy)">عنوان جديد قابل للتعديل</h3>' },
     { key: 'subheading', icon: 'H4', label: 'عنوان فرعي', html: '<h4 class="nt-blk-subheading" style="margin:8px 0;font-family:var(--serif);color:#1c3948;font-size:20px">عنوان فرعي للتوضيح</h4>' },
     { key: 'paragraph', icon: '¶', label: 'فقرة نصية', html: '<p class="nt-blk-para" style="margin:10px 0;line-height:1.7">فقرة نصية جديدة — انقر للتعديل المباشر وإضافة تفاصيل الرحلة أو المزايا.</p>' },
@@ -4105,12 +4233,14 @@
       <button type="button" data-el-act="edit-text" id="nt-el-text-btn" title="تعديل النص مباشرة">✏️ نص</button>
       <button type="button" data-el-act="edit-image" id="nt-el-img-btn" hidden title="تغيير أو رفع صورة أو فيديو">🖼 وسائط</button>
       <button type="button" data-el-act="edit-link" id="nt-el-link-btn" hidden title="تعديل الرابط">🔗 رابط</button>
+      <button type="button" data-el-act="open-link" id="nt-el-open-link-btn" hidden title="فتح الصفحة المرتبطة بهذا العنصر لتعديلها">↗ فتح الرابط</button>
       <button type="button" data-el-act="inspect" id="nt-el-insp-btn" aria-pressed="false" title="تنسيق الألوان والخط وإضافة عناصر">🎨 تنسيق</button>
       <button type="button" data-el-act="move-up" id="nt-el-up-btn" title="تحريك لأعلى/للخلف">▲</button>
       <button type="button" data-el-act="move-down" id="nt-el-down-btn" title="تحريك لأسفل/للأمام">▼</button>
       <button type="button" data-el-act="list-item" id="nt-el-list-btn" hidden title="تحديد البطاقة الكاملة">⬆ البطاقة</button>
       <button type="button" data-el-act="parent" title="تحديد العنصر الأب">⬆ الأب</button>
       <button type="button" data-el-act="duplicate" title="إضافة عنصر جديد من نفس النوع">+ مثله</button>
+      <button type="button" data-el-act="add-img-link" id="nt-el-add-imglink-btn" title="إضافة عنصر صورة ولينك (ينشئ رابطاً وصفحة بنفس اسمه تلقائياً)">+ صورة ولينك</button>
       <button type="button" data-el-act="toggle-hide" id="nt-el-hide-btn" title="إخفاء أو إظهار العنصر للزوار">👁</button>
       <button type="button" class="is-danger" data-el-act="delete" title="حذف هذا العنصر">🗑 حذف</button>
       <button type="button" class="is-close" data-el-act="unlock" id="nt-el-close-btn" title="إلغاء التثبيت (Esc)" aria-label="إلغاء التحديد">✕</button>
@@ -4176,6 +4306,35 @@
       if (act === 'edit-image' || act === 'edit-link') {
         showElementStudioFor(target, true);
         openElementInspector(target, 'media');
+        return;
+      }
+
+      if (act === 'open-link') {
+        const lnk = findPrimaryLink(target);
+        const href = lnk?.getAttribute('href') || '';
+        if (href) {
+          hideElementStudioBar();
+          if (href.startsWith('#')) location.hash = href;
+          else window.open(href, '_blank', 'noopener');
+        }
+        return;
+      }
+
+      if (act === 'add-img-link') {
+        const preset = INSERT_BLOCK_PRESETS.find(x => x.key === 'image-link') || INSERT_BLOCK_PRESETS[0];
+        const payload = getDomTargetPayload(target);
+        if (!payload || !preset) return;
+        await adm?.recordDomDuplicate?.({
+          regionKey: payload.regionKey,
+          targetSel: payload.targetSel,
+          parentSel: payload.parentSel,
+          position: 'after',
+          kindLabel: preset.label,
+          cleanHtml: preset.html
+        }, (edit) => {
+          if (edit?.newId) captureStudioRestoreState(target, { domId: edit.newId, targetSel: JSON.stringify({ domId: edit.newId }) });
+          route({ preserveScroll: true });
+        });
         return;
       }
 
@@ -4319,8 +4478,11 @@
 
     const imgBtn = $('#nt-el-img-btn', bar);
     if (imgBtn) imgBtn.hidden = !findPrimaryMedia(el);
+    const primaryLnk = findPrimaryLink(el);
     const linkBtn = $('#nt-el-link-btn', bar);
-    if (linkBtn) linkBtn.hidden = !findPrimaryLink(el);
+    if (linkBtn) linkBtn.hidden = !primaryLnk;
+    const openLinkBtn = $('#nt-el-open-link-btn', bar);
+    if (openLinkBtn) openLinkBtn.hidden = !primaryLnk;
     const textBtn = $('#nt-el-text-btn', bar);
     if (textBtn) textBtn.hidden = !Boolean(el.textContent?.trim());
     const delBtn = $('[data-el-act="delete"]', bar);
@@ -5346,6 +5508,9 @@
         $$('.nct-pv').forEach(pv => {
           const val = pv.getAttribute('data-' + season);
           if (val) pv.textContent = val;
+          if (pv.dataset.progPath && pv.dataset.tier) {
+            pv.dataset.liveText = `${pv.dataset.progPath}.pricingSeasons.${season}.${pv.dataset.tier}`;
+          }
         });
         const ws = document.getElementById('program-workspace');
         if (ws) {

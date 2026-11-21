@@ -96,7 +96,155 @@ window.NileTrailsAdmin = (() => {
     'obsidian-gold': { label: 'Obsidian Night', navy: '#141923', gold: '#d4af6a', cream: '#f8f7f4', fontScale: 1, radius: 2 }
   };
 
+  const DEFAULT_HOME_EXPERIENCES_DATA = [
+    { id: 'exp-1', title: 'Nile Cruises', desc: 'Curated 3, 4 & 7-night programs with onboard facilities & private Egyptologist.', url: 'nile-cruises', image: 'assets/nile-cruise.webp' },
+    { id: 'exp-2', title: 'Dahabiyas', desc: 'Tradition, intimacy and the unhurried art of wind-powered sailing.', url: 'dahabiyas', image: 'assets/nile-sailing.webp' },
+    { id: 'exp-3', title: 'Nubian & the Nile', desc: '15 iconic temples, tombs & Nubian villages with private tour guide.', url: 'beyond-the-nile/nubian-and-the-nile', image: 'assets/egypt-temple.webp' },
+    { id: 'exp-4', title: 'Beyond the Nile', desc: 'Cairo, Red Sea, White Desert, Oases and extraordinary stories.', url: 'beyond-the-nile', image: 'assets/egypt-temple.webp' }
+  ];
+
+  const COLLECTION_ROUTE_PREFIX = {
+    cruises: 'nile-cruises/',
+    dahabiyas: 'dahabiyas/',
+    journeys: 'journeys/',
+    stories: 'nile-stories/',
+    destinations: 'beyond-the-nile/',
+    sightseeingPlaces: 'beyond-the-nile/nubian-and-the-nile/',
+    customPages: 'page/'
+  };
+
+  function stripHtmlTags(str) {
+    return String(str || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildUniqueSlugForList(list, currentItem, rawTitle, fallbackPrefix = 'item') {
+    const cleanText = stripHtmlTags(rawTitle).replace(/\s*\(New\)\s*$/i, '').trim();
+    const base = slugify(cleanText || fallbackPrefix);
+    if (!Array.isArray(list)) return base;
+    let candidate = base;
+    let counter = 2;
+    while (list.some(x => x && x !== currentItem && String(x.slug) === candidate)) {
+      candidate = `${base}-${counter++}`;
+    }
+    return candidate;
+  }
+
+  function migrateRouteScopeData(st, oldPrefix, newPrefix) {
+    if (!oldPrefix || !newPrefix || oldPrefix === newPrefix) return;
+    if (st.pageOverrides && typeof st.pageOverrides === 'object') {
+      for (const k of Object.keys(st.pageOverrides)) {
+        if (k === oldPrefix || k.startsWith(oldPrefix + '?') || k.startsWith(oldPrefix + '/')) {
+          const nextK = newPrefix + k.slice(oldPrefix.length);
+          st.pageOverrides[nextK] = st.pageOverrides[k];
+          delete st.pageOverrides[k];
+        }
+      }
+    }
+    if (st.domEdits && typeof st.domEdits === 'object') {
+      for (const k of Object.keys(st.domEdits)) {
+        if (k === oldPrefix || k.startsWith(oldPrefix + '?') || k.startsWith(oldPrefix + '/')) {
+          const nextK = newPrefix + k.slice(oldPrefix.length);
+          st.domEdits[nextK] = st.domEdits[k];
+          delete st.domEdits[k];
+        }
+      }
+    }
+    if (st.textOverrides && typeof st.textOverrides === 'object') {
+      for (const k of Object.keys(st.textOverrides)) {
+        if (k.startsWith(oldPrefix + '::') || k.startsWith(oldPrefix + '?')) {
+          const nextK = newPrefix + k.slice(oldPrefix.length);
+          st.textOverrides[nextK] = st.textOverrides[k];
+          delete st.textOverrides[k];
+        }
+      }
+    }
+    if (Array.isArray(st.faqs)) {
+      st.faqs.forEach(f => {
+        if (f && (f.scope === oldPrefix || String(f.scope || '').startsWith(oldPrefix + '?'))) {
+          f.scope = newPrefix + f.scope.slice(oldPrefix.length);
+        }
+      });
+    }
+  }
+
+  function ensureLinkedCustomPage(st, opts = {}) {
+    if (!Array.isArray(st.customPages)) st.customPages = [];
+    const cleanTitle = stripHtmlTags(opts.title || 'New Experience Page').replace(/\s*\(New\)\s*$/i, '').trim() || 'New Experience Page';
+    let pg = null;
+    if (opts.domId) {
+      pg = st.customPages.find(p => p && p.linkedDomId === opts.domId);
+    }
+    if (!pg && opts.oldSlug) {
+      pg = st.customPages.find(p => p && p.slug === opts.oldSlug);
+    }
+    const desiredSlug = buildUniqueSlugForList(st.customPages, pg, opts.slug || cleanTitle, 'page');
+    if (!pg) {
+      pg = st.customPages.find(p => p && p.slug === desiredSlug);
+    }
+    if (pg) {
+      const prevSlug = pg.slug;
+      pg.title = cleanTitle;
+      if (prevSlug && prevSlug !== desiredSlug) {
+        pg.slug = desiredSlug;
+        migrateRouteScopeData(st, 'page/' + prevSlug, 'page/' + desiredSlug);
+      }
+      if (opts.domId) pg.linkedDomId = opts.domId;
+      if (opts.image) pg.heroImage = opts.image;
+      if (opts.desc) {
+        pg.heroSub = opts.desc;
+        pg.subtitle = opts.desc;
+      }
+      if (Array.isArray(pg.blocks) && pg.blocks[0]) {
+        pg.blocks[0].heading = cleanTitle;
+        if (opts.image) pg.blocks[0].image = opts.image;
+      }
+      return pg;
+    }
+    const isCruise = opts.pageType === 'cruise';
+    const newPg = {
+      id: 'page-' + makeDomOpUid(),
+      slug: desiredSlug,
+      linkedDomId: opts.domId || '',
+      pageType: isCruise ? 'cruise' : 'standard',
+      title: cleanTitle,
+      heroEyebrow: isCruise ? '5★ LUXURY NILE CRUISE & PROGRAM' : 'TAILOR-MADE EXPERIENCE',
+      heroSub: opts.desc || `Explore ${cleanTitle} — customize this page directly using the Live Visual Editor.`,
+      subtitle: opts.desc || `Explore ${cleanTitle} — customize this page directly using the Live Visual Editor.`,
+      heroImage: opts.image || 'assets/nile-sailing.webp',
+      heroVideo: isCruise ? 'assets/videos/hero-cruise-1.mp4' : '',
+      enabled: true,
+      showOnHome: false,
+      showInNavbar: false,
+      navParent: 'beyond-the-nile',
+      blocks: isCruise ? [] : [
+        {
+          type: 'text-image',
+          eyebrow: 'FEATURED EXPERIENCE',
+          heading: cleanTitle,
+          body: opts.desc || `Welcome to ${cleanTitle}. Click any text, image, video, price, or section on this page to edit it live, or switch the page type between Standard Page and Cruise Page from the top toolbar.`,
+          image: opts.image || 'assets/nile-sailing.webp'
+        }
+      ]
+    };
+    if (isCruise) ensureCustomPageCruiseDefaults(newPg);
+    st.customPages.push(newPg);
+    return newPg;
+  }
+
   function resolvePathContainer(root, rawPath, createMissing = false) {
+    if (root && typeof rawPath === 'string') {
+      if (rawPath.startsWith('homeConfig.experiences') && (!Array.isArray(root.homeConfig?.experiences) || !root.homeConfig.experiences.length)) {
+        if (!root.homeConfig) root.homeConfig = {};
+        root.homeConfig.experiences = JSON.parse(JSON.stringify(DEFAULT_HOME_EXPERIENCES_DATA));
+      } else if (rawPath.startsWith('homeConfig.signaturePoints') && (!Array.isArray(root.homeConfig?.signaturePoints) || !root.homeConfig.signaturePoints.length)) {
+        if (!root.homeConfig) root.homeConfig = {};
+        root.homeConfig.signaturePoints = [
+          '01 / 3, 4 & 7-Night programs with interactive route maps',
+          '02 / 15 guided sightseeing places you can add to your journey',
+          '03 / Full onboard cruise facilities & private Egyptologist guides'
+        ];
+      }
+    }
     const parts = [];
     const re = /([^.[\]]+)|\[([^\]]+)\]/g;
     let m;
@@ -109,6 +257,23 @@ window.NileTrailsAdmin = (() => {
       const seg = parts[i];
       if (typeof seg === 'string') {
         if (seg === '__proto__' || seg === 'constructor' || seg === 'prototype') return null;
+        if (seg === 'cabins' && (!Array.isArray(cur.cabins) || !cur.cabins.length)) {
+          const bp = Number(cur.basePrice) || 750;
+          cur.cabins = [
+            { id: 'triple-cabin', name: 'Triple Cabin', priceDelta: -20, desc: '3 persons sharing' },
+            { id: 'double-cabin', name: 'Double Cabin', priceDelta: 0, desc: '2 persons sharing (Most chosen)' },
+            { id: 'single-cabin', name: 'Single Cabin', priceDelta: Math.round(bp * 0.65), desc: 'Private sole occupancy' },
+            { id: 'royal-suite', name: 'Royal Panoramic Suite', priceDelta: 420, desc: 'Upper deck suite with lounge' }
+          ];
+        } else if (seg === 'facilities' && (!Array.isArray(cur.facilities) || !cur.facilities.length)) {
+          cur.facilities = [...(CMS.DEFAULT_FACILITIES || ['Sun Deck & Swimming Pool', 'Panoramic Lounge & Bar', 'Full-Board Restaurant', 'Free Onboard WiFi'])];
+        } else if (seg === 'pricingSeasons' && (!cur.pricingSeasons || typeof cur.pricingSeasons !== 'object')) {
+          const bp = Number(cur.basePrice) || 750;
+          cur.pricingSeasons = {
+            summer: { triple: Math.max(99, bp - 20), double: bp, single: Math.round(bp * 1.65) },
+            winter: { triple: Math.round(bp * 1.25), double: Math.round(bp * 1.29), single: Math.round(bp * 1.98) }
+          };
+        }
         if (cur[seg] == null && createMissing) {
           cur[seg] = typeof parts[i + 1] === 'string' ? {} : [];
         }
@@ -139,11 +304,142 @@ window.NileTrailsAdmin = (() => {
 
   async function saveInlinePath(rawPath, newValue, onDone) {
     const st = CMS.getState();
+    const isNumericField = /(\.|^)(price|basePrice|priceDelta|nights|double|triple|single)$/i.test(rawPath);
+    let finalVal = newValue;
+    if (isNumericField) {
+      const parsedNum = Number(String(newValue).replace(/[^0-9.-]/g, ''));
+      if (!Number.isFinite(parsedNum)) return false;
+      finalVal = parsedNum;
+    }
+
     const curVal = getPathValue(st, rawPath);
-    if (String(curVal ?? '') === String(newValue ?? '')) return false;
+    if (String(curVal ?? '') === String(finalVal ?? '')) return false;
     const beforeSnap = captureSnapshot();
-    if (!setPathValue(st, rawPath, newValue)) return false;
-    await finishSave(typeof onDone === 'function' ? onDone : null, 'تم حفظ النص مباشرة ✓', beforeSnap);
+    const res = resolvePathContainer(st, rawPath, true);
+    if (!res || typeof res.key !== 'string') return false;
+    if (res.key === '__proto__' || res.key === 'constructor' || res.key === 'prototype') return false;
+    res.container[res.key] = finalVal;
+
+    let toastMsg = isNumericField ? 'تم تحديث وحفظ السعر مباشرة ✓' : 'تم حفظ النص مباشرة ✓';
+
+    // 1. Automatic Cross-Sync for Price edits so cards, seasonal tables, and calculators stay 100% in sync
+    if (isNumericField) {
+      const obj = res.container;
+      if (res.key === 'basePrice') {
+        if (Array.isArray(obj.programs) && obj.programs[0]) {
+          obj.programs[0].basePrice = finalVal;
+          if (!obj.programs[0].pricingSeasons) obj.programs[0].pricingSeasons = {};
+          if (!obj.programs[0].pricingSeasons.summer) obj.programs[0].pricingSeasons.summer = {};
+          obj.programs[0].pricingSeasons.summer.double = finalVal;
+        }
+        if (obj.pricingSeasons?.summer) {
+          obj.pricingSeasons.summer.double = finalVal;
+        }
+        const vm = rawPath.match(/^(cruises|dahabiyas)\[id=([^\]]+)\]\.programs\[id=([^\]]+)\]\.basePrice$/);
+        if (vm) {
+          const vessel = (st[vm[1]] || []).find(v => String(v.id) === vm[2]);
+          if (vessel && vessel.programs?.[0]?.id === vm[3]) {
+            vessel.basePrice = finalVal;
+          }
+        }
+      } else if (rawPath.endsWith('.pricingSeasons.summer.double')) {
+        const parentPath = rawPath.replace(/\.pricingSeasons\.summer\.double$/, '');
+        const pRes = resolvePathContainer(st, parentPath + '.basePrice', true);
+        if (pRes?.container) {
+          pRes.container.basePrice = finalVal;
+        }
+        const vm = parentPath.match(/^(cruises|dahabiyas)\[id=([^\]]+)\]\.programs\[id=([^\]]+)\]$/);
+        if (vm) {
+          const vessel = (st[vm[1]] || []).find(v => String(v.id) === vm[2]);
+          if (vessel && vessel.programs?.[0]?.id === vm[3]) {
+            vessel.basePrice = finalVal;
+          }
+        }
+      }
+    }
+
+    // 2. Automatic Link & Slug Sync when renaming any Element / Card / Page title in Live Editor
+    const collMatch = rawPath.match(/^(cruises|dahabiyas|journeys|stories|destinations|sightseeingPlaces|customPages)\[(id|slug)=([^\]]+)\]\.(title|name)$/);
+    if (collMatch) {
+      const collKey = collMatch[1];
+      const item = res.container;
+      const list = st[collKey] || [];
+      const oldSlug = item.slug;
+      const nextSlug = buildUniqueSlugForList(list, item, finalVal, collKey.slice(0, -1));
+      if (nextSlug && nextSlug !== oldSlug) {
+        item.slug = nextSlug;
+        const prefix = COLLECTION_ROUTE_PREFIX[collKey] || '';
+        if (oldSlug) migrateRouteScopeData(st, prefix + oldSlug, prefix + nextSlug);
+        const curHash = location.hash;
+        if (oldSlug && (curHash === `#/${prefix}${oldSlug}` || curHash.startsWith(`#/${prefix}${oldSlug}?`))) {
+          const nextHash = curHash.replace(`#/${prefix}${oldSlug}`, `#/${prefix}${nextSlug}`);
+          try { history.replaceState(null, '', nextHash); } catch {}
+        }
+        toastMsg = `تم حفظ الاسم وتحديث الرابط إلى #/${prefix}${nextSlug} ✓`;
+      }
+    }
+
+    const progMatch = rawPath.match(/^(cruises|dahabiyas)\[id=([^\]]+)\]\.programs\[id=([^\]]+)\]\.(title|tabLabel)$/);
+    if (progMatch) {
+      const vessel = (st[progMatch[1]] || []).find(v => String(v.id) === progMatch[2]);
+      const prog = res.container;
+      if (vessel && prog) {
+        prog.slug = buildUniqueSlugForList(vessel.programs || [], prog, finalVal, 'program');
+      }
+    }
+
+    const expMatch = rawPath.match(/^homeConfig\.experiences\[id=([^\]]+)\]\.title$/);
+    if (expMatch) {
+      const exp = res.container;
+      const oldUrl = String(exp.url || '');
+      const oldSlug = oldUrl.startsWith('page/') ? oldUrl.slice(5) : '';
+      const pg = ensureLinkedCustomPage(st, {
+        oldSlug,
+        domId: 'exp-' + exp.id,
+        title: finalVal,
+        image: exp.image,
+        desc: exp.desc
+      });
+      exp.url = 'page/' + pg.slug;
+      toastMsg = `تم حفظ الاسم وإنشاء الرابط #/page/${pg.slug} ✓`;
+    }
+
+    if (rawPath === 'homeConfig.journeysCard1Title' || rawPath === 'homeConfig.journeysCard2Title') {
+      const isC1 = rawPath === 'homeConfig.journeysCard1Title';
+      const urlKey = isC1 ? 'journeysCard1Url' : 'journeysCard2Url';
+      const imgKey = isC1 ? 'journeysCard1Image' : 'journeysCard2Image';
+      const subKey = isC1 ? 'journeysCard1Sub' : 'journeysCard2Sub';
+      const hc = st.homeConfig || (st.homeConfig = {});
+      const oldUrl = String(hc[urlKey] || '');
+      const oldSlug = oldUrl.startsWith('page/') ? oldUrl.slice(5) : '';
+      const pg = ensureLinkedCustomPage(st, {
+        oldSlug,
+        domId: urlKey,
+        title: finalVal,
+        image: hc[imgKey],
+        desc: hc[subKey]
+      });
+      hc[urlKey] = 'page/' + pg.slug;
+      toastMsg = `تم حفظ الاسم وإنشاء الرابط #/page/${pg.slug} ✓`;
+    }
+
+    if (/\.blocks\.\d+\.items\.\d+\.title$/.test(rawPath)) {
+      const cardItem = res.container;
+      if (cardItem && typeof cardItem === 'object') {
+        const oldUrl = String(cardItem.url || '');
+        const oldSlug = oldUrl.startsWith('page/') ? oldUrl.slice(5) : '';
+        const pg = ensureLinkedCustomPage(st, {
+          oldSlug,
+          title: finalVal,
+          image: cardItem.image,
+          desc: cardItem.desc || cardItem.text
+        });
+        cardItem.url = 'page/' + pg.slug;
+        toastMsg = `تم حفظ الاسم وإنشاء الرابط #/page/${pg.slug} ✓`;
+      }
+    }
+
+    await finishSave(typeof onDone === 'function' ? onDone : null, toastMsg, beforeSnap);
     return true;
   }
 
@@ -173,6 +469,7 @@ window.NileTrailsAdmin = (() => {
   }
 
   function cloneSampleForList(sample, listPath, existingArr) {
+    const st = CMS.getState();
     const uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     if (typeof sample === 'string') {
       const cleanBase = sample.replace(/\s*\(جديد.*?\)\s*$|\s*\(New(?:\s+\d+)?\)\s*$/i, '').trim() || 'New Item';
@@ -183,10 +480,6 @@ window.NileTrailsAdmin = (() => {
     if (Object.prototype.hasOwnProperty.call(copy, 'id')) {
       const prefix = String(copy.id || 'item').split('-')[0].slice(0, 10) || 'item';
       copy.id = `${prefix}-${uid}`;
-    }
-    if (Object.prototype.hasOwnProperty.call(copy, 'slug')) {
-      const cleanSlug = String(copy.slug || 'item').replace(/-[a-z0-9]{4,8}$/i, '').slice(0, 32);
-      copy.slug = `${cleanSlug}-${uid.slice(-4)}`;
     }
     if (String(listPath).endsWith('.itinerary')) {
       const nextNum = (Array.isArray(existingArr) ? existingArr.length : 0) + 1;
@@ -201,6 +494,22 @@ window.NileTrailsAdmin = (() => {
       copy.question = copy.question.replace(/\s*\(New\)\s*$/i, '') + ' (New)';
     } else if (typeof copy.stop === 'string') {
       copy.stop = copy.stop.replace(/\s*\(New\)\s*$/i, '') + ' (New)';
+    }
+    if (Object.prototype.hasOwnProperty.call(copy, 'slug')) {
+      const baseTitleForSlug = copy.title || copy.name || copy.slug || 'item';
+      copy.slug = `${slugify(stripHtmlTags(baseTitleForSlug).replace(/\s*\(New\)\s*$/i, ''))}-${uid.slice(-4)}`;
+    }
+    if (String(listPath) === 'homeConfig.experiences' || /\.blocks\.\d+\.items$/.test(String(listPath))) {
+      if (copy.title) {
+        const pg = ensureLinkedCustomPage(st, {
+          domId: 'exp-' + (copy.id || uid),
+          title: copy.title,
+          slug: `${slugify(stripHtmlTags(copy.title).replace(/\s*\(New\)\s*$/i, ''))}-${uid.slice(-4)}`,
+          image: copy.image,
+          desc: copy.desc || copy.text
+        });
+        copy.url = 'page/' + pg.slug;
+      }
     }
     if (String(listPath).endsWith('.programs')) {
       copy.tabLabel = (copy.tabLabel || copy.duration || 'Custom').replace(/\s*\(New\)\s*$/i, '') + ' (New)';
@@ -338,25 +647,121 @@ window.NileTrailsAdmin = (() => {
     return tplEntry;
   }
 
+  function prepareDuplicatedDomHtmlWithAutoLink(st, rawHtml, domId, uid) {
+    const htmlStr = String(rawHtml || '').trim();
+    if (!/<a\b/i.test(htmlStr)) return { html: htmlStr, autoPage: null };
+    const tpl = document.createElement('template');
+    tpl.innerHTML = htmlStr;
+    const root = tpl.content.firstElementChild;
+    if (!root) return { html: htmlStr, autoPage: null };
+    const anchors = root.tagName === 'A' ? [root] : [...root.querySelectorAll('a[href]')];
+    if (!anchors.length) return { html: htmlStr, autoPage: null };
+    const firstHref = anchors[0].getAttribute('href') || '';
+    if (/^(https?:|mailto:|tel:|javascript:)/i.test(firstHref)) {
+      return { html: htmlStr, autoPage: null };
+    }
+    const headingEl = root.querySelector('h1, h2, h3, h4, h5, h6, strong, b') || (root.tagName === 'A' ? root : anchors[0]);
+    let titleTxt = stripHtmlTags(headingEl?.textContent || 'New Experience').replace(/\s*↗\s*$/g, '').trim() || 'New Experience';
+    const mediaEl = root.querySelector('img, video');
+    const imgSrc = mediaEl?.getAttribute('src') || 'assets/nile-sailing.webp';
+    const descEl = root.querySelector('p');
+    const descTxt = stripHtmlTags(descEl?.textContent || '');
+    const pg = ensureLinkedCustomPage(st, {
+      domId,
+      title: titleTxt,
+      slug: `${slugify(titleTxt)}-${uid.slice(-4)}`,
+      image: imgSrc,
+      desc: descTxt
+    });
+    anchors.forEach(a => {
+      a.setAttribute('href', `#/page/${pg.slug}`);
+      a.setAttribute('data-nt-auto-link', '1');
+    });
+    return { html: tpl.innerHTML.trim(), autoPage: pg };
+  }
+
   async function recordDomDuplicate(payload, onDone = null) {
     if (!payload || !payload.regionKey || !payload.cleanHtml) return null;
     const st = CMS.getState();
     const beforeSnap = captureSnapshot();
     const ops = ensureDomRegionOps(st, payload.regionKey);
     const uid = makeDomOpUid();
+    const newId = 'nt-el-' + uid;
+    const prepared = prepareDuplicatedDomHtmlWithAutoLink(st, payload.cleanHtml, newId, uid);
     const edit = {
       id: 'de-' + uid,
       op: payload.position === 'before' ? 'insert_before' : 'insert_after',
       targetSel: payload.targetSel || '',
       parentSel: payload.parentSel || '',
-      html: payload.cleanHtml,
-      newId: 'nt-el-' + uid,
+      html: prepared.html,
+      newId,
       label: payload.kindLabel || '',
       ts: Date.now()
     };
     ops.push(edit);
-    await finishSave(typeof onDone === 'function' ? () => onDone(edit) : null, `تم إضافة "${payload.kindLabel || 'عنصر'}" ✓`, beforeSnap);
+    const msg = prepared.autoPage
+      ? `تم إضافة "${payload.kindLabel || 'عنصر'}" وإنشاء رابطه #/page/${prepared.autoPage.slug} ✓`
+      : `تم إضافة "${payload.kindLabel || 'عنصر'}" ✓`;
+    await finishSave(typeof onDone === 'function' ? () => onDone(edit) : null, msg, beforeSnap);
     return edit;
+  }
+
+  async function syncDomLinkAndCustomPage(payload, onDone = null) {
+    if (!payload || !payload.title) return null;
+    const st = CMS.getState();
+    const beforeSnap = captureSnapshot();
+    const pg = ensureLinkedCustomPage(st, {
+      domId: payload.domId || '',
+      oldSlug: payload.oldSlug || '',
+      title: payload.title,
+      image: payload.image || '',
+      desc: payload.desc || ''
+    });
+    const newHref = `#/page/${pg.slug}`;
+
+    if (payload.regionKey) {
+      const ops = ensureDomRegionOps(st, payload.regionKey);
+      if (payload.domId) {
+        const insOp = ops.find(o => (o.op === 'insert_after' || o.op === 'insert_before' || o.op === 'insert_template') && o.newId === payload.domId);
+        if (insOp && insOp.html) {
+          const tpl = document.createElement('template');
+          tpl.innerHTML = insOp.html;
+          const root = tpl.content.firstElementChild;
+          if (root) {
+            const anchors = root.tagName === 'A' ? [root] : [...root.querySelectorAll('a')];
+            anchors.forEach(a => a.setAttribute('href', newHref));
+            const hEl = root.querySelector('h1, h2, h3, h4, h5, h6, strong, b');
+            if (hEl) hEl.textContent = payload.title;
+            insOp.html = tpl.innerHTML.trim();
+          }
+        }
+      }
+      if (Array.isArray(payload.linkTargetSels)) {
+        for (const tSel of payload.linkTargetSels) {
+          if (!tSel) continue;
+          let existing = null;
+          for (let i = ops.length - 1; i >= 0; i--) {
+            if (ops[i].op !== 'set_style' && ops[i].op !== 'set_attr') break;
+            if (ops[i].op === 'set_attr' && ops[i].targetSel === tSel) { existing = ops[i]; break; }
+          }
+          if (existing) {
+            existing.attrs = { ...(existing.attrs || {}), href: newHref };
+            existing.ts = Date.now();
+          } else {
+            ops.push({
+              id: 'de-' + makeDomOpUid(),
+              op: 'set_attr',
+              targetSel: tSel,
+              attrs: { href: newHref },
+              ts: Date.now()
+            });
+          }
+        }
+      }
+    }
+
+    await finishSave(typeof onDone === 'function' ? () => onDone(pg) : null, `تم حفظ الاسم وتحديث الرابط تلقائياً إلى ${newHref} ✓`, beforeSnap);
+    return { slug: pg.slug, href: newHref, pageId: pg.id };
   }
 
   async function recordDomStyle(payload, onDone = null) {
@@ -822,29 +1227,22 @@ window.NileTrailsAdmin = (() => {
         <button type="button" class="adm-ql-card is-highlight" data-enable-live-edit="true">
           <span class="adm-ql-ic">${ADM_ICONS.sparkle}</span>
           <div>
-            <strong>التحرير المباشر للموقع</strong>
-            <small>عدّل أي نص أو صورة أو احذف وأضف عناصر مباشرة فوق الصفحات</small>
-          </div>
-        </button>
-        <button type="button" class="adm-ql-card" data-adm-tab="cruises">
-          <span class="adm-ql-ic">${ADM_ICONS.cruises}</span>
-          <div>
-            <strong>الكروزات والأسعار (${vesselsCount})</strong>
-            <small>تحديث أسعار المراكب والبرامج والرحلات اليومية والكبائن</small>
+            <strong>المحرر المباشر الشامل للموقع (Live Editor)</strong>
+            <small>عدّل النصوص، الأسعار، الصور، الفيديوهات، الروابط، وأنشئ أو احذف أي عنصر أو صفحة مباشرة على الموقع</small>
           </div>
         </button>
         <button type="button" class="adm-ql-card" data-edit-live-sec="theme">
           <span class="adm-ql-ic">${ADM_ICONS.sitebuilder}</span>
           <div>
             <strong>الهوية والألوان واللوجو</strong>
-            <small>تخصيص ألوان العلامة التجارية والخطوط والهيدر والفوتر</small>
+            <small>تخصيص شعار وألوان العلامة التجارية والخطوط</small>
           </div>
         </button>
         <button type="button" class="adm-ql-card" data-adm-tab="settings">
           <span class="adm-ql-ic">${ADM_ICONS.settings}</span>
           <div>
-            <strong>بيانات التواصل وواتساب والأمان</strong>
-            <small>تعديل رقم الواتساب، البريد، العملة، وكلمة مرور الإدارة</small>
+            <strong>إعدادات الموقع الرئيسية والأمان</strong>
+            <small>تعديل رقم الواتساب، البريد، العملة، اللوجو، كلمة المرور، والنسخ الاحتياطي</small>
           </div>
         </button>
       </section>
@@ -3060,6 +3458,29 @@ window.NileTrailsAdmin = (() => {
       await commitAndFinish(nextType === 'cruise' ? 'تم تحديد نوع الصفحة: صفحة كروز (Cruise Page) 🚢' : 'تم تحديد نوع الصفحة: صفحة عادية (Standard Page) 📄');
       return;
     }
+    if (targetId.startsWith('add-page-block:')) {
+      const rest = targetId.slice(15);
+      const lastColon = rest.lastIndexOf(':');
+      const scope = lastColon >= 0 ? rest.slice(0, lastColon) : 'home';
+      const blockType = lastColon >= 0 ? rest.slice(lastColon + 1) : 'cards-grid';
+      const resolved = resolvePageTypeTarget(st, scope);
+      if (!Array.isArray(resolved.obj.blocks)) resolved.obj.blocks = [];
+      const newBlk = buildNewPageBlockByType(blockType);
+      if (blockType === 'cards-grid' && Array.isArray(newBlk.items)) {
+        newBlk.items.forEach((it, idx) => {
+          const pg = ensureLinkedCustomPage(st, {
+            title: it.title,
+            image: it.image || 'assets/nile-sailing.webp',
+            desc: it.desc || it.text
+          });
+          it.url = 'page/' + pg.slug;
+          it.image = it.image || (idx % 2 === 0 ? 'assets/nile-sailing.webp' : 'assets/egypt-temple.webp');
+        });
+      }
+      resolved.obj.blocks.push(newBlk);
+      await commitAndFinish('تم إضافة القسم الجديد في الصفحة مباشرة ✓');
+      return;
+    }
     if (targetId === 'page-options' || targetId.startsWith('page-options:')) {
       const scope = targetId.startsWith('page-options:') ? targetId.slice(13) : '';
       return openPageOptionsDrawer(st, scope, targetCb);
@@ -4000,33 +4421,10 @@ window.NileTrailsAdmin = (() => {
 
     const navSections = [
       {
-        title: 'المركز الرئيسي',
+        title: 'لوحة الإدارة الرئيسية',
         items: [
-          { id: 'bookings', icon: ADM_ICONS.bookings, label: 'الحجوزات والطلبات', badge: newEnqCount }
-        ]
-      },
-      {
-        title: 'الأسطول والرحلات',
-        items: [
-          { id: 'cruises', icon: ADM_ICONS.cruises, label: 'الكروزات والذهبيات', badge: fleetCount },
-          { id: 'sightseeing', icon: ADM_ICONS.sightseeing, label: 'المزارات السياحية', badge: st.sightseeingPlaces?.length || 0 },
-          { id: 'addons', icon: ADM_ICONS.addons, label: 'الإضافات (Add-ons)', badge: st.addons?.length || 0 },
-          { id: 'collections', icon: ADM_ICONS.collections, label: 'الرحلات والوجهات والمقالات' }
-        ]
-      },
-      {
-        title: 'تصميم ومحتوى الموقع',
-        items: [
-          { id: 'homepage', icon: ADM_ICONS.homepage, label: 'الصفحة الرئيسية والأقسام' },
-          { id: 'sitebuilder', icon: ADM_ICONS.sitebuilder, label: 'الهوية والقوائم والفوتر' },
-          { id: 'faqs', icon: ADM_ICONS.faqs, label: 'الأسئلة الشائعة (FAQ)', badge: st.faqs?.length || 0 },
-          { id: 'pages', icon: ADM_ICONS.pages, label: 'الصفحات المخصصة', badge: st.customPages?.length || 0 }
-        ]
-      },
-      {
-        title: 'النظام',
-        items: [
-          { id: 'settings', icon: ADM_ICONS.settings, label: 'الإعدادات والأمان' }
+          { id: 'bookings', icon: ADM_ICONS.bookings, label: 'الحجوزات وطلبات العملاء', badge: newEnqCount },
+          { id: 'settings', icon: ADM_ICONS.settings, label: 'إعدادات الموقع الرئيسية' }
         ]
       }
     ];
@@ -4939,6 +5337,10 @@ window.NileTrailsAdmin = (() => {
     addElementFromDeletedType,
     clearDeletedElementTypes,
     showActionToast,
+    slugify,
+    ensureLinkedCustomPage,
+    syncDomLinkAndCustomPage,
+    DEFAULT_HOME_EXPERIENCES_DATA,
     ensureCustomPageCruiseDefaults,
     resolvePageTypeTarget,
     openLiveEditor: openLiveSectionEditor,
