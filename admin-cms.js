@@ -1797,20 +1797,163 @@ window.NileTrailsAdmin = (() => {
   }
 
   // ==================== CUSTOM PAGES BUILDER TAB ====================
+  const PAGE_BLOCK_TYPES_META = [
+    ['text-image', '🖼 نص + صورة أو فيديو جانبي (Text & Media)'],
+    ['cards-grid', '📦 شبكة كروت ومميزات (3 Columns Cards)'],
+    ['highlights', '✦ نقاط بارزة مرقمة (01 / 02 / 03 Highlights)'],
+    ['editorial', '📜 مقال وعنوان عريض (Editorial Story)'],
+    ['cruise-itinerary', '🗓 جدول أيام برنامج إبحار كروز (Cruise Itinerary)'],
+    ['cruise-pricing', '💲 بطاقات أسعار وكبائن كروز (Cruise Pricing & Cabins)'],
+    ['programs-showcase', '🚢 عرض كروزات وبرامج مختارة (Cruises Showcase)'],
+    ['addons-showcase', '🏛 عرض المزارات السياحية مع المرشد (Sightseeing Showcase)'],
+    ['faq', '❓ أسئلة شائعة مخصصة للصفحة (FAQ Accordion)'],
+    ['cta-banner', '🔘 بنر دعوة للحجز مع زر (CTA Banner)']
+  ];
+
+  function ensureCustomPageCruiseDefaults(pg) {
+    if (!pg || typeof pg !== 'object') return pg;
+    if (!pg.pageType) pg.pageType = 'standard';
+    if (!pg.tier) pg.tier = 'Luxury';
+    if (!pg.nights) pg.nights = 4;
+    if (!pg.duration) pg.duration = `${Number(pg.nights) + 1} Days / ${Number(pg.nights)} Nights`;
+    if (!pg.route) pg.route = 'Luxor → Esna → Edfu → Kom Ombo → Aswan';
+    if (!pg.departureDays) pg.departureDays = 'Every Monday & Saturday (or Private Daily)';
+    if (!pg.basePrice) pg.basePrice = 890;
+    if (!pg.heroVideo) pg.heroVideo = 'assets/videos/hero-cruise-1.mp4';
+    if (!pg.summary) {
+      pg.summary = pg.heroSub || 'Sail the timeless Nile in 5-star comfort with a licensed private Egyptologist guide, full-board gourmet dining, panoramic sun deck pool and curated shore excursions between Luxor and Aswan.';
+    }
+    if (!Array.isArray(pg.facilities) || !pg.facilities.length) {
+      pg.facilities = [...(CMS.DEFAULT_FACILITIES || [
+        'Panoramic Sun Deck & Swimming Pool with Jacuzzi',
+        'Full-Board Main Dining Restaurant & Lounge Bar',
+        'Panoramic River-View Suites & Deluxe Cabins',
+        'Private Licensed Egyptologist Tour Guide Onboard',
+        'Spa, Massage & Fitness Recreation Center',
+        'Complimentary Wi-Fi & 24-Hour Reception Concierge'
+      ])];
+    }
+    if (!Array.isArray(pg.itinerary) || !pg.itinerary.length) {
+      pg.itinerary = [
+        { day: 'Day 1', stop: 'Luxor East Bank', title: 'Arrival in Luxor — Embarkation & Karnak + Luxor Temples', desc: 'VIP meet & assist at Luxor Airport or station, private transfer to your Nile cruise for check-in and lunch onboard, followed by a guided afternoon visit to Karnak Temple and Luxor Temple.', meals: 'Lunch · Dinner' },
+        { day: 'Day 2', stop: 'Luxor West Bank & Edfu', title: 'Valley of the Kings, Hatshepsut Temple & Sailing across Esna Lock', desc: 'Explore the royal tombs of the Valley of the Kings, Temple of Queen Hatshepsut and Colossi of Memnon with your Egyptologist guide, then return for lunch as the cruise sets sail south across Esna Lock.', meals: 'Breakfast · Lunch · Dinner' },
+        { day: 'Day 3', stop: 'Edfu & Kom Ombo', title: 'Temple of Horus in Edfu & Double Temple of Kom Ombo', desc: 'Morning guided visit to the remarkably preserved Temple of Horus at Edfu, followed by scenic Nile sailing to Kom Ombo to visit the twin temple overlooking the river before continuing to Aswan.', meals: 'Breakfast · Lunch · Dinner' },
+        { day: 'Day 4', stop: 'Aswan Monuments', title: 'Aswan High Dam, Island Temple of Philae & Disembarkation', desc: 'Discover Aswan with visits to the High Dam and a motorboat ride to Philae Temple of Isis, with optional Abu Simbel or Nubian Village extensions and private departure transfer.', meals: 'Breakfast' }
+      ];
+    }
+    if (!Array.isArray(pg.routeStops) || !pg.routeStops.length) {
+      pg.routeStops = pg.itinerary.map((it, idx) => ({
+        stop: it.stop || `Stop ${idx + 1}`,
+        day: it.day || `Day ${idx + 1}`
+      }));
+    }
+    if (!Array.isArray(pg.included) || !pg.included.length) {
+      pg.included = [
+        'Meet & assist upon arrival & departure with private air-conditioned transfers',
+        `Full-board 5-star accommodation aboard ${pg.title || 'the Nile Cruise'}`,
+        'Private licensed Egyptologist tour guide in your preferred language',
+        'All monument & temple entrance tickets mentioned in the itinerary',
+        'Complimentary mineral water during all guided shore excursions',
+        'All service charges & local taxes included'
+      ];
+    }
+    if (!Array.isArray(pg.excluded) || !pg.excluded.length) {
+      pg.excluded = [
+        'International airfare',
+        'Optional sightseeing excursions (can be ticked & added directly on this page)',
+        'Personal expenses, beverages & crew tipping'
+      ];
+    }
+    if (!Array.isArray(pg.cabins) || !pg.cabins.length) {
+      const bp = Number(pg.basePrice) || 890;
+      pg.cabins = [
+        { id: 'triple-cabin', name: 'Triple Cabin (3 Guests Sharing)', priceDelta: -25, desc: 'Spacious panoramic cabin configured for 3 travellers.' },
+        { id: 'double-cabin', name: 'Double Cabin (Most Popular)', priceDelta: 0, desc: 'Panoramic river-view cabin for 2 guests sharing on full-board basis.' },
+        { id: 'single-cabin', name: 'Single Cabin (Private Sole Use)', priceDelta: Math.round(bp * 0.65), desc: 'Private sole-occupancy river-view cabin.' },
+        { id: 'royal-suite', name: 'Royal Panoramic Suite', priceDelta: 420, desc: 'Upper deck luxury suite with lounge area & VIP amenities.' }
+      ];
+    }
+    if (!pg.cruiseSections || typeof pg.cruiseSections !== 'object') {
+      pg.cruiseSections = {
+        subnav: true,
+        highlights: true,
+        itinerary: true,
+        facilities: true,
+        sightseeing: true,
+        pricing: true,
+        included: true,
+        policy: true,
+        booking: true
+      };
+    }
+    return pg;
+  }
+
+  function buildNewPageBlockByType(type = 'text-image') {
+    switch (type) {
+      case 'cards-grid':
+        return { type: 'cards-grid', eyebrow: 'KEY HIGHLIGHTS', heading: 'Why Travellers Love This Experience', items: [
+          { title: 'Private Egyptologist Guide', desc: 'Explore every temple and monument at your own unhurried pace.' },
+          { title: 'Panoramic River Comfort', desc: 'Handpicked cabins, fine dining and attentive onboard hospitality.' },
+          { title: 'Tailored Extensions', desc: 'Combine seamlessly with Cairo, Abu Simbel, Red Sea or Nubia.' }
+        ]};
+      case 'highlights':
+        return { type: 'highlights', eyebrow: 'SIGNATURE TOUCHES', heading: 'What makes this <em>special.</em>', items: [
+          { num: '01', title: 'Curated Pacing', text: 'Designed so you experience more of the Nile without feeling rushed.' },
+          { num: '02', title: 'Authentic Encounters', text: 'Private shore visits and cultural moments along the river.' },
+          { num: '03', title: 'Seamless Concierge Care', text: '24/7 support from arrival to departure.' }
+        ]};
+      case 'editorial':
+        return { type: 'editorial', eyebrow: 'THE NILETRAILS PERSPECTIVE', heading: 'A journey shaped <em>around you.</em>', body: 'Every voyage along the Nile tells a story. Share your preferred dates and interests, and our specialists will tailor every detail.', ctaText: 'Plan Your Journey', ctaUrl: 'plan-your-journey' };
+      case 'cruise-itinerary':
+        return { type: 'cruise-itinerary', eyebrow: 'SAILING ITINERARY', heading: 'Day-by-Day <em>Nile Program</em>', items: [
+          { title: 'Day 1 — Luxor Embarkation, Karnak & Luxor Temples', desc: 'Board your vessel in Luxor with lunch onboard and guided East Bank temple visits.' },
+          { title: 'Day 2 — Valley of the Kings, Hatshepsut & Sail to Edfu', desc: 'Morning West Bank royal tombs tour followed by scenic afternoon Nile sailing.' },
+          { title: 'Day 3 — Edfu Temple, Kom Ombo & Sail to Aswan', desc: 'Guided visits to Horus Temple at Edfu and Sobek Temple at Kom Ombo.' },
+          { title: 'Day 4 — Aswan High Dam, Philae Temple & Departure', desc: 'Explore Philae Island Temple and High Dam before check-out.' }
+        ]};
+      case 'cruise-pricing':
+        return { type: 'cruise-pricing', eyebrow: 'RATES & CABIN TIERS', heading: 'Transparent Seasonal <em>Pricing</em>', items: [
+          { title: 'Triple Cabin — From $840 / person', desc: '3 guests sharing · Full-board dining & guided sightseeing included' },
+          { title: 'Double Cabin (Most Popular) — From $890 / person', desc: '2 guests sharing · Panoramic river view & full-board package' },
+          { title: 'Single Cabin / Royal Suite — From $1,310 / person', desc: 'Private sole occupancy or upper-deck panoramic suite upgrade' }
+        ]};
+      case 'programs-showcase':
+        return { type: 'programs-showcase', eyebrow: 'FEATURED CRUISES & PROGRAMS', heading: 'Curated <em>Sailing Programs.</em>', sub: 'Compare our handpicked 3, 4 & 7-night Nile cruises and dahabiyas.' };
+      case 'addons-showcase':
+        return { type: 'addons-showcase', eyebrow: 'SIGHTSEEING WITH TOUR GUIDE', heading: 'Customize with <em>Guided Monuments.</em>', sub: 'Attach any guided excursion between Luxor, Aswan and Abu Simbel.' };
+      case 'faq':
+        return { type: 'faq', eyebrow: 'FREQUENTLY ASKED QUESTIONS', heading: 'Good to <em>know.</em>', items: [
+          { q: 'Are private Egyptologist guides and entrance fees included?', a: 'Yes, all guided tours in your selected program include a licensed private Egyptologist, private transfers and official monument tickets.' },
+          { q: 'Can we customize the duration or add extra sightseeing tours?', a: 'Absolutely. You can tick any extra sightseeing tour or extension directly on the page.' }
+        ]};
+      case 'cta-banner':
+        return { type: 'cta-banner', heading: 'Ready to Sail With Us?', body: 'Speak with our Egypt travel designers to reserve your preferred dates and cabin.', btnText: 'Plan Your Journey', btnUrl: 'plan-your-journey' };
+      default:
+        return { type: 'text-image', eyebrow: 'FEATURED SECTION', heading: 'Thoughtful Nile Discovery', body: 'Write details about this experience, itinerary highlight or onboard feature here.', image: 'assets/egypt-temple.webp' };
+    }
+  }
+
   function renderPagesTab(st) {
     const pages = st.customPages || [];
     if (!editingPageId || !pages.some(pg => pg.id === editingPageId)) {
       editingPageId = pages[0]?.id;
     }
     const pg = pages.find(x => x.id === editingPageId);
+    if (pg && pg.pageType === 'cruise') ensureCustomPageCruiseDefaults(pg);
+    const isCruisePage = pg?.pageType === 'cruise';
+    const cs = pg?.cruiseSections || {};
 
     return `
       <div class="adm-section-head">
         <div>
-          <h2>إدارة وبناء الصفحات المخصصة</h2>
-          <p>أضف صفحات جديدة بالكامل وتحكم في ظهورها بالقائمة العلوية أو الصفحة الرئيسية ومحتواها الداخلي.</p>
+          <h2>إدارة وبناء الصفحات (عادية أو صفحات كروز)</h2>
+          <p>أنشئ صفحات عادية (محتوى وبلوكات مرنة) أو صفحات كروز متكاملة (مع جدول الأيام، الكبائن، الأسعار، المزارات ونموذج الحجز) وحوّل نوع أي صفحة بضغطة زر.</p>
         </div>
-        <button type="button" class="adm-btn-gold" id="btn-add-custom-page">+ إنشاء صفحة جديدة</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="adm-btn-outline" id="btn-add-custom-page">📄 + إنشاء صفحة عادية</button>
+          <button type="button" class="adm-btn-gold" id="btn-add-cruise-page">🚢 + إنشاء صفحة كروز</button>
+        </div>
       </div>
 
       <div class="adm-split-workspace">
@@ -1823,6 +1966,7 @@ window.NileTrailsAdmin = (() => {
                 <strong>${esc(item.title)}</strong>
                 <span dir="ltr">/page/${esc(item.slug)}</span>
                 <div class="adm-item-badges">
+                  <em class="pill ${item.pageType === 'cruise' ? 'home' : 'on'}">${item.pageType === 'cruise' ? '🚢 صفحة كروز' : '📄 صفحة عادية'}</em>
                   <em class="pill ${item.enabled !== false ? 'on' : 'off'}">${item.enabled !== false ? 'مفعّلة' : 'مخفية'}</em>
                   ${item.showOnHome ? '<em class="pill home">بالرئيسية</em>' : ''}
                 </div>
@@ -1835,53 +1979,120 @@ window.NileTrailsAdmin = (() => {
           ${pg ? `
             <form id="adm-page-form" data-page-id="${esc(pg.id)}" class="adm-card">
               <div class="adm-card-head">
-                <h3>تحرير: ${esc(pg.title)}</h3>
+                <div>
+                  <h3>تحرير: ${esc(pg.title)}</h3>
+                  <small style="color:#64748b">${isCruisePage ? '🚢 نوع الصفحة الحالي: صفحة كروز وبرنامج إبحار وحجز' : '📄 نوع الصفحة الحالي: صفحة محتوى عادية وبلوكات مرنة'}</small>
+                </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <a href="#/page/${esc(pg.slug)}" target="_blank" class="adm-btn-outline-sm">معاينة ↗</a>
-                  <button type="submit" class="adm-btn-gold">حفظ الصفحة</button>
+                  <a href="#/page/${esc(pg.slug)}" target="_blank" class="adm-btn-outline-sm">معاينة الصفحة ↗</a>
+                  <button type="submit" class="adm-btn-gold">حفظ الصفحة ✓</button>
+                </div>
+              </div>
+
+              <!-- PAGE TYPE SELECTOR (NORMAL PAGE vs CRUISE PAGE) -->
+              <div class="adm-page-type-box" style="margin:0 0 18px;padding:14px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px">
+                <span class="adm-field-lbl" style="display:block;margin-bottom:10px;font-weight:800;color:#0d2a3a">1. اختر نوع الصفحة (Page Type) — يمكنك التبديل في أي وقت:</span>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">
+                  <label class="adm-ptype-card ${!isCruisePage ? 'is-active' : ''}" style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid ${!isCruisePage ? '#c7a36a' : '#e2e8f0'};background:${!isCruisePage ? '#fffbeb' : '#ffffff'};cursor:pointer">
+                    <input type="radio" name="pageType" value="standard" ${!isCruisePage ? 'checked' : ''} data-page-type-radio style="margin-top:4px">
+                    <div>
+                      <strong style="display:block;color:#0d2a3a">📄 صفحة عادية (Standard Page)</strong>
+                      <small style="color:#64748b;line-height:1.5">مناسبة للصفحات التعريفية، العروض، المقالات، وتصميم الأقسام والبلوكات الحرة.</small>
+                    </div>
+                  </label>
+                  <label class="adm-ptype-card ${isCruisePage ? 'is-active' : ''}" style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:2px solid ${isCruisePage ? '#c7a36a' : '#e2e8f0'};background:${isCruisePage ? '#fffbeb' : '#ffffff'};cursor:pointer">
+                    <input type="radio" name="pageType" value="cruise" ${isCruisePage ? 'checked' : ''} data-page-type-radio style="margin-top:4px">
+                    <div>
+                      <strong style="display:block;color:#0d2a3a">🚢 صفحة كروز (Cruise Page)</strong>
+                      <small style="color:#64748b;line-height:1.5">صفحة كروز متكاملة تشمل جدول الأيام، خريطة المسار، المرافق، الأسعار الموسمية، الكبائن، المزارات ونموذج الحجز الفوري.</small>
+                    </div>
+                  </label>
                 </div>
               </div>
 
               <div class="adm-form-grid">
                 <label>عنوان الصفحة * <input type="text" name="title" value="${esc(pg.title)}" required></label>
                 <label>الرابط المختصر (Slug) <input type="text" name="slug" value="${esc(pg.slug)}" required dir="ltr"></label>
-                <label>العنوان الصغير (Eyebrow) <input type="text" name="heroEyebrow" value="${esc(pg.heroEyebrow)}"></label>
+                <label>العنوان الصغير (Eyebrow) <input type="text" name="heroEyebrow" value="${esc(pg.heroEyebrow || pg.eyebrow || '')}"></label>
                 <label>مكان القائمة العلوية
                   <select name="navParent">
-                    <option value="beyond-the-nile" ${pg.navParent === 'beyond-the-nile' ? 'selected' : ''}>ضمن Beyond the Nile</option>
-                    <option value="journeys" ${pg.navParent === 'journeys' ? 'selected' : ''}>ضمن Journeys</option>
                     <option value="nile-cruises" ${pg.navParent === 'nile-cruises' ? 'selected' : ''}>ضمن Nile Cruises</option>
                     <option value="dahabiyas" ${pg.navParent === 'dahabiyas' ? 'selected' : ''}>ضمن Dahabiyas</option>
+                    <option value="beyond-the-nile" ${pg.navParent === 'beyond-the-nile' ? 'selected' : ''}>ضمن Beyond the Nile</option>
+                    <option value="journeys" ${pg.navParent === 'journeys' ? 'selected' : ''}>ضمن Journeys</option>
                     <option value="about" ${pg.navParent === 'about' ? 'selected' : ''}>ضمن About</option>
                     <option value="top" ${pg.navParent === 'top' ? 'selected' : ''}>رابط رئيسي بالهيدر</option>
                   </select>
                 </label>
-                <div class="full-col">${mediaFieldHtml('heroImage', 'صورة الخلفية للصفحة', pg.heroImage, false)}</div>
-                <label class="full-col">وصف الصفحة الرئيسي <textarea name="heroSub" rows="2">${esc(pg.heroSub)}</textarea></label>
+                <div class="full-col">${mediaFieldHtml('heroImage', 'صورة الغلاف (أو فيديو الخلفية)', pg.heroImage, false)}</div>
+                <label class="full-col">وصف الصفحة الرئيسي <textarea name="heroSub" rows="2">${esc(pg.heroSub || pg.subtitle || '')}</textarea></label>
               </div>
+
+              ${isCruisePage ? `
+                <hr class="adm-sep">
+                <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin-bottom:16px">
+                  <h4 style="margin:0 0 12px;color:#0d2a3a">🚢 إعدادات صفحة الكروز وبرنامج الإبحار (Cruise Page Options)</h4>
+                  <div class="adm-form-grid">
+                    <label>الفئة (Tier)
+                      <select name="tier">
+                        <option value="Luxury" ${pg.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
+                        <option value="Deluxe" ${pg.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
+                        <option value="Superior" ${pg.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                        <option value="Private" ${pg.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
+                      </select>
+                    </label>
+                    <label>عدد الليالي <input type="number" name="nights" value="${Number(pg.nights) || 4}" min="1"></label>
+                    <label>نص المدة (Duration) <input type="text" name="duration" value="${esc(pg.duration || '5 Days / 4 Nights')}"></label>
+                    <label>السعر الأساسي للفرد ($) <input type="number" name="basePrice" value="${Number(pg.basePrice) || 890}" min="1"></label>
+                    <label>خط الإبحار (Route) <input type="text" name="route" value="${esc(pg.route || 'Luxor → Aswan')}"></label>
+                    <label>مواعيد الإبحار (Departure Days) <input type="text" name="departureDays" value="${esc(pg.departureDays || 'Weekly & Private Departures')}"></label>
+                    <div class="full-col">${mediaFieldHtml('heroVideo', 'فيديو الهيرو التلقائي الصامت لصفحة الكروز', pg.heroVideo || 'assets/videos/hero-cruise-1.mp4', true)}</div>
+                    <label class="full-col">ملخص ونبذة عن الكروز (Overview Summary) <textarea name="summary" rows="3">${esc(pg.summary || '')}</textarea></label>
+                  </div>
+                  <div style="margin-top:12px">
+                    <strong style="display:block;font-size:12px;color:#334155;margin-bottom:8px">إظهار / إخفاء أقسام الكروز في الصفحة:</strong>
+                    <div class="adm-toggles-row" style="flex-wrap:wrap;gap:12px">
+                      <label class="adm-switch"><input type="checkbox" name="cs_subnav" ${cs.subnav !== false ? 'checked' : ''}><span>شريط أقسام الكروز</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_highlights" ${cs.highlights !== false ? 'checked' : ''}><span>الـ 4 مميزات</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_itinerary" ${cs.itinerary !== false ? 'checked' : ''}><span>جدول الأيام وخريطة المسار</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_facilities" ${cs.facilities !== false ? 'checked' : ''}><span>مرافق الكروز</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_sightseeing" ${cs.sightseeing !== false ? 'checked' : ''}><span>المزارات السياحية</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_pricing" ${cs.pricing !== false ? 'checked' : ''}><span>الأسعار والكبائن</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_included" ${cs.included !== false ? 'checked' : ''}><span>المشمول وغير المشمول</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_policy" ${cs.policy !== false ? 'checked' : ''}><span>سياسة الأسعار والأطفال</span></label>
+                      <label class="adm-switch"><input type="checkbox" name="cs_booking" ${cs.booking !== false ? 'checked' : ''}><span>نموذج الحجز وحاسبة السعر</span></label>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
 
               <div class="adm-toggles-row">
                 <label class="adm-switch"><input type="checkbox" name="enabled" ${pg.enabled !== false ? 'checked' : ''}><span>نشر الصفحة</span></label>
                 <label class="adm-switch"><input type="checkbox" name="showInNavbar" ${pg.showInNavbar ? 'checked' : ''}><span>إظهار في القائمة</span></label>
                 <label class="adm-switch"><input type="checkbox" name="showOnHome" ${pg.showOnHome ? 'checked' : ''}><span>إظهار في الرئيسية</span></label>
+                <label class="adm-switch"><input type="checkbox" name="showInFooter" ${pg.showInFooter ? 'checked' : ''}><span>إظهار في الفوتر</span></label>
                 <button type="button" class="adm-btn-danger-sm" data-delete-page="${esc(pg.id)}">حذف الصفحة</button>
               </div>
 
               <hr class="adm-sep">
               <div class="adm-card-head" style="border:0;padding-bottom:8px">
-                <h3>البلوكات الداخلية (${(pg.blocks || []).length})</h3>
+                <h3>البلوكات والأقسام الإضافية (${(pg.blocks || []).length})</h3>
                 <div class="adm-add-block-bar">
                   <select id="new-block-type">
-                    <option value="text-image">نص + صورة</option>
-                    <option value="cards-grid">شبكة كروت</option>
-                    <option value="cta-banner">بنر دعوة للحجز (CTA)</option>
+                    ${PAGE_BLOCK_TYPES_META.map(([val, lbl]) => `<option value="${val}">${esc(lbl)}</option>`).join('')}
                   </select>
                   <button type="button" class="adm-btn-primary" id="btn-add-page-block" data-page-id="${esc(pg.id)}">+ إضافة بلوك</button>
                 </div>
               </div>
 
               <div class="adm-blocks-list">
-                ${(pg.blocks || []).map((blk, bIdx) => `
+                ${(pg.blocks || []).map((blk, bIdx) => {
+                  const hasItemsList = ['cards-grid', 'highlights', 'cruise-itinerary', 'cruise-pricing', 'faq'].includes(blk.type);
+                  const itemsText = (blk.items || []).map(it => {
+                    if (blk.type === 'faq') return `${it.q || it.title || ''} | ${it.a || it.desc || ''}`;
+                    return `${it.title || it.q || ''} | ${it.desc || it.text || it.a || ''}`;
+                  }).join('\n');
+                  return `
                   <div class="adm-block-card" data-block-index="${bIdx}">
                     <div class="adm-block-head">
                       <strong>بلوك #${bIdx + 1} (${esc(blk.type)})</strong>
@@ -1893,22 +2104,22 @@ window.NileTrailsAdmin = (() => {
                     </div>
                     <input type="hidden" name="blk_type_${bIdx}" value="${esc(blk.type)}">
                     <div class="adm-form-grid">
-                      <label>العنوان <input type="text" name="blk_heading_${bIdx}" value="${esc(blk.heading)}"></label>
-                      ${blk.type === 'text-image' ? `<label>العنوان الفرعي <input type="text" name="blk_eyebrow_${bIdx}" value="${esc(blk.eyebrow || '')}"></label>` : ''}
-                      ${blk.type === 'text-image' ? `<div class="full-col">${mediaFieldHtml(`blk_image_${bIdx}`, 'صورة البلوك', blk.image || '', false)}</div>` : ''}
-                      ${blk.type !== 'cards-grid' ? `<label class="full-col">المحتوى <textarea name="blk_body_${bIdx}" rows="3">${esc(blk.body || '')}</textarea></label>` : ''}
-                      ${blk.type === 'cta-banner' ? `
-                        <label>نص الزر <input type="text" name="blk_btnText_${bIdx}" value="${esc(blk.btnText || '')}"></label>
-                        <label>الرابط <input type="text" name="blk_btnUrl_${bIdx}" value="${esc(blk.btnUrl || '')}" dir="ltr"></label>
+                      <label>العنوان <input type="text" name="blk_heading_${bIdx}" value="${esc(blk.heading || '')}"></label>
+                      <label>العنوان الفرعي (Eyebrow) <input type="text" name="blk_eyebrow_${bIdx}" value="${esc(blk.eyebrow || '')}"></label>
+                      ${blk.type === 'text-image' ? `<div class="full-col">${mediaFieldHtml(`blk_image_${bIdx}`, 'صورة أو فيديو البلوك', blk.image || '', false)}</div>` : ''}
+                      ${!hasItemsList ? `<label class="full-col">المحتوى / الوصف <textarea name="blk_body_${bIdx}" rows="3">${esc(blk.body || blk.sub || '')}</textarea></label>` : ''}
+                      ${(blk.type === 'cta-banner' || blk.type === 'editorial') ? `
+                        <label>نص الزر <input type="text" name="blk_btnText_${bIdx}" value="${esc(blk.btnText || blk.ctaText || '')}"></label>
+                        <label>الرابط <input type="text" name="blk_btnUrl_${bIdx}" value="${esc(blk.btnUrl || blk.ctaUrl || '')}" dir="ltr"></label>
                       ` : ''}
-                      ${blk.type === 'cards-grid' ? `
-                        <label class="full-col">بيانات الكروت (عنوان | وصف مختصر لكل سطر)
-                          <textarea name="blk_items_${bIdx}" rows="4">${esc((blk.items || []).map(it => `${it.title || ''} | ${it.desc || ''}`).join('\n'))}</textarea>
+                      ${hasItemsList ? `
+                        <label class="full-col">${blk.type === 'faq' ? 'الأسئلة والإجابات (السؤال | الإجابة في كل سطر)' : 'العناصر (العنوان | الوصف في كل سطر)'}
+                          <textarea name="blk_items_${bIdx}" rows="4">${esc(itemsText)}</textarea>
                         </label>
                       ` : ''}
                     </div>
                   </div>
-                `).join('')}
+                `;}).join('')}
               </div>
             </form>
           ` : '<div class="adm-empty">أنشئ صفحة جديدة للبدء.</div>'}
@@ -2059,19 +2270,24 @@ window.NileTrailsAdmin = (() => {
     };
   }
 
-  function buildDefaultCustomPage() {
-    return {
+  function buildDefaultCustomPage(pageType = 'standard') {
+    const isCruise = pageType === 'cruise';
+    const pg = {
       id: 'page-' + Date.now(),
-      slug: 'custom-experience-' + Math.floor(100 + Math.random() * 900),
-      title: 'New Custom Egypt Experience',
-      heroEyebrow: 'TAILOR-MADE COLLECTION',
-      heroSub: 'Describe your new destination, package, or special seasonal offer here.',
-      heroImage: 'assets/egypt-temple.webp',
+      slug: (isCruise ? 'custom-nile-cruise-' : 'custom-experience-') + Math.floor(100 + Math.random() * 900),
+      pageType: isCruise ? 'cruise' : 'standard',
+      title: isCruise ? 'New 5-Star Nile Cruise Program' : 'New Custom Egypt Experience',
+      heroEyebrow: isCruise ? '5★ LUXURY NILE CRUISE & PROGRAM' : 'TAILOR-MADE COLLECTION',
+      heroSub: isCruise
+        ? 'Curated 5-star Nile sailing program between Luxor and Aswan with private Egyptologist guide, full-board dining and customizable sightseeing.'
+        : 'Describe your new destination, package, or special seasonal offer here.',
+      heroImage: isCruise ? 'assets/nile-cruise.webp' : 'assets/egypt-temple.webp',
+      heroVideo: isCruise ? 'assets/videos/hero-cruise-1.mp4' : '',
       enabled: true,
       showOnHome: true,
       showInNavbar: true,
-      navParent: 'beyond-the-nile',
-      blocks: [{
+      navParent: isCruise ? 'nile-cruises' : 'beyond-the-nile',
+      blocks: isCruise ? [] : [{
         type: 'text-image',
         eyebrow: 'FEATURED EXPERIENCE',
         heading: 'Crafted around your curiosity.',
@@ -2079,6 +2295,8 @@ window.NileTrailsAdmin = (() => {
         image: 'assets/nile-sailing.webp'
       }]
     };
+    if (isCruise) ensureCustomPageCruiseDefaults(pg);
+    return pg;
   }
 
   function openVesselDrawer(st, vesselId, targetOrCb) {
@@ -2172,44 +2390,367 @@ window.NileTrailsAdmin = (() => {
     });
   }
 
-  function openCustomPageDrawer(st, pageId, targetOrCb) {
-    const pg = (st.customPages || []).find(p => p.id === pageId);
-    if (!pg) return;
+  function resolvePageTypeTarget(st, rawScope = '') {
+    const cleanScope = String(rawScope || location.hash.replace(/^#\/?/, '') || 'home').trim();
+    const pathOnly = cleanScope.split('?')[0].replace(/^\/+|\/+$/g, '') || 'home';
+    const seg = pathOnly.split('/');
+
+    if (seg[0] === 'page' && seg[1]) {
+      const cp = (st.customPages || []).find(p => p.slug === seg[1] || p.id === seg[1]);
+      if (cp) return { kind: 'customPage', scope: cleanScope, obj: cp, defaultType: 'standard' };
+    }
+    const directCp = (st.customPages || []).find(p => p.slug === seg[0]);
+    if (directCp) {
+      return { kind: 'customPage', scope: cleanScope, obj: directCp, defaultType: 'standard' };
+    }
+    if ((seg[0] === 'nile-cruises' || seg[0] === 'dahabiyas') && seg[1] && seg[1] !== 'why-sail-by-dahabiya') {
+      const arr = seg[0] === 'nile-cruises' ? (st.cruises || []) : (st.dahabiyas || []);
+      const v = arr.find(x => x.slug === seg[1] || x.id === seg[1]);
+      if (v) return { kind: 'vessel', scope: cleanScope, obj: v, defaultType: 'cruise' };
+    }
+
+    if (!st.pageOverrides || typeof st.pageOverrides !== 'object') st.pageOverrides = {};
+    if (!st.pageOverrides[cleanScope]) {
+      const domH1 = document.querySelector('#main h1')?.textContent?.trim();
+      const domSub = document.querySelector('#main .page-hero p, #main .nct-hero-sub')?.textContent?.trim();
+      st.pageOverrides[cleanScope] = {
+        id: 'ovr-' + slugify(cleanScope),
+        slug: cleanScope,
+        pageType: 'standard',
+        title: domH1 || cleanScope,
+        heroEyebrow: 'NILETRAILS EGYPT',
+        heroSub: domSub || 'Tailor-made Nile sailing and guided Egypt discoveries.',
+        heroImage: 'assets/nile-cruise.webp',
+        heroVideo: 'assets/videos/hero-cruise-1.mp4',
+        blocks: []
+      };
+    }
+    return { kind: 'override', scope: cleanScope, obj: st.pageOverrides[cleanScope], defaultType: 'standard' };
+  }
+
+  function openPageOptionsDrawer(st, rawScope, targetOrCb) {
+    const resolved = resolvePageTypeTarget(st, rawScope);
+    if (resolved.kind === 'customPage') {
+      return openCustomPageDrawer(st, resolved.obj.id, targetOrCb);
+    }
     const beforeSnap = captureSnapshot();
-    let draftBlocks = JSON.parse(JSON.stringify(pg.blocks || []));
+    const targetObj = resolved.obj;
+    const curType = targetObj.pageType || resolved.defaultType;
+    if (curType === 'cruise') ensureCustomPageCruiseDefaults(targetObj);
+    const isCruise = curType === 'cruise';
+    const cs = targetObj.cruiseSections || {};
+    let draftBlocks = JSON.parse(JSON.stringify(targetObj.blocks || []));
 
     const renderBlocks = (wrap) => {
-      wrap.innerHTML = draftBlocks.map((blk, i) => `
+      wrap.innerHTML = draftBlocks.map((blk, i) => {
+        const hasItemsList = ['cards-grid', 'highlights', 'cruise-itinerary', 'cruise-pricing', 'faq'].includes(blk.type);
+        const itemsText = (blk.items || []).map(it => {
+          if (blk.type === 'faq') return `${it.q || it.title || ''} | ${it.a || it.desc || ''}`;
+          return `${it.title || it.q || ''} | ${it.desc || it.text || it.a || ''}`;
+        }).join('\n');
+        return `
         <div class="adm-repeater-card" data-blk-idx="${i}">
           <div class="adm-repeater-head">
             <strong>بلوك #${i + 1} (${esc(blk.type || 'text-image')})</strong>
             <button type="button" class="adm-btn-danger-sm" data-del-blk="${i}">حذف</button>
           </div>
           <div class="adm-form-grid">
-            <label class="full-col">العنوان <input type="text" data-blk-f="heading" value="${esc(blk.heading || '')}"></label>
-            <label class="full-col">المحتوى <textarea rows="2" data-blk-f="body">${esc(blk.body || '')}</textarea></label>
-            ${blk.type === 'text-image' ? `<div class="full-col">${mediaFieldHtml('blk_img_' + i, 'صورة البلوك', blk.image || '', false)}</div>` : ''}
-            ${blk.type === 'cta-banner' ? `
-              <label>نص الزر <input type="text" data-blk-f="btnText" value="${esc(blk.btnText || '')}"></label>
-              <label>رابط الزر <input type="text" data-blk-f="btnUrl" value="${esc(blk.btnUrl || '')}" dir="ltr"></label>
+            <label>العنوان <input type="text" data-blk-f="heading" value="${esc(blk.heading || '')}"></label>
+            <label>العنوان الفرعي <input type="text" data-blk-f="eyebrow" value="${esc(blk.eyebrow || '')}"></label>
+            ${!hasItemsList ? `<label class="full-col">المحتوى <textarea rows="2" data-blk-f="body">${esc(blk.body || blk.sub || '')}</textarea></label>` : ''}
+            ${blk.type === 'text-image' ? `<div class="full-col">${mediaFieldHtml('ovr_blk_img_' + i, 'صورة أو فيديو البلوك', blk.image || '', false)}</div>` : ''}
+            ${(blk.type === 'cta-banner' || blk.type === 'editorial') ? `
+              <label>نص الزر <input type="text" data-blk-f="btnText" value="${esc(blk.btnText || blk.ctaText || '')}"></label>
+              <label>رابط الزر <input type="text" data-blk-f="btnUrl" value="${esc(blk.btnUrl || blk.ctaUrl || '')}" dir="ltr"></label>
+            ` : ''}
+            ${hasItemsList ? `
+              <label class="full-col">${blk.type === 'faq' ? 'الأسئلة والإجابات (السؤال | الإجابة في كل سطر)' : 'العناصر (العنوان | الوصف في كل سطر)'}
+                <textarea rows="3" data-blk-f="itemsText">${esc(itemsText)}</textarea>
+              </label>
             ` : ''}
           </div>
         </div>
-      `).join('') || '<div class="adm-empty">لا توجد بلوكات بعد.</div>';
+      `;}).join('') || '<div class="adm-empty">لا توجد بلوكات إضافية بعد — أضف أي بلوك من الأزرار أعلاه.</div>';
       bindMediaUploadFields(wrap);
     };
 
     openSlideDrawer({
-      title: `تحرير صفحة: ${pg.title}`,
+      title: `نوع وخيارات الصفحة الحالية: ${targetObj.title || resolved.scope}`,
+      subtitle: `المسار: #/${resolved.scope}`,
+      bodyHtml: `
+        <form id="adm-page-options-form" class="adm-drawer-form">
+          <div class="adm-page-type-box" style="margin:0 0 14px;padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">
+            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">1. حدد نوع هذه الصفحة (هل هي صفحة عادية أم صفحة لـ Cruise؟)</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label style="display:flex;align-items:flex-start;gap:8px;padding:10px;border-radius:8px;border:2px solid ${!isCruise ? '#c7a36a' : '#e2e8f0'};background:#fff;cursor:pointer">
+                <input type="radio" name="pageType" value="standard" ${!isCruise ? 'checked' : ''} data-po-type-radio>
+                <div>
+                  <strong style="display:block;font-size:13px">📄 صفحة عادية (Standard)</strong>
+                  <small style="color:#64748b;font-size:11px">تخطيط محتوى عام وبلوكات مرنة</small>
+                </div>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:8px;padding:10px;border-radius:8px;border:2px solid ${isCruise ? '#c7a36a' : '#e2e8f0'};background:#fff;cursor:pointer">
+                <input type="radio" name="pageType" value="cruise" ${isCruise ? 'checked' : ''} data-po-type-radio>
+                <div>
+                  <strong style="display:block;font-size:13px">🚢 صفحة كروز (Cruise)</strong>
+                  <small style="color:#64748b;font-size:11px">جدول أيام، مرافق، أسعار، كبائن وحجز</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="adm-form-grid">
+            <label>عنوان الصفحة <input type="text" name="title" value="${esc(targetObj.title || '')}"></label>
+            <label>الفئة (Tier)
+              <select name="tier">
+                <option value="Luxury" ${targetObj.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
+                <option value="Deluxe" ${targetObj.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
+                <option value="Superior" ${targetObj.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                <option value="Private" ${targetObj.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
+              </select>
+            </label>
+            <label>خط الإبحار (Route) <input type="text" name="route" value="${esc(targetObj.route || 'Luxor → Aswan')}"></label>
+            <label>السعر الأساسي للفرد ($) <input type="number" name="basePrice" value="${Number(targetObj.basePrice) || Number(targetObj.programs?.[0]?.basePrice) || 890}" min="1"></label>
+            <div class="full-col">${mediaFieldHtml('image', 'صورة الغلاف (أو فيديو الخلفية)', targetObj.image || targetObj.heroImage || 'assets/nile-cruise.webp', false)}</div>
+            <div class="full-col">${mediaFieldHtml('heroVideo', 'فيديو الهيرو الصامت (Autoplay Video)', targetObj.heroVideo || '', true)}</div>
+            <label class="full-col">الوصف / الملخص <textarea name="sub" rows="2">${esc(targetObj.sub || targetObj.heroSub || targetObj.summary || '')}</textarea></label>
+          </div>
+
+          <div id="po-cruise-sections-box" style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;${isCruise ? '' : 'display:none'}">
+            <strong style="display:block;font-size:12px;color:#0d2a3a;margin-bottom:8px">🚢 خيارات إظهار / إخفاء أقسام صفحة الكروز:</strong>
+            <div class="adm-toggles-row" style="flex-wrap:wrap;gap:10px">
+              <label class="adm-switch"><input type="checkbox" name="cs_subnav" ${cs.subnav !== false ? 'checked' : ''}><span>شريط أقسام الكروز</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_highlights" ${cs.highlights !== false ? 'checked' : ''}><span>الـ 4 مميزات</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_itinerary" ${cs.itinerary !== false ? 'checked' : ''}><span>جدول الأيام وخريطة المسار</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_facilities" ${cs.facilities !== false ? 'checked' : ''}><span>مرافق الكروز</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_sightseeing" ${cs.sightseeing !== false ? 'checked' : ''}><span>المزارات السياحية</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_pricing" ${cs.pricing !== false ? 'checked' : ''}><span>الأسعار والكبائن</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_included" ${cs.included !== false ? 'checked' : ''}><span>المشمول وغير المشمول</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_policy" ${cs.policy !== false ? 'checked' : ''}><span>سياسة الأسعار والأطفال</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_booking" ${cs.booking !== false ? 'checked' : ''}><span>نموذج الحجز وحاسبة السعر</span></label>
+            </div>
+          </div>
+
+          <hr class="adm-sep">
+          <div class="adm-drawer-sec-head" style="flex-wrap:wrap;gap:8px">
+            <h4>أقسام وبلوكات إضافية في هذه الصفحة (${draftBlocks.length})</h4>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="text-image">+ نص وصورة</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="cards-grid">+ شبكة كروت</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="highlights">+ مميزات</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="cruise-itinerary">+ جدول أيام</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="cruise-pricing">+ أسعار كروز</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="faq">+ أسئلة شائعة</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-po-blk="cta-banner">+ بانر CTA</button>
+            </div>
+          </div>
+          <div id="po-blocks-wrap" style="display:grid;gap:10px"></div>
+        </form>
+      `,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-page-options-form" class="adm-btn-gold">حفظ وتطبيق خيارات الصفحة ✓</button>`,
+      onOpen: (dlg) => {
+        const blkWrap = $('#po-blocks-wrap', dlg);
+        renderBlocks(blkWrap);
+
+        const csBox = $('#po-cruise-sections-box', dlg);
+        $$('[data-po-type-radio]', dlg).forEach(r => {
+          r.addEventListener('change', () => {
+            if (csBox) csBox.style.display = r.value === 'cruise' && r.checked ? '' : 'none';
+          });
+        });
+
+        const syncBlocksFromDom = () => {
+          $$('.adm-repeater-card', blkWrap).forEach((card, i) => {
+            if (!draftBlocks[i]) return;
+            const h = card.querySelector('[data-blk-f="heading"]');
+            const eb = card.querySelector('[data-blk-f="eyebrow"]');
+            const b = card.querySelector('[data-blk-f="body"]');
+            const im = card.querySelector(`[name="ovr_blk_img_${i}"]`);
+            const bt = card.querySelector('[data-blk-f="btnText"]');
+            const bu = card.querySelector('[data-blk-f="btnUrl"]');
+            const itTxt = card.querySelector('[data-blk-f="itemsText"]');
+            if (h) draftBlocks[i].heading = h.value;
+            if (eb) draftBlocks[i].eyebrow = eb.value;
+            if (b) { draftBlocks[i].body = b.value; draftBlocks[i].sub = b.value; }
+            if (im) draftBlocks[i].image = im.value;
+            if (bt) { draftBlocks[i].btnText = bt.value; draftBlocks[i].ctaText = bt.value; }
+            if (bu) { draftBlocks[i].btnUrl = bu.value; draftBlocks[i].ctaUrl = bu.value; }
+            if (itTxt) {
+              draftBlocks[i].items = String(itTxt.value || '').split(/\r?\n/).filter(Boolean).map((line, lIdx) => {
+                const p = line.split('|');
+                const c0 = (p[0] || '').trim(), c1 = (p[1] || '').trim();
+                if (draftBlocks[i].type === 'faq') return { q: c0, a: c1 };
+                return { num: '0' + (lIdx + 1), title: c0, desc: c1, text: c1 };
+              });
+            }
+          });
+        };
+
+        $$('[data-add-po-blk]', dlg).forEach(btn => {
+          btn.addEventListener('click', () => {
+            syncBlocksFromDom();
+            draftBlocks.push(buildNewPageBlockByType(btn.dataset.addPoBlk));
+            renderBlocks(blkWrap);
+          });
+        });
+
+        blkWrap.addEventListener('click', (e) => {
+          const del = e.target.closest('[data-del-blk]');
+          if (!del) return;
+          syncBlocksFromDom();
+          draftBlocks.splice(Number(del.dataset.delBlk), 1);
+          renderBlocks(blkWrap);
+        });
+
+        $('#btn-drawer-cancel', dlg)?.addEventListener('click', () => dlg.close());
+        $('#adm-page-options-form', dlg)?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          syncBlocksFromDom();
+          const fd = new FormData(e.target);
+          const nextType = fd.get('pageType') === 'cruise' ? 'cruise' : 'standard';
+          targetObj.pageType = nextType;
+          if (nextType === 'cruise') ensureCustomPageCruiseDefaults(targetObj);
+          if (fd.get('title')) targetObj.title = fd.get('title');
+          if (fd.get('tier')) targetObj.tier = fd.get('tier');
+          if (fd.get('route')) targetObj.route = fd.get('route');
+          const bp = Number(fd.get('basePrice'));
+          if (bp > 0) targetObj.basePrice = bp;
+          if (fd.get('image')) {
+            targetObj.image = fd.get('image');
+            targetObj.heroImage = fd.get('image');
+          }
+          if (fd.get('heroVideo') !== null) targetObj.heroVideo = fd.get('heroVideo');
+          if (fd.get('sub') !== null) {
+            targetObj.sub = fd.get('sub');
+            targetObj.heroSub = fd.get('sub');
+            targetObj.summary = fd.get('sub');
+          }
+          targetObj.cruiseSections = {
+            subnav: fd.get('cs_subnav') === 'on',
+            highlights: fd.get('cs_highlights') === 'on',
+            itinerary: fd.get('cs_itinerary') === 'on',
+            facilities: fd.get('cs_facilities') === 'on',
+            sightseeing: fd.get('cs_sightseeing') === 'on',
+            pricing: fd.get('cs_pricing') === 'on',
+            included: fd.get('cs_included') === 'on',
+            policy: fd.get('cs_policy') === 'on',
+            booking: fd.get('cs_booking') === 'on'
+          };
+          targetObj.blocks = draftBlocks;
+          dlg.close();
+          await finishSave(targetOrCb, `تم حفظ إعدادات ونوع الصفحة (${nextType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'}) ✓`, beforeSnap);
+        });
+      }
+    });
+  }
+
+  function openCustomPageDrawer(st, pageId, targetOrCb) {
+    const pg = (st.customPages || []).find(p => p.id === pageId);
+    if (!pg) return;
+    const beforeSnap = captureSnapshot();
+    if (pg.pageType === 'cruise') ensureCustomPageCruiseDefaults(pg);
+    let draftBlocks = JSON.parse(JSON.stringify(pg.blocks || []));
+
+    const renderBlocks = (wrap) => {
+      wrap.innerHTML = draftBlocks.map((blk, i) => {
+        const hasItemsList = ['cards-grid', 'highlights', 'cruise-itinerary', 'cruise-pricing', 'faq'].includes(blk.type);
+        const itemsText = (blk.items || []).map(it => {
+          if (blk.type === 'faq') return `${it.q || it.title || ''} | ${it.a || it.desc || ''}`;
+          return `${it.title || it.q || ''} | ${it.desc || it.text || it.a || ''}`;
+        }).join('\n');
+        return `
+        <div class="adm-repeater-card" data-blk-idx="${i}">
+          <div class="adm-repeater-head">
+            <strong>بلوك #${i + 1} (${esc(blk.type || 'text-image')})</strong>
+            <button type="button" class="adm-btn-danger-sm" data-del-blk="${i}">حذف</button>
+          </div>
+          <div class="adm-form-grid">
+            <label>العنوان <input type="text" data-blk-f="heading" value="${esc(blk.heading || '')}"></label>
+            <label>العنوان الفرعي <input type="text" data-blk-f="eyebrow" value="${esc(blk.eyebrow || '')}"></label>
+            ${!hasItemsList ? `<label class="full-col">المحتوى <textarea rows="2" data-blk-f="body">${esc(blk.body || blk.sub || '')}</textarea></label>` : ''}
+            ${blk.type === 'text-image' ? `<div class="full-col">${mediaFieldHtml('blk_img_' + i, 'صورة أو فيديو البلوك', blk.image || '', false)}</div>` : ''}
+            ${(blk.type === 'cta-banner' || blk.type === 'editorial') ? `
+              <label>نص الزر <input type="text" data-blk-f="btnText" value="${esc(blk.btnText || blk.ctaText || '')}"></label>
+              <label>رابط الزر <input type="text" data-blk-f="btnUrl" value="${esc(blk.btnUrl || blk.ctaUrl || '')}" dir="ltr"></label>
+            ` : ''}
+            ${hasItemsList ? `
+              <label class="full-col">${blk.type === 'faq' ? 'الأسئلة والإجابات (السؤال | الإجابة في كل سطر)' : 'العناصر (العنوان | الوصف في كل سطر)'}
+                <textarea rows="3" data-blk-f="itemsText">${esc(itemsText)}</textarea>
+              </label>
+            ` : ''}
+          </div>
+        </div>
+      `;}).join('') || '<div class="adm-empty">لا توجد بلوكات إضافية بعد.</div>';
+      bindMediaUploadFields(wrap);
+    };
+
+    const isCruise = pg.pageType === 'cruise';
+    const cs = pg.cruiseSections || {};
+
+    openSlideDrawer({
+      title: `تحرير وتحديد نوع الصفحة: ${pg.title}`,
       subtitle: `/#/page/${pg.slug}`,
       bodyHtml: `
         <form id="adm-live-page-form" class="adm-drawer-form">
+          <div class="adm-page-type-box" style="margin:0 0 14px;padding:12px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">
+            <span class="adm-field-lbl" style="display:block;margin-bottom:8px;font-weight:800;color:#0d2a3a">نوع الصفحة (هل هي صفحة عادية أم صفحة لـ Cruise؟)</span>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <label style="display:flex;align-items:flex-start;gap:8px;padding:10px;border-radius:8px;border:2px solid ${!isCruise ? '#c7a36a' : '#e2e8f0'};background:#fff;cursor:pointer">
+                <input type="radio" name="pageType" value="standard" ${!isCruise ? 'checked' : ''} data-live-ptype-radio>
+                <div>
+                  <strong style="display:block;font-size:13px">📄 صفحة عادية</strong>
+                  <small style="color:#64748b;font-size:11px">محتوى وبلوكات مرنة</small>
+                </div>
+              </label>
+              <label style="display:flex;align-items:flex-start;gap:8px;padding:10px;border-radius:8px;border:2px solid ${isCruise ? '#c7a36a' : '#e2e8f0'};background:#fff;cursor:pointer">
+                <input type="radio" name="pageType" value="cruise" ${isCruise ? 'checked' : ''} data-live-ptype-radio>
+                <div>
+                  <strong style="display:block;font-size:13px">🚢 صفحة كروز (Cruise)</strong>
+                  <small style="color:#64748b;font-size:11px">جدول أيام، أسعار، كبائن وحجز</small>
+                </div>
+              </label>
+            </div>
+          </div>
+
           <div class="adm-form-grid">
             <label>عنوان الصفحة * <input type="text" name="title" value="${esc(pg.title)}" required autofocus></label>
             <label>الوسم العلوي (Eyebrow) <input type="text" name="heroEyebrow" value="${esc(pg.heroEyebrow || pg.eyebrow || '')}"></label>
-            <div class="full-col">${mediaFieldHtml('heroImage', 'صورة الخلفية', pg.heroImage || 'assets/egypt-temple.webp', false)}</div>
+            <div class="full-col">${mediaFieldHtml('heroImage', 'صورة الغلاف (أو فيديو الخلفية)', pg.heroImage || 'assets/egypt-temple.webp', false)}</div>
             <label class="full-col">الوصف الرئيسي <textarea name="heroSub" rows="2">${esc(pg.heroSub || pg.subtitle || '')}</textarea></label>
           </div>
+
+          <div id="live-page-cruise-fields" style="margin-top:12px;padding:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;${isCruise ? '' : 'display:none'}">
+            <h4 style="margin:0 0 10px;color:#0d2a3a">🚢 إعدادات صفحة الكروز وبرنامج الإبحار</h4>
+            <div class="adm-form-grid">
+              <label>الفئة (Tier)
+                <select name="tier">
+                  <option value="Luxury" ${pg.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
+                  <option value="Deluxe" ${pg.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
+                  <option value="Superior" ${pg.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                  <option value="Private" ${pg.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
+                </select>
+              </label>
+              <label>عدد الليالي <input type="number" name="nights" value="${Number(pg.nights) || 4}" min="1"></label>
+              <label>نص المدة <input type="text" name="duration" value="${esc(pg.duration || '5 Days / 4 Nights')}"></label>
+              <label>السعر الأساسي للفرد ($) <input type="number" name="basePrice" value="${Number(pg.basePrice) || 890}" min="1"></label>
+              <label>خط الإبحار <input type="text" name="route" value="${esc(pg.route || 'Luxor → Aswan')}"></label>
+              <label>مواعيد الإبحار <input type="text" name="departureDays" value="${esc(pg.departureDays || 'Weekly & Private Departures')}"></label>
+              <div class="full-col">${mediaFieldHtml('heroVideo', 'فيديو الهيرو الصامت لصفحة الكروز', pg.heroVideo || 'assets/videos/hero-cruise-1.mp4', true)}</div>
+              <label class="full-col">ملخص الكروز <textarea name="summary" rows="2">${esc(pg.summary || '')}</textarea></label>
+            </div>
+            <div class="adm-toggles-row" style="margin-top:10px;flex-wrap:wrap;gap:10px">
+              <label class="adm-switch"><input type="checkbox" name="cs_subnav" ${cs.subnav !== false ? 'checked' : ''}><span>شريط الأقسام</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_highlights" ${cs.highlights !== false ? 'checked' : ''}><span>المميزات</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_itinerary" ${cs.itinerary !== false ? 'checked' : ''}><span>جدول الأيام</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_facilities" ${cs.facilities !== false ? 'checked' : ''}><span>المرافق</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_sightseeing" ${cs.sightseeing !== false ? 'checked' : ''}><span>المزارات</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_pricing" ${cs.pricing !== false ? 'checked' : ''}><span>الأسعار</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_included" ${cs.included !== false ? 'checked' : ''}><span>المشمول</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_policy" ${cs.policy !== false ? 'checked' : ''}><span>السياسة</span></label>
+              <label class="adm-switch"><input type="checkbox" name="cs_booking" ${cs.booking !== false ? 'checked' : ''}><span>نموذج الحجز</span></label>
+            </div>
+          </div>
+
           <div class="adm-toggles-row" style="margin-top:10px">
             <label class="adm-switch"><input type="checkbox" name="enabled" ${pg.enabled !== false ? 'checked' : ''}><span>منشورة</span></label>
             <label class="adm-switch"><input type="checkbox" name="showInNavbar" ${pg.showInNavbar ? 'checked' : ''}><span>بالقائمة العلوية</span></label>
@@ -2217,44 +2758,64 @@ window.NileTrailsAdmin = (() => {
             <label class="adm-switch"><input type="checkbox" name="showInFooter" ${pg.showInFooter ? 'checked' : ''}><span>بالفوتر</span></label>
           </div>
           <hr class="adm-sep">
-          <div class="adm-drawer-sec-head">
+          <div class="adm-drawer-sec-head" style="flex-wrap:wrap;gap:8px">
             <h4>بلوكات المحتوى (${draftBlocks.length})</h4>
-            <div style="display:flex;gap:6px">
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
               <button type="button" class="adm-btn-outline-sm" data-add-live-blk="text-image">+ نص وصورة</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-live-blk="cards-grid">+ شبكة كروت</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-live-blk="highlights">+ مميزات</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-live-blk="cruise-itinerary">+ جدول أيام</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-live-blk="cruise-pricing">+ أسعار كروز</button>
+              <button type="button" class="adm-btn-outline-sm" data-add-live-blk="faq">+ أسئلة شائعة</button>
               <button type="button" class="adm-btn-outline-sm" data-add-live-blk="cta-banner">+ بانر CTA</button>
             </div>
           </div>
           <div id="live-page-blocks" style="display:grid;gap:10px"></div>
         </form>
       `,
-      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-live-page-form" class="adm-btn-gold">حفظ الصفحة ✓</button>`,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-live-page-form" class="adm-btn-gold">حفظ وتطبيق ✓</button>`,
       onOpen: (dlg) => {
         const blkWrap = $('#live-page-blocks', dlg);
         renderBlocks(blkWrap);
+
+        const cruiseBox = $('#live-page-cruise-fields', dlg);
+        $$('[data-live-ptype-radio]', dlg).forEach(r => {
+          r.addEventListener('change', () => {
+            if (cruiseBox) cruiseBox.style.display = r.value === 'cruise' && r.checked ? '' : 'none';
+          });
+        });
 
         const syncBlocksFromDom = () => {
           $$('.adm-repeater-card', blkWrap).forEach((card, i) => {
             if (!draftBlocks[i]) return;
             const h = card.querySelector('[data-blk-f="heading"]');
+            const eb = card.querySelector('[data-blk-f="eyebrow"]');
             const b = card.querySelector('[data-blk-f="body"]');
             const im = card.querySelector(`[name="blk_img_${i}"]`);
             const bt = card.querySelector('[data-blk-f="btnText"]');
             const bu = card.querySelector('[data-blk-f="btnUrl"]');
+            const itTxt = card.querySelector('[data-blk-f="itemsText"]');
             if (h) draftBlocks[i].heading = h.value;
-            if (b) draftBlocks[i].body = b.value;
+            if (eb) draftBlocks[i].eyebrow = eb.value;
+            if (b) { draftBlocks[i].body = b.value; draftBlocks[i].sub = b.value; }
             if (im) draftBlocks[i].image = im.value;
-            if (bt) draftBlocks[i].btnText = bt.value;
-            if (bu) draftBlocks[i].btnUrl = bu.value;
+            if (bt) { draftBlocks[i].btnText = bt.value; draftBlocks[i].ctaText = bt.value; }
+            if (bu) { draftBlocks[i].btnUrl = bu.value; draftBlocks[i].ctaUrl = bu.value; }
+            if (itTxt) {
+              draftBlocks[i].items = String(itTxt.value || '').split(/\r?\n/).filter(Boolean).map((line, lIdx) => {
+                const p = line.split('|');
+                const c0 = (p[0] || '').trim(), c1 = (p[1] || '').trim();
+                if (draftBlocks[i].type === 'faq') return { q: c0, a: c1 };
+                return { num: '0' + (lIdx + 1), title: c0, desc: c1, text: c1 };
+              });
+            }
           });
         };
 
         $$('[data-add-live-blk]', dlg).forEach(btn => {
           btn.addEventListener('click', () => {
             syncBlocksFromDom();
-            const type = btn.dataset.addLiveBlk;
-            draftBlocks.push(type === 'cta-banner'
-              ? { type: 'cta-banner', heading: 'Ready to Sail With Us?', body: 'Customise this journey with our Nile Specialists.', btnText: 'Plan Your Journey', btnUrl: 'plan-your-journey' }
-              : { type: 'text-image', eyebrow: 'DISCOVERY', heading: 'Thoughtful Details', body: 'Describe this highlight or itinerary extension here.', image: 'assets/nile-sailing.webp' });
+            draftBlocks.push(buildNewPageBlockByType(btn.dataset.addLiveBlk));
             renderBlocks(blkWrap);
           });
         });
@@ -2272,19 +2833,42 @@ window.NileTrailsAdmin = (() => {
           e.preventDefault();
           syncBlocksFromDom();
           const fd = new FormData(e.target);
+          pg.pageType = fd.get('pageType') === 'cruise' ? 'cruise' : 'standard';
           pg.title = fd.get('title');
           pg.heroEyebrow = fd.get('heroEyebrow');
           pg.eyebrow = pg.heroEyebrow;
           pg.heroImage = fd.get('heroImage');
           pg.heroSub = fd.get('heroSub');
           pg.subtitle = pg.heroSub;
+          if (pg.pageType === 'cruise') {
+            ensureCustomPageCruiseDefaults(pg);
+            pg.tier = fd.get('tier') || pg.tier;
+            pg.nights = Number(fd.get('nights')) || 4;
+            pg.duration = fd.get('duration') || pg.duration;
+            pg.basePrice = Number(fd.get('basePrice')) || 890;
+            pg.route = fd.get('route') || pg.route;
+            pg.departureDays = fd.get('departureDays') || pg.departureDays;
+            pg.heroVideo = fd.get('heroVideo') || pg.heroVideo;
+            pg.summary = fd.get('summary') || pg.summary;
+            pg.cruiseSections = {
+              subnav: fd.get('cs_subnav') === 'on',
+              highlights: fd.get('cs_highlights') === 'on',
+              itinerary: fd.get('cs_itinerary') === 'on',
+              facilities: fd.get('cs_facilities') === 'on',
+              sightseeing: fd.get('cs_sightseeing') === 'on',
+              pricing: fd.get('cs_pricing') === 'on',
+              included: fd.get('cs_included') === 'on',
+              policy: fd.get('cs_policy') === 'on',
+              booking: fd.get('cs_booking') === 'on'
+            };
+          }
           pg.enabled = fd.get('enabled') === 'on';
           pg.showInNavbar = fd.get('showInNavbar') === 'on';
           pg.showOnHome = fd.get('showOnHome') === 'on';
           pg.showInFooter = fd.get('showInFooter') === 'on';
           pg.blocks = draftBlocks;
           dlg.close();
-          await finishSave(targetOrCb, `تم حفظ صفحة "${pg.title}"`, beforeSnap);
+          await finishSave(targetOrCb, `تم حفظ صفحة "${pg.title}" (${pg.pageType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'})`, beforeSnap);
         });
       }
     });
@@ -2465,6 +3049,21 @@ window.NileTrailsAdmin = (() => {
     if (targetId.startsWith('page:')) {
       return openCustomPageDrawer(st, targetId.slice(5), targetCb);
     }
+    if (targetId.startsWith('set-page-type:')) {
+      const rest = targetId.slice(14);
+      const lastColon = rest.lastIndexOf(':');
+      const scope = lastColon >= 0 ? rest.slice(0, lastColon) : 'home';
+      const nextType = (lastColon >= 0 ? rest.slice(lastColon + 1) : rest) === 'cruise' ? 'cruise' : 'standard';
+      const resolved = resolvePageTypeTarget(st, scope);
+      resolved.obj.pageType = nextType;
+      if (nextType === 'cruise') ensureCustomPageCruiseDefaults(resolved.obj);
+      await commitAndFinish(nextType === 'cruise' ? 'تم تحديد نوع الصفحة: صفحة كروز (Cruise Page) 🚢' : 'تم تحديد نوع الصفحة: صفحة عادية (Standard Page) 📄');
+      return;
+    }
+    if (targetId === 'page-options' || targetId.startsWith('page-options:')) {
+      const scope = targetId.startsWith('page-options:') ? targetId.slice(13) : '';
+      return openPageOptionsDrawer(st, scope, targetCb);
+    }
     if (targetId.startsWith('create:')) {
       const [, kind, ...argParts] = targetId.split(':');
       const arg = argParts.join(':') || '';
@@ -2502,9 +3101,10 @@ window.NileTrailsAdmin = (() => {
       }
       if (kind === 'page') {
         st.customPages = st.customPages || [];
-        const pg = buildDefaultCustomPage();
+        const pType = arg === 'cruise' ? 'cruise' : 'standard';
+        const pg = buildDefaultCustomPage(pType);
         st.customPages.push(pg);
-        await commitAndFinish('تم إنشاء صفحة مخصصة جديدة');
+        await commitAndFinish(pType === 'cruise' ? 'تم إنشاء صفحة كروز جديدة 🚢' : 'تم إنشاء صفحة عادية جديدة 📄');
         return openCustomPageDrawer(st, pg.id, targetCb);
       }
     }
@@ -3999,10 +4599,27 @@ window.NileTrailsAdmin = (() => {
     });
 
     $('#btn-add-custom-page')?.addEventListener('click', async () => {
-      const newPage = buildDefaultCustomPage();
+      const newPage = buildDefaultCustomPage('standard');
       st.customPages.push(newPage);
       editingPageId = newPage.id;
-      await saveAndRefresh(containerSelector, 'تم إنشاء صفحة جديدة');
+      await saveAndRefresh(containerSelector, 'تم إنشاء صفحة عادية جديدة 📄');
+    });
+
+    $('#btn-add-cruise-page')?.addEventListener('click', async () => {
+      const newPage = buildDefaultCustomPage('cruise');
+      st.customPages.push(newPage);
+      editingPageId = newPage.id;
+      await saveAndRefresh(containerSelector, 'تم إنشاء صفحة كروز جديدة 🚢');
+    });
+
+    $$('[data-page-type-radio]').forEach(radio => {
+      radio.addEventListener('change', async () => {
+        const pg = st.customPages.find(x => x.id === editingPageId);
+        if (!pg) return;
+        pg.pageType = radio.value === 'cruise' ? 'cruise' : 'standard';
+        if (pg.pageType === 'cruise') ensureCustomPageCruiseDefaults(pg);
+        await saveAndRefresh(containerSelector, pg.pageType === 'cruise' ? 'تم تحويل الصفحة إلى صفحة كروز 🚢' : 'تم تحويل الصفحة إلى صفحة عادية 📄');
+      });
     });
 
     $('#adm-page-form')?.addEventListener('submit', async (e) => {
@@ -4011,32 +4628,64 @@ window.NileTrailsAdmin = (() => {
       const fd = new FormData(e.target);
       const pg = st.customPages.find(x => x.id === pid);
       if (!pg) return;
+      pg.pageType = fd.get('pageType') === 'cruise' ? 'cruise' : 'standard';
       pg.title = fd.get('title');
       pg.slug = slugify(fd.get('slug'));
       pg.heroEyebrow = fd.get('heroEyebrow');
+      pg.eyebrow = pg.heroEyebrow;
       pg.navParent = fd.get('navParent');
       pg.heroImage = fd.get('heroImage');
       pg.heroSub = fd.get('heroSub');
+      pg.subtitle = pg.heroSub;
+      if (pg.pageType === 'cruise') {
+        ensureCustomPageCruiseDefaults(pg);
+        pg.tier = fd.get('tier') || pg.tier;
+        pg.nights = Number(fd.get('nights')) || 4;
+        pg.duration = fd.get('duration') || pg.duration;
+        pg.basePrice = Number(fd.get('basePrice')) || 890;
+        pg.route = fd.get('route') || pg.route;
+        pg.departureDays = fd.get('departureDays') || pg.departureDays;
+        pg.heroVideo = fd.get('heroVideo') || pg.heroVideo;
+        pg.summary = fd.get('summary') || pg.summary;
+        pg.cruiseSections = {
+          subnav: fd.get('cs_subnav') === 'on',
+          highlights: fd.get('cs_highlights') === 'on',
+          itinerary: fd.get('cs_itinerary') === 'on',
+          facilities: fd.get('cs_facilities') === 'on',
+          sightseeing: fd.get('cs_sightseeing') === 'on',
+          pricing: fd.get('cs_pricing') === 'on',
+          included: fd.get('cs_included') === 'on',
+          policy: fd.get('cs_policy') === 'on',
+          booking: fd.get('cs_booking') === 'on'
+        };
+      }
       pg.enabled = fd.get('enabled') === 'on';
       pg.showInNavbar = fd.get('showInNavbar') === 'on';
       pg.showOnHome = fd.get('showOnHome') === 'on';
+      pg.showInFooter = fd.get('showInFooter') === 'on';
 
-      pg.blocks = (pg.blocks || []).map((_, bIdx) => {
-        const type = fd.get(`blk_type_${bIdx}`) || 'text-image';
+      pg.blocks = (pg.blocks || []).map((oldBlk, bIdx) => {
+        const type = fd.get(`blk_type_${bIdx}`) || oldBlk.type || 'text-image';
         const heading = fd.get(`blk_heading_${bIdx}`) || '';
-        if (type === 'cards-grid') {
-          const items = String(fd.get(`blk_items_${bIdx}`) || '').split(/\r?\n/).filter(Boolean).map(line => {
+        const eyebrow = fd.get(`blk_eyebrow_${bIdx}`) || '';
+        const hasItemsList = ['cards-grid', 'highlights', 'cruise-itinerary', 'cruise-pricing', 'faq'].includes(type);
+        if (hasItemsList) {
+          const items = String(fd.get(`blk_items_${bIdx}`) || '').split(/\r?\n/).filter(Boolean).map((line, lIdx) => {
             const p = line.split('|');
-            return { title: (p[0] || '').trim(), desc: (p[1] || '').trim() };
+            const c0 = (p[0] || '').trim(), c1 = (p[1] || '').trim();
+            if (type === 'faq') return { q: c0, a: c1 };
+            return { num: '0' + (lIdx + 1), title: c0, desc: c1, text: c1 };
           });
-          return { type, heading, items };
+          return { type, eyebrow, heading, items };
         }
-        if (type === 'cta-banner') {
-          return { type, heading, body: fd.get(`blk_body_${bIdx}`) || '', btnText: fd.get(`blk_btnText_${bIdx}`) || 'Explore', btnUrl: fd.get(`blk_btnUrl_${bIdx}`) || 'plan-your-journey' };
+        if (type === 'cta-banner' || type === 'editorial') {
+          const btnText = fd.get(`blk_btnText_${bIdx}`) || 'Plan Your Journey';
+          const btnUrl = fd.get(`blk_btnUrl_${bIdx}`) || 'plan-your-journey';
+          return { type, eyebrow, heading, body: fd.get(`blk_body_${bIdx}`) || '', btnText, ctaText: btnText, btnUrl, ctaUrl: btnUrl };
         }
-        return { type, eyebrow: fd.get(`blk_eyebrow_${bIdx}`) || '', heading, image: fd.get(`blk_image_${bIdx}`) || '', body: fd.get(`blk_body_${bIdx}`) || '' };
+        return { type, eyebrow, heading, image: fd.get(`blk_image_${bIdx}`) || '', body: fd.get(`blk_body_${bIdx}`) || '', sub: fd.get(`blk_body_${bIdx}`) || '' };
       });
-      await saveAndRefresh(containerSelector, `تم حفظ صفحة "${pg.title}"`);
+      await saveAndRefresh(containerSelector, `تم حفظ صفحة "${pg.title}" (${pg.pageType === 'cruise' ? 'صفحة كروز 🚢' : 'صفحة عادية 📄'})`);
     });
 
     $$('[data-delete-page]').forEach(btn => {
@@ -4053,10 +4702,9 @@ window.NileTrailsAdmin = (() => {
       const pg = st.customPages.find(x => x.id === $('#btn-add-page-block').dataset.pageId);
       const t = $('#new-block-type')?.value || 'text-image';
       if (!pg) return;
-      if (t === 'cards-grid') pg.blocks.push({ type: 'cards-grid', heading: 'Highlights', items: [{ title: 'Feature One', desc: 'Details...' }] });
-      else if (t === 'cta-banner') pg.blocks.push({ type: 'cta-banner', heading: 'Ready to book?', body: 'Speak with our designers.', btnText: 'Plan Journey', btnUrl: 'plan-your-journey' });
-      else pg.blocks.push({ type: 'text-image', eyebrow: 'SECTION', heading: 'New Content Section', body: 'Write details here.', image: 'assets/egypt-temple.webp' });
-      await saveAndRefresh(containerSelector, 'تم إضافة البلوك');
+      if (!Array.isArray(pg.blocks)) pg.blocks = [];
+      pg.blocks.push(buildNewPageBlockByType(t));
+      await saveAndRefresh(containerSelector, 'تم إضافة البلوك بنجاح ✓');
     });
 
     $$('[data-delete-block]').forEach(btn => {
@@ -4291,6 +4939,8 @@ window.NileTrailsAdmin = (() => {
     addElementFromDeletedType,
     clearDeletedElementTypes,
     showActionToast,
+    ensureCustomPageCruiseDefaults,
+    resolvePageTypeTarget,
     openLiveEditor: openLiveSectionEditor,
     openTab: (tabId) => { activeTab = tabId; },
     toggleHomeSectionVisibility: async (secId, onDone) => {

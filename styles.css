@@ -3936,6 +3936,47 @@ video.nt-insp-thumb {
   padding: 4px;
   background: #ffffff;
 }
+.nt-page-type-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(199, 163, 106, 0.35);
+  border-radius: 999px;
+  padding: 2px 5px;
+}
+.nt-page-type-lbl {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0 5px;
+  white-space: nowrap;
+}
+.nt-page-type-btn {
+  border: 0;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.nt-page-type-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.nt-page-type-btn.is-active {
+  background: #c7a36a;
+  color: #0d2a3a;
+  box-shadow: 0 2px 8px rgba(199, 163, 106, 0.35);
+}
+.nt-page-type-btn.is-opt {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0 999px 999px 0;
+  color: #eed3a8;
+}
 
 @media (max-width: 700px) {
   .site-header.is-live-edit ~ #main .nct-subnav { position: static; }
