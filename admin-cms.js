@@ -4007,6 +4007,348 @@ window.NileTrailsAdmin = (() => {
     return `<label ${cls}>${esc(f.label)}<input type="text" name="${esc(f.key)}" value="${esc(val || '')}" ${dirAttr}></label>`;
   }
 
+  function isValidTripadvisorUrl(rawUrl) {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed) return false;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+      return /^([a-z0-9-]+\.)*tripadvisor\.[a-z]{2,3}(\.[a-z]{2})?$/i.test(parsed.hostname);
+    } catch {
+      return false;
+    }
+  }
+
+  function bindTripadvisorUrlValidation(inputEl, errorEl) {
+    if (!inputEl) return () => true;
+    const errId = errorEl?.id || '';
+    const linkError = (shown) => {
+      if (!errId) return;
+      const ids = (inputEl.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errId);
+      if (shown) ids.push(errId);
+      if (ids.length) inputEl.setAttribute('aria-describedby', ids.join(' '));
+      else inputEl.removeAttribute('aria-describedby');
+    };
+    let touched = false;
+    const validate = (showMsg = true) => {
+      const val = inputEl.value.trim();
+      const valid = !val || isValidTripadvisorUrl(val);
+      inputEl.setCustomValidity(valid ? '' : 'يرجى إدخال رابط صحيح لحساب Tripadvisor مثل: https://www.tripadvisor.com/...');
+      if (showMsg) {
+        inputEl.classList.toggle('user-invalid-fallback', !valid);
+        inputEl.setAttribute('aria-invalid', valid ? 'false' : 'true');
+        linkError(!valid);
+        if (errorEl) errorEl.hidden = valid;
+      }
+      return valid;
+    };
+    inputEl.setAttribute('aria-invalid', 'false');
+    inputEl.addEventListener('input', () => {
+      inputEl.setCustomValidity('');
+      if (touched || inputEl.classList.contains('user-invalid-fallback')) validate(true);
+    });
+    inputEl.addEventListener('blur', () => {
+      if (inputEl.value.trim()) {
+        touched = true;
+        validate(true);
+      } else {
+        inputEl.classList.remove('user-invalid-fallback');
+        inputEl.setAttribute('aria-invalid', 'false');
+        linkError(false);
+        if (errorEl) errorEl.hidden = true;
+      }
+    });
+    inputEl.addEventListener('invalid', () => {
+      touched = true;
+      validate(true);
+    });
+    return () => {
+      touched = true;
+      return validate(true);
+    };
+  }
+
+  function applyTripadvisorSyncToState(st, rawUrl, syncRes = null) {
+    if (!st.settings) st.settings = {};
+    const prev = st.settings.tripadvisor || {};
+    const cleanUrl = (syncRes?.normalizedUrl || rawUrl || '').trim();
+    const ta = {
+      enabled: prev.enabled !== false,
+      showInFooter: prev.showInFooter !== false,
+      showRatingSummary: prev.showRatingSummary !== false,
+      eyebrow: prev.eyebrow || 'VERIFIED GUEST VOICES · TRIPADVISOR',
+      title: prev.title || 'Rated by Travelers <em>on Tripadvisor.</em>',
+      subtitle: prev.subtitle || 'Authentic Nile cruise & dahabiya experiences shared directly by guests from around the world.',
+      businessName: prev.businessName || st.settings.brandName || 'NileTrails',
+      rating: typeof prev.rating === 'number' ? prev.rating : 4.9,
+      reviewCount: typeof prev.reviewCount === 'number' ? prev.reviewCount : 0,
+      lastSyncedAt: prev.lastSyncedAt || '',
+      syncSource: prev.syncSource || 'manual',
+      reviews: Array.isArray(prev.reviews) ? prev.reviews : [],
+      ...prev,
+      url: cleanUrl
+    };
+    if (syncRes && syncRes.businessName && (!prev.businessName || prev.businessName === 'NileTrails' || prev.businessName === st.settings.brandName)) {
+      ta.businessName = syncRes.businessName;
+    }
+    if (syncRes && syncRes.synced) {
+      if (typeof syncRes.rating === 'number' && syncRes.rating > 0) ta.rating = syncRes.rating;
+      if (typeof syncRes.reviewCount === 'number' && syncRes.reviewCount >= 0) ta.reviewCount = syncRes.reviewCount;
+      if (Array.isArray(syncRes.reviews) && syncRes.reviews.length) {
+        const manualPinned = (Array.isArray(prev.reviews) ? prev.reviews : []).filter(r => r && r.manual);
+        const merged = [...syncRes.reviews];
+        manualPinned.forEach(m => {
+          if (!merged.some(x => x.id === m.id)) merged.push(m);
+        });
+        ta.reviews = merged;
+      }
+      ta.lastSyncedAt = syncRes.lastSyncedAt || new Date().toISOString();
+      ta.syncSource = 'tripadvisor-auto';
+    }
+    if (cleanUrl) {
+      ta.enabled = true;
+      const secs = st.homeConfig?.sections || st.homeConfig?.sectionsOrder || [];
+      const taSec = secs.find(x => x && x.id === 'tripadvisorReviews');
+      if (taSec) taSec.enabled = true;
+    }
+    st.settings.tripadvisor = ta;
+    return ta;
+  }
+
+  function renderTripadvisorReviewItemRow(rev, idx, total) {
+    return `
+      <div class="adm-ta-rev-row" data-ta-rev-idx="${idx}" style="background:#fff;border:1px solid #d9e2e8;border-radius:10px;padding:14px;display:grid;gap:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="color:#0b2638;font-size:13px">تقييم #${idx + 1} — ${esc(rev.author || 'Guest Traveler')}</strong>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="adm-btn-outline-sm" data-ta-move="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" class="adm-btn-outline-sm" data-ta-move="down" ${idx === total - 1 ? 'disabled' : ''}>↓</button>
+            <button type="button" class="adm-btn-danger-sm" data-ta-del>🗑 حذف</button>
+          </div>
+        </div>
+        <div class="adm-form-grid">
+          <label>اسم العميل (Author) <input type="text" class="ta-r-author" value="${esc(rev.author || '')}" placeholder="e.g. Sarah M."></label>
+          <label>الدولة أو نوع الرحلة <input type="text" class="ta-r-loc" value="${esc(rev.location || '')}" placeholder="United Kingdom · 4-Night Cruise"></label>
+          <label>التقييم (من 5 نقاط)
+            <select class="ta-r-rating">
+              ${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${Number(rev.rating || 5) === n ? 'selected' : ''}>${n} / 5 ${'●'.repeat(n)}${'○'.repeat(5 - n)}</option>`).join('')}
+            </select>
+          </label>
+          <label>التاريخ <input type="text" class="ta-r-date" value="${esc(rev.date || '')}" placeholder="e.g. October 2025"></label>
+          <label class="full-col">عنوان التقييم (Headline) <input type="text" class="ta-r-title" value="${esc(rev.title || '')}" placeholder="Unforgettable Nile journey..."></label>
+          <label class="full-col">نص التقييم (Review Text) <textarea class="ta-r-text" rows="2">${esc(rev.text || '')}</textarea></label>
+          <label class="full-col">رابط التقييم المباشر على Tripadvisor (اختياري) <input type="url" class="ta-r-url" value="${esc(rev.url || '')}" dir="ltr" placeholder="https://www.tripadvisor.com/..."></label>
+        </div>
+      </div>
+    `;
+  }
+
+  function openTripadvisorDrawer(st, targetOrCb = '#app') {
+    const beforeSnap = captureSnapshot();
+    const s = st.settings || (st.settings = {});
+    const ta = {
+      enabled: true,
+      showInFooter: true,
+      showRatingSummary: true,
+      eyebrow: 'VERIFIED GUEST VOICES · TRIPADVISOR',
+      title: 'Rated by Travelers <em>on Tripadvisor.</em>',
+      subtitle: 'Authentic Nile cruise & dahabiya experiences shared directly by guests from around the world.',
+      businessName: s.brandName || 'NileTrails',
+      rating: 4.9,
+      reviewCount: 0,
+      url: '',
+      reviews: [],
+      ...(s.tripadvisor || {})
+    };
+    let workingReviews = JSON.parse(JSON.stringify(Array.isArray(ta.reviews) ? ta.reviews : []));
+
+    openSlideDrawer({
+      title: '🦉 تقييمات حساب Tripadvisor (Tripadvisor Reviews)',
+      subtitle: 'أدخل رابط حسابك على Tripadvisor لجلب التقييمات وربط شارة الثقة في الصفحة الرئيسية والفوتر',
+      bodyHtml: `
+        <form id="adm-ta-drawer-form" class="adm-drawer-form" novalidate>
+          <div style="background:linear-gradient(135deg,#eefaf5,#f8fcfb);border:1.5px solid #00aa6c;border-radius:12px;padding:14px 16px;margin-bottom:14px">
+            <label for="ta-drawer-url" style="font-weight:800;color:#0b2638;display:block;margin-bottom:4px">
+              رابط صفحة أو حساب شركتك على Tripadvisor
+            </label>
+            <span id="ta-drawer-url-hint" style="display:block;font-size:12px;color:#3d5a67;margin-bottom:8px">
+              الصيغة المطلوبة: <code>https://www.tripadvisor.com/Attraction_Review-...</code> أو رابط صفحتك الرسمي على Tripadvisor
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch">
+              <input type="url" id="ta-drawer-url" name="url" value="${esc(ta.url || '')}"
+                dir="ltr" autocorrect="off" autocapitalize="none" spellcheck="false"
+                aria-describedby="ta-drawer-url-hint" data-error="ta-drawer-url-err"
+                placeholder="https://www.tripadvisor.com/Attraction_Review-g294205-Reviews-..."
+                style="flex:1;min-width:240px;padding:10px 12px;border:1px solid #9bd1ba;border-radius:8px;background:#fff">
+              <button type="button" class="adm-btn-gold" id="btn-ta-drawer-sync" style="white-space:nowrap">↻ جلب ومزامنة التقييمات الآن</button>
+            </div>
+            <div id="ta-drawer-url-err" class="adm-field-error" hidden>
+              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال رابط Tripadvisor صحيح يبدأ بـ https:// (مثال: https://www.tripadvisor.com/...)
+            </div>
+            <div id="ta-drawer-sync-status" role="status" aria-live="polite" style="margin-top:8px;font-size:12px;color:#0b4d38;min-height:18px"></div>
+          </div>
+
+          <div class="adm-form-grid">
+            <label>اسم النشاط على Tripadvisor <input type="text" name="businessName" value="${esc(ta.businessName || s.brandName || 'NileTrails')}"></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <label>متوسط التقييم (من 5) <input type="number" step="0.1" min="1" max="5" name="rating" value="${esc(ta.rating ?? 4.9)}" dir="ltr"></label>
+              <label>إجمالي عدد التقييمات <input type="number" min="0" name="reviewCount" value="${esc(ta.reviewCount ?? workingReviews.length)}" dir="ltr"></label>
+            </div>
+            <label>الوسم العلوي للقسم (Eyebrow) <input type="text" name="eyebrow" value="${esc(ta.eyebrow)}" dir="ltr"></label>
+            <label>عنوان القسم الرئيسي (يدعم &lt;em&gt;) <input type="text" name="title" value="${esc(ta.title)}" dir="ltr"></label>
+            <label class="full-col">الوصف المختصر تحت العنوان <textarea name="subtitle" rows="2" dir="ltr">${esc(ta.subtitle)}</textarea></label>
+          </div>
+
+          <div style="display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 16px">
+            <label class="adm-switch"><input type="checkbox" name="enabled" ${ta.enabled !== false ? 'checked' : ''}><span>تفعيل القسم في الموقع</span></label>
+            <label class="adm-switch"><input type="checkbox" name="showRatingSummary" ${ta.showRatingSummary !== false ? 'checked' : ''}><span>عرض بطاقة ملخص التقييم</span></label>
+            <label class="adm-switch"><input type="checkbox" name="showInFooter" ${ta.showInFooter !== false ? 'checked' : ''}><span>إظهار شارة Tripadvisor في الفوتر</span></label>
+          </div>
+
+          <div class="adm-drawer-sec-head" style="margin-top:8px">
+            <h4>التقييمات المعروضة (<span id="ta-rev-count">${workingReviews.length}</span>)</h4>
+            <button type="button" class="adm-btn-primary-sm" id="btn-ta-add-rev">+ إضافة تقييم</button>
+          </div>
+          <div id="ta-drawer-revs-list" style="display:grid;gap:10px;margin-top:10px"></div>
+        </form>
+      `,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-ta-cancel">إلغاء</button><button type="submit" form="adm-ta-drawer-form" class="adm-btn-gold">حفظ وتحديث التقييمات ✓</button>`,
+      onOpen: (dlg) => {
+        const urlInp = $('#ta-drawer-url', dlg);
+        const urlErr = $('#ta-drawer-url-err', dlg);
+        const statusEl = $('#ta-drawer-sync-status', dlg);
+        const listBox = $('#ta-drawer-revs-list', dlg);
+        const cntEl = $('#ta-rev-count', dlg);
+        const validateUrl = bindTripadvisorUrlValidation(urlInp, urlErr);
+
+        const collectRows = () => {
+          const rows = $$('.adm-ta-rev-row', listBox);
+          if (!rows.length) return workingReviews;
+          workingReviews = rows.map((row, idx) => ({
+            id: workingReviews[idx]?.id || ('ta-rev-' + Date.now() + '-' + idx),
+            author: row.querySelector('.ta-r-author')?.value?.trim() || 'Traveler',
+            location: row.querySelector('.ta-r-loc')?.value?.trim() || '',
+            rating: Number(row.querySelector('.ta-r-rating')?.value || 5),
+            date: row.querySelector('.ta-r-date')?.value?.trim() || '',
+            title: row.querySelector('.ta-r-title')?.value?.trim() || '',
+            text: row.querySelector('.ta-r-text')?.value?.trim() || '',
+            url: row.querySelector('.ta-r-url')?.value?.trim() || '',
+            manual: true
+          }));
+          return workingReviews;
+        };
+
+        const renderRows = () => {
+          if (cntEl) cntEl.textContent = String(workingReviews.length);
+          if (!workingReviews.length) {
+            listBox.innerHTML = `<div style="padding:14px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;font-size:12px;color:#5c727e;text-align:center">لا توجد تقييمات محفوظة بعد — عند لصق رابط Tripadvisor والضغط على "جلب ومزامنة" سيتم استيرادها تلقائياً متى أتاح Tripadvisor القراءة، أو يمكنك إضافة تقييماتك هنا مباشرة مع بقاء زر "عرض كل التقييمات على Tripadvisor" يعمل بالكامل.</div>`;
+            return;
+          }
+          listBox.innerHTML = workingReviews.map((rv, idx) => renderTripadvisorReviewItemRow(rv, idx, workingReviews.length)).join('');
+          $$('[data-ta-move]', listBox).forEach(btn => {
+            btn.addEventListener('click', () => {
+              collectRows();
+              const idx = Number(btn.closest('.adm-ta-rev-row').dataset.taRevIdx);
+              const dir = btn.dataset.taMove === 'up' ? -1 : 1;
+              const swapIdx = idx + dir;
+              if (swapIdx >= 0 && swapIdx < workingReviews.length) {
+                [workingReviews[idx], workingReviews[swapIdx]] = [workingReviews[swapIdx], workingReviews[idx]];
+                renderRows();
+              }
+            });
+          });
+          $$('[data-ta-del]', listBox).forEach(btn => {
+            btn.addEventListener('click', () => {
+              collectRows();
+              const idx = Number(btn.closest('.adm-ta-rev-row').dataset.taRevIdx);
+              workingReviews.splice(idx, 1);
+              renderRows();
+            });
+          });
+        };
+
+        renderRows();
+
+        $('#btn-ta-add-rev', dlg)?.addEventListener('click', () => {
+          collectRows();
+          workingReviews.unshift({
+            id: 'ta-rev-' + Date.now(),
+            author: 'Verified Traveler',
+            location: 'Luxor to Aswan Nile Cruise',
+            rating: 5,
+            date: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+            title: 'Memorable Nile cruise experience',
+            text: 'Exceptional service from start to finish, knowledgeable Egyptologist guide, and effortless organization along the Nile.',
+            url: urlInp?.value?.trim() || '',
+            manual: true
+          });
+          renderRows();
+        });
+
+        $('#btn-ta-drawer-sync', dlg)?.addEventListener('click', async () => {
+          if (!validateUrl() || !urlInp?.value?.trim()) {
+            urlInp?.focus();
+            if (statusEl) statusEl.textContent = '⚠ يرجى إدخال رابط Tripadvisor صحيح أولاً.';
+            return;
+          }
+          const btn = $('#btn-ta-drawer-sync', dlg);
+          if (btn) btn.disabled = true;
+          if (statusEl) statusEl.textContent = '⏳ جارٍ الاتصال بـ Tripadvisor وجلب التقييمات...';
+          const res = await CMS.syncTripadvisor(urlInp.value.trim());
+          if (btn) btn.disabled = false;
+          if (!res.ok) {
+            if (statusEl) statusEl.textContent = `❌ ${res.error || 'تعذر المزامنة'}`;
+            return;
+          }
+          if (res.businessName) dlg.querySelector('[name="businessName"]').value = res.businessName;
+          if (typeof res.rating === 'number' && res.rating > 0) dlg.querySelector('[name="rating"]').value = res.rating;
+          if (typeof res.reviewCount === 'number') dlg.querySelector('[name="reviewCount"]').value = res.reviewCount;
+          if (res.synced && Array.isArray(res.reviews) && res.reviews.length) {
+            collectRows();
+            workingReviews = res.reviews;
+            renderRows();
+            if (statusEl) statusEl.textContent = `✅ تم استيراد ${res.reviews.length} تقييمات حقيقية من Tripadvisor بنجاح! اضغط حفظ لتثبيتها.`;
+          } else {
+            if (statusEl) statusEl.textContent = `ℹ ${res.message || 'تم توثيق الرابط، يمكنك إضافة تقييمات مختارة أدناه أو الاعتماد على رابط Tripadvisor المباشر.'}`;
+          }
+        });
+
+        $('#btn-ta-cancel', dlg)?.addEventListener('click', () => dlg.close());
+        $('#adm-ta-drawer-form', dlg)?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!validateUrl()) {
+            urlInp?.focus();
+            return;
+          }
+          collectRows();
+          const fd = new FormData(e.target);
+          const cleanUrl = String(fd.get('url') || '').trim();
+          st.settings.tripadvisor = {
+            ...ta,
+            url: cleanUrl,
+            businessName: String(fd.get('businessName') || s.brandName || 'NileTrails').trim(),
+            rating: Math.min(5, Math.max(1, Number(fd.get('rating') || 4.9))),
+            reviewCount: Math.max(0, Number(fd.get('reviewCount') || workingReviews.length) || 0),
+            eyebrow: String(fd.get('eyebrow') || ta.eyebrow).trim(),
+            title: String(fd.get('title') || ta.title).trim(),
+            subtitle: String(fd.get('subtitle') || ta.subtitle).trim(),
+            enabled: fd.get('enabled') === 'on',
+            showRatingSummary: fd.get('showRatingSummary') === 'on',
+            showInFooter: fd.get('showInFooter') === 'on',
+            reviews: workingReviews
+          };
+          if (cleanUrl) {
+            const secs = st.homeConfig?.sections || st.homeConfig?.sectionsOrder || [];
+            const secObj = secs.find(x => x && x.id === 'tripadvisorReviews');
+            if (secObj && fd.get('enabled') === 'on') secObj.enabled = true;
+          }
+          dlg.close();
+          await finishSave(targetOrCb, 'تم حفظ وتحديث تقييمات Tripadvisor بنجاح ✓', beforeSnap);
+        });
+      }
+    });
+  }
+
   async function openLiveSectionEditor(targetId, onSaved = null) {
     const st = CMS.getState();
     const hc = st.homeConfig || {};
@@ -4092,6 +4434,9 @@ window.NileTrailsAdmin = (() => {
     if (targetId === 'dropmenus-all' || targetId.startsWith('dropmenu:')) {
       const mKey = targetId.startsWith('dropmenu:') ? targetId.slice(9) : 'nile-cruises';
       return openDropMenuDrawer(st, mKey, targetCb);
+    }
+    if (targetId === 'tripadvisorReviews' || targetId === 'tripadvisor') {
+      return openTripadvisorDrawer(st, targetCb);
     }
     if (targetId.startsWith('create:')) {
       const [, kind, ...argParts] = targetId.split(':');
@@ -4352,19 +4697,27 @@ window.NileTrailsAdmin = (() => {
         { key: 'contactEmail', label: 'البريد الإلكتروني', type: 'text', dir: 'ltr' },
         { key: 'contactPhone', label: 'الهاتف / واتساب', type: 'text', dir: 'ltr' },
         { key: 'socialInstagram', label: 'رابط Instagram (اختياري)', type: 'text', dir: 'ltr' },
-        { key: 'socialFacebook', label: 'رابط Facebook (اختياري)', type: 'text', dir: 'ltr' }
+        { key: 'socialFacebook', label: 'رابط Facebook (اختياري)', type: 'text', dir: 'ltr' },
+        { key: 'tripadvisorUrl', label: 'رابط حساب Tripadvisor (تقييمات العملاء)', type: 'text', dir: 'ltr', full: true }
       ];
+      const fVals = { ...s, tripadvisorUrl: s.tripadvisor?.url || '' };
       openSlideDrawer({
         title: 'تحرير الفوتر ومعلومات التواصل (Footer & Social)',
         subtitle: 'كل تغييرات الفوتر تنعكس فوراً في كل صفحات الموقع',
-        bodyHtml: `<form id="live-sec-form" class="adm-drawer-form"><div class="adm-form-grid">${fields.map(f => renderSchemaFieldHtml(f, s[f.key])).join('')}</div></form>`,
+        bodyHtml: `<form id="live-sec-form" class="adm-drawer-form"><div class="adm-form-grid">${fields.map(f => renderSchemaFieldHtml(f, fVals[f.key])).join('')}</div></form>`,
         footerHtml: `<button type="button" class="adm-btn-outline" id="btn-live-cancel">إلغاء</button><button type="submit" form="live-sec-form" class="adm-btn-gold">حفظ وتحديث الفوتر ✓</button>`,
         onOpen: (dlg) => {
           $('#btn-live-cancel', dlg)?.addEventListener('click', () => dlg.close());
           $('#live-sec-form', dlg)?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const fd = new FormData(e.target);
-            fields.forEach(f => { s[f.key] = fd.get(f.key) ?? ''; });
+            fields.forEach(f => {
+              if (f.key === 'tripadvisorUrl') return;
+              s[f.key] = fd.get(f.key) ?? '';
+            });
+            const taUrl = String(fd.get('tripadvisorUrl') || '').trim();
+            if (!s.tripadvisor) s.tripadvisor = {};
+            s.tripadvisor.url = taUrl;
             st.settings = s;
             dlg.close();
             await commitAndFinish('تم حفظ وتحديث الفوتر ومعلومات التواصل');
@@ -4889,18 +5242,20 @@ window.NileTrailsAdmin = (() => {
   // ==================== SETTINGS TAB ====================
   function renderSettingsTab(st) {
     const s = st.settings || {};
+    const ta = s.tripadvisor || {};
+    const taReviewsCount = Array.isArray(ta.reviews) ? ta.reviews.length : 0;
     return `
       <div class="adm-section-head">
         <div>
-          <h2>إعدادات الموقع والأمان والنسخ الاحتياطي</h2>
-          <p>إدارة اسم العلامة التجارية، العملة، أرقام التواصل وواتساب، كلمة مرور لوحة التحكم، والنسخ الاحتياطي.</p>
+          <h2>إعدادات الموقع والأمان وربط Tripadvisor</h2>
+          <p>إدارة اسم العلامة التجارية، العملة، أرقام التواصل وواتساب، ربط حساب Tripadvisor لعرض التقييمات، كلمة المرور، والنسخ الاحتياطي.</p>
         </div>
       </div>
 
       <div class="adm-grid-2">
-        <form id="adm-settings-form" class="adm-card">
+        <form id="adm-settings-form" class="adm-card" novalidate>
           <div class="adm-card-head">
-            <h3>الإعدادات العامة</h3>
+            <h3>الإعدادات العامة وربط Tripadvisor</h3>
             <button type="submit" class="adm-btn-gold">حفظ الإعدادات</button>
           </div>
           <div class="adm-form-grid">
@@ -4914,6 +5269,44 @@ window.NileTrailsAdmin = (() => {
             <label>رقم واتساب الرسمي (بالمفتاح الدولي) <input type="text" name="whatsapp" value="${esc(s.whatsapp || s.contactPhone || '')}" placeholder="+201005558899" dir="ltr"></label>
             <label class="full-col">رابط فيديو يوتيوب (مصدر البرامج) <input type="text" name="youtubeHeroUrl" value="${esc(s.youtubeHeroUrl || '')}" dir="ltr"></label>
           </div>
+
+          <fieldset class="adm-ta-fieldset" style="margin-top:18px;border:1.5px solid #00aa6c;border-radius:12px;padding:14px 16px;background:#f4fbf8">
+            <legend style="padding:0 8px;font-weight:800;color:#0b4d38;font-size:13px">🦉 تقييمات حساب Tripadvisor (Tripadvisor Reviews)</legend>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <label for="adm-ta-url" style="font-weight:700;font-size:13px;color:#0b2638;margin:0">رابط حساب / صفحة الشركة على Tripadvisor</label>
+              <span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:${ta.url ? '#d1fae5' : '#fef3c7'};color:${ta.url ? '#065f46' : '#92400e'}">
+                ${ta.url ? `✓ مربوط (${taReviewsCount} تقييم)` : 'غير مربوط بعد'}
+              </span>
+            </div>
+            <span id="adm-ta-url-hint" style="display:block;font-size:12px;color:#3d5a67;margin-bottom:8px">
+              أدخل رابط حسابك أو صفحتك على Tripadvisor (مثال: <code>https://www.tripadvisor.com/Attraction_Review-...</code>) ليتم جلب التقييمات وعرضها في الموقع.
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch">
+              <input type="url" id="adm-ta-url" name="tripadvisorUrl" value="${esc(ta.url || '')}"
+                dir="ltr" autocorrect="off" autocapitalize="none" spellcheck="false"
+                aria-describedby="adm-ta-url-hint" data-error="adm-ta-url-err"
+                placeholder="https://www.tripadvisor.com/Attraction_Review-..."
+                style="flex:1;min-width:220px;padding:10px 12px;border:1px solid #9bd1ba;border-radius:8px;background:#fff">
+              <button type="button" class="adm-btn-primary" id="btn-adm-ta-sync" style="white-space:nowrap">↻ مزامنة التقييمات الآن</button>
+            </div>
+            <div id="adm-ta-url-err" class="adm-field-error" hidden>
+              <span role="img" aria-label="خطأ">❌</span> يرجى إدخال رابط Tripadvisor صحيح يبدأ بـ https://www.tripadvisor.com/...
+            </div>
+            <div id="adm-ta-sync-status" role="status" aria-live="polite" style="margin-top:8px;font-size:12px;color:#0b4d38;min-height:18px"></div>
+
+            <div class="adm-form-grid" style="margin-top:10px">
+              <label>التقييم العام (من 5) <input type="number" step="0.1" min="1" max="5" name="tripadvisorRating" value="${esc(ta.rating ?? 4.9)}" dir="ltr"></label>
+              <label>عدد التقييمات الكلي <input type="number" min="0" name="tripadvisorReviewCount" value="${esc(ta.reviewCount ?? taReviewsCount)}" dir="ltr"></label>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <label class="adm-switch"><input type="checkbox" name="tripadvisorEnabled" ${ta.enabled !== false ? 'checked' : ''}><span>إظهار قسم التقييمات</span></label>
+                <label class="adm-switch"><input type="checkbox" name="tripadvisorFooter" ${ta.showInFooter !== false ? 'checked' : ''}><span>إظهار الشارة بالفوتر</span></label>
+              </div>
+              <button type="button" class="adm-btn-outline-sm" id="btn-open-ta-manager">🦉 إدارة وتعديل التقييمات (${taReviewsCount})</button>
+            </div>
+          </fieldset>
+
           <label class="adm-switch" style="margin-top:16px">
             <input type="checkbox" name="showAdminBar" ${s.showAdminBar !== false ? 'checked' : ''}>
             <span>إظهار شريط المدير السريع بالأسفل (يظهر للمدير فقط بعد تسجيل الدخول)</span>
@@ -5010,7 +5403,8 @@ window.NileTrailsAdmin = (() => {
       { label: 'الهوية والألوان وشعار الموقع (Theme & Logo)', hint: 'تصميم', act: 'sec', val: 'theme' },
       { label: 'تعديل ورفع لوجو الموقع (Brand Logo)', hint: 'تصميم', act: 'sec', val: 'logo' },
       { label: 'تعديل الهيدر واللوجو والقائمة العلوية', hint: 'تصميم', act: 'sec', val: 'header' },
-      { label: 'تعديل الفوتر ومعلومات التواصل', hint: 'تصميم', act: 'sec', val: 'footer' },
+      { label: 'الفوتر ومعلومات التواصل والسوشيال', hint: 'تصميم', act: 'sec', val: 'footer' },
+      { label: 'تقييمات حساب Tripadvisor (الرابط والمزامنة)', hint: 'ثقة العملاء', act: 'sec', val: 'tripadvisorReviews' },
       { label: 'الأسئلة الشائعة (FAQ)', hint: 'قسم', act: 'tab', val: 'faqs' },
       { label: 'بناء الصفحات المخصصة', hint: 'قسم', act: 'tab', val: 'pages' },
       { label: 'الرحلات والوجهات والمقالات', hint: 'قسم', act: 'tab', val: 'collections' },
@@ -5850,24 +6244,90 @@ window.NileTrailsAdmin = (() => {
       });
     });
 
-    // Global Settings + Password Security + Import/Export/Reset
+    // Global Settings + Tripadvisor Sync + Password Security + Import/Export/Reset
+    const admTaInp = $('#adm-ta-url');
+    const admTaErr = $('#adm-ta-url-err');
+    const admTaStatus = $('#adm-ta-sync-status');
+    const validateAdmTaUrl = bindTripadvisorUrlValidation(admTaInp, admTaErr);
+
+    $('#btn-open-ta-manager')?.addEventListener('click', () => {
+      const latestSt = CMS.getState();
+      const draftUrl = admTaInp?.value?.trim() || '';
+      if (draftUrl && isValidTripadvisorUrl(draftUrl)) {
+        applyTripadvisorSyncToState(latestSt, draftUrl, null);
+      }
+      openTripadvisorDrawer(latestSt, () => renderAdmin(containerSelector, { preserveScroll: true }));
+    });
+
+    $('#btn-adm-ta-sync')?.addEventListener('click', async () => {
+      const rawUrl = admTaInp?.value?.trim() || '';
+      if (!validateAdmTaUrl() || !rawUrl) {
+        admTaInp?.focus();
+        if (admTaStatus) admTaStatus.textContent = '⚠ يرجى إدخال رابط Tripadvisor صحيح أولاً.';
+        return;
+      }
+      const btn = $('#btn-adm-ta-sync');
+      if (btn) btn.disabled = true;
+      if (admTaStatus) admTaStatus.textContent = '⏳ جارٍ الاتصال بـ Tripadvisor وجلب التقييمات...';
+      const syncRes = await CMS.syncTripadvisor(rawUrl);
+      if (btn) btn.disabled = false;
+      if (!syncRes.ok) {
+        if (admTaStatus) admTaStatus.textContent = `❌ ${syncRes.error || 'تعذر مزامنة الرابط'}`;
+        showToast(syncRes.error || 'تعذر مزامنة رابط Tripadvisor', 'error');
+        return;
+      }
+      applyTripadvisorSyncToState(st, rawUrl, syncRes);
+      const msg = syncRes.synced && syncRes.reviews?.length
+        ? `تم جلب ومزامنة ${syncRes.reviews.length} تقييمات من Tripadvisor بنجاح ✓`
+        : 'تم ربط وحفظ حساب Tripadvisor بنجاح ✓ (يمكنك إضافة التقييمات يدوياً أو الاعتماد على رابط الحساب المباشر)';
+      await saveAndRefresh(containerSelector, msg);
+    });
+
     $('#adm-settings-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.target);
-      st.settings = {
-        ...st.settings,
-        brandLogo: fd.get('brandLogo') || st.settings?.brandLogo,
-        brandName: fd.get('brandName'),
-        tagline: fd.get('tagline'),
-        currency: fd.get('currency') || 'USD',
-        currencySymbol: fd.get('currencySymbol') || '$',
-        contactEmail: fd.get('contactEmail'),
-        contactPhone: fd.get('contactPhone'),
-        whatsapp: fd.get('whatsapp') || fd.get('contactPhone'),
-        youtubeHeroUrl: fd.get('youtubeHeroUrl'),
-        showAdminBar: fd.get('showAdminBar') === 'on'
-      };
-      await saveAndRefresh(containerSelector, 'تم حفظ الإعدادات العامة');
+      if (!validateAdmTaUrl()) {
+        admTaInp?.focus();
+        return;
+      }
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (admTaStatus && admTaInp?.value?.trim()) {
+        admTaStatus.textContent = '⏳ جارٍ حفظ الإعدادات والتحقق من رابط Tripadvisor...';
+      }
+      try {
+        const fd = new FormData(e.target);
+        const nextTaUrl = String(fd.get('tripadvisorUrl') || '').trim();
+        const prevTaUrl = String(st.settings?.tripadvisor?.url || '').trim();
+        st.settings = {
+          ...st.settings,
+          brandLogo: fd.get('brandLogo') || st.settings?.brandLogo,
+          brandName: fd.get('brandName'),
+          tagline: fd.get('tagline'),
+          currency: fd.get('currency') || 'USD',
+          currencySymbol: fd.get('currencySymbol') || '$',
+          contactEmail: fd.get('contactEmail'),
+          contactPhone: fd.get('contactPhone'),
+          whatsapp: fd.get('whatsapp') || fd.get('contactPhone'),
+          youtubeHeroUrl: fd.get('youtubeHeroUrl'),
+          showAdminBar: fd.get('showAdminBar') === 'on'
+        };
+        applyTripadvisorSyncToState(st, nextTaUrl, null);
+        if (nextTaUrl && nextTaUrl !== prevTaUrl) {
+          const syncRes = await CMS.syncTripadvisor(nextTaUrl);
+          if (syncRes.ok) {
+            applyTripadvisorSyncToState(st, nextTaUrl, syncRes);
+          }
+        }
+        if (st.settings.tripadvisor) {
+          st.settings.tripadvisor.rating = Math.min(5, Math.max(1, Number(fd.get('tripadvisorRating') || st.settings.tripadvisor.rating || 4.9)));
+          st.settings.tripadvisor.reviewCount = Math.max(0, Number(fd.get('tripadvisorReviewCount') || 0) || 0);
+          st.settings.tripadvisor.enabled = fd.get('tripadvisorEnabled') === 'on';
+          st.settings.tripadvisor.showInFooter = fd.get('tripadvisorFooter') === 'on';
+        }
+        await saveAndRefresh(containerSelector, 'تم حفظ الإعدادات العامة وتحديث Tripadvisor ✓');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     $('#adm-pw-form')?.addEventListener('submit', async (e) => {
@@ -5966,6 +6426,8 @@ window.NileTrailsAdmin = (() => {
     getResolvedMenuChildren,
     getDefaultDropMenuChildren,
     openDropMenuDrawer,
+    openTripadvisorDrawer,
+    isValidTripadvisorUrl,
     syncPagePlacementInDropMenus,
     ensureCustomPageCruiseDefaults,
     resolvePageTypeTarget,

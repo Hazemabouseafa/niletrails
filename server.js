@@ -203,6 +203,201 @@ function sanitizeText(val, maxLen = 500) {
   return String(val ?? '').trim().slice(0, maxLen);
 }
 
+function normalizeTripadvisorUrl(rawUrl) {
+  const input = String(rawUrl || '').trim();
+  if (!input) return { ok: false, error: 'يرجى إدخال رابط حساب Tripadvisor أولاً' };
+  let parsed;
+  try {
+    parsed = new URL(input);
+  } catch {
+    return { ok: false, error: 'الرابط غير صالح — يجب أن يبدأ بـ https://www.tripadvisor.com/...' };
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return { ok: false, error: 'يجب أن يستخدم الرابط بروتوكول https:// أو http://' };
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (!/^([a-z0-9-]+\.)*tripadvisor\.[a-z]{2,3}(\.[a-z]{2})?$/.test(host)) {
+    return { ok: false, error: 'يجب أن يكون الرابط تابعاً لموقع Tripadvisor الرسمي فقط (tripadvisor.com)' };
+  }
+  return { ok: true, url: parsed.href };
+}
+
+function extractNameFromTripadvisorUrl(taUrl) {
+  try {
+    const pathname = new URL(taUrl).pathname || '';
+    const revMatch = pathname.match(/-Reviews-([^-/.]+)(?:-|\/|\.html|$)/i);
+    if (revMatch?.[1]) {
+      return revMatch[1].replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    const profMatch = pathname.match(/\/Profile\/([^/?#]+)/i);
+    if (profMatch?.[1]) {
+      return profMatch[1].replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+  } catch {}
+  return '';
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function collectJsonLdNodes(node, out = []) {
+  if (!node) return out;
+  if (Array.isArray(node)) {
+    node.forEach(item => collectJsonLdNodes(item, out));
+    return out;
+  }
+  if (typeof node === 'object') {
+    out.push(node);
+    if (Array.isArray(node['@graph'])) collectJsonLdNodes(node['@graph'], out);
+  }
+  return out;
+}
+
+function parseTripadvisorHtml(html, sourceUrl) {
+  const result = {
+    businessName: extractNameFromTripadvisorUrl(sourceUrl) || '',
+    rating: null,
+    reviewCount: null,
+    reviews: []
+  };
+  const seenReviews = new Set();
+
+  // 1. Parse JSON-LD schemas embedded by Tripadvisor
+  const ldMatches = String(html || '').matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
+  for (const m of ldMatches) {
+    const rawJson = (m[1] || '').trim();
+    if (!rawJson) continue;
+    try {
+      const parsed = JSON.parse(rawJson);
+      const nodes = collectJsonLdNodes(parsed);
+      for (const node of nodes) {
+        if (!result.businessName && node.name && typeof node.name === 'string' && !String(node['@type'] || '').includes('Breadcrumb')) {
+          result.businessName = sanitizeText(decodeHtmlEntities(node.name), 120);
+        }
+        if (node.aggregateRating && typeof node.aggregateRating === 'object') {
+          const rVal = Number(node.aggregateRating.ratingValue);
+          const rCnt = Number(node.aggregateRating.reviewCount || node.aggregateRating.ratingCount);
+          if (Number.isFinite(rVal) && rVal > 0 && rVal <= 5) result.rating = Math.round(rVal * 10) / 10;
+          if (Number.isFinite(rCnt) && rCnt >= 0) result.reviewCount = Math.round(rCnt);
+        }
+        const revs = Array.isArray(node.review) ? node.review : (String(node['@type'] || '').includes('Review') ? [node] : []);
+        for (const rv of revs) {
+          if (!rv || typeof rv !== 'object') continue;
+          const body = sanitizeText(decodeHtmlEntities(rv.reviewBody || rv.description || ''), 800);
+          const title = sanitizeText(decodeHtmlEntities(rv.name || rv.headline || ''), 180);
+          const author = sanitizeText(decodeHtmlEntities(
+            typeof rv.author === 'string' ? rv.author : (rv.author?.name || rv.author?.alternateName || 'Verified Traveler')
+          ), 100) || 'Verified Traveler';
+          const ratingRaw = Number(rv.reviewRating?.ratingValue ?? rv.ratingValue ?? 5);
+          const rating = Number.isFinite(ratingRaw) && ratingRaw > 0 ? Math.min(5, Math.max(1, Math.round(ratingRaw))) : 5;
+          const date = sanitizeText(rv.datePublished || rv.dateCreated || '', 40);
+          const rUrl = typeof rv.url === 'string' && rv.url.startsWith('http') ? rv.url : sourceUrl;
+          if (!body && !title) continue;
+          const dedupKey = `${author.toLowerCase()}::${(title || body.slice(0, 40)).toLowerCase()}`;
+          if (seenReviews.has(dedupKey)) continue;
+          seenReviews.add(dedupKey);
+          result.reviews.push({
+            id: 'ta-rev-' + crypto.createHash('sha1').update(dedupKey).digest('hex').slice(0, 10),
+            author,
+            location: 'Tripadvisor Traveler',
+            title: title || 'Guest Review on Tripadvisor',
+            text: body || title,
+            rating,
+            date,
+            url: rUrl
+          });
+        }
+      }
+    } catch {}
+  }
+
+  // 2. Fallback OpenGraph / Title metadata parsing if needed
+  const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i)?.[1]
+    || html.match(/<title>([^<]+)<\/title>/i)?.[1]
+    || '';
+  if (!result.businessName && ogTitle) {
+    result.businessName = sanitizeText(decodeHtmlEntities(ogTitle.split(/[-–:|,]/)[0]), 120);
+  }
+  const ogDesc = html.match(/<meta[^>]+(?:property|name)=["'](?:og:description|description)["'][^>]+content=["']([^"']+)["']/i)?.[1] || '';
+  if (result.reviewCount == null && ogDesc) {
+    const cntMatch = ogDesc.match(/([\d,]+)\s+(?:traveller|traveler|guest|unbiased)?\s*reviews?/i);
+    if (cntMatch?.[1]) result.reviewCount = Number(cntMatch[1].replace(/,/g, '')) || null;
+  }
+  if (result.rating == null && (ogDesc || ogTitle)) {
+    const rateMatch = (ogDesc + ' ' + ogTitle).match(/\b([1-5](?:\.\d)?)\s*(?:\/\s*5|of\s*5|bubbles?|stars?)\b/i);
+    if (rateMatch?.[1]) result.rating = Number(rateMatch[1]) || null;
+  }
+
+  return result;
+}
+
+async function fetchAndParseTripadvisor(rawUrl) {
+  const check = normalizeTripadvisorUrl(rawUrl);
+  if (!check.ok) return { ok: false, error: check.error };
+  const targetUrl = check.url;
+  const suggestedName = extractNameFromTripadvisorUrl(targetUrl);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  try {
+    const resp = await fetch(targetUrl, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9'
+      }
+    });
+    const html = await resp.text();
+    const isChallenge = resp.status === 403 || resp.status === 429 || /captcha-delivery\.com|datadome|cf-challenge/i.test(html);
+    const parsed = parseTripadvisorHtml(html, targetUrl);
+    if (isChallenge || (!parsed.reviews.length && parsed.rating == null && parsed.reviewCount == null)) {
+      return {
+        ok: true,
+        synced: false,
+        blocked: true,
+        status: resp.status,
+        normalizedUrl: targetUrl,
+        businessName: parsed.businessName || suggestedName || '',
+        message: 'تم التحقق من رابط Tripadvisor وحفظه، ولكن خادم Tripadvisor يحد من القراءة التلقائية من الخادم. يمكنك إضافة/لصق تقييماتك هنا مع بقاء رابط Tripadvisor الرسمي مربوطاً للعملاء.'
+      };
+    }
+    return {
+      ok: true,
+      synced: true,
+      blocked: false,
+      normalizedUrl: targetUrl,
+      businessName: parsed.businessName || suggestedName || '',
+      rating: parsed.rating,
+      reviewCount: parsed.reviewCount,
+      reviews: parsed.reviews.slice(0, 12),
+      lastSyncedAt: new Date().toISOString()
+    };
+  } catch (err) {
+    return {
+      ok: true,
+      synced: false,
+      blocked: true,
+      normalizedUrl: targetUrl,
+      businessName: suggestedName || '',
+      message: 'تم حفظ رابط Tripadvisor بنجاح، وتعذر الاتصال المباشر بخادم Tripadvisor في هذه اللحظة. يمكنك إضافة التقييمات يدوياً أو إعادة المحاولة لاحقاً.'
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function validateEnquiry(raw) {
   if (!raw || typeof raw !== 'object') return { error: 'Invalid booking payload' };
   const clientName = sanitizeText(raw.clientName, 140);
@@ -521,6 +716,26 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 201, { ok: true, url: `assets/uploads/${safeName}` });
       } catch (e) {
         sendJson(res, 400, { error: e.message });
+      }
+      return;
+    }
+
+    if (urlPath === '/api/tripadvisor/sync' && req.method === 'POST') {
+      if (!isAdminRequest(req)) {
+        sendJson(res, 401, { error: 'Unauthorized — admin login required' });
+        return;
+      }
+      try {
+        const body = await readBody(req, 16 * 1024);
+        const parsed = JSON.parse(body || '{}');
+        const result = await fetchAndParseTripadvisor(parsed.url);
+        if (!result.ok) {
+          sendJson(res, 400, result);
+          return;
+        }
+        sendJson(res, 200, result);
+      } catch (e) {
+        sendJson(res, 400, { ok: false, error: e.message || 'تعذر قراءة رابط Tripadvisor' });
       }
       return;
     }

@@ -938,6 +938,21 @@ window.NileTrailsCMS = (() => {
       footerConvText: 'No journey is exactly the same. Select a cruise program, add guided sightseeing & extensions, or tell us what you have in mind.',
       socialInstagram: '',
       socialFacebook: '',
+      tripadvisor: {
+        url: '',
+        businessName: 'NileTrails',
+        enabled: true,
+        showInFooter: true,
+        showRatingSummary: true,
+        eyebrow: 'VERIFIED GUEST VOICES · TRIPADVISOR',
+        title: 'Rated by Travelers <em>on Tripadvisor.</em>',
+        subtitle: 'Authentic Nile cruise & dahabiya experiences shared directly by guests from around the world.',
+        rating: 4.9,
+        reviewCount: 0,
+        lastSyncedAt: '',
+        syncSource: 'manual',
+        reviews: []
+      },
       theme: {
         navy: '#0d2a3a',
         gold: '#c7a36a',
@@ -1027,6 +1042,7 @@ window.NileTrailsCMS = (() => {
         { id: 'signature', label: 'Dahabiya Slow Travel Section (قسم الدهبية)', enabled: true },
         { id: 'featuredAddons', label: 'Program Add-ons & Extensions Showcase (الإضافات والبرامج الملحقة)', enabled: true },
         { id: 'journeysFeature', label: 'Journeys Highlight Banner (قسم الرحلات المتكاملة)', enabled: true },
+        { id: 'tripadvisorReviews', label: 'Tripadvisor Reviews (تقييمات وآراء عملاء Tripadvisor)', enabled: true },
         { id: 'storiesSection', label: 'Nile Stories Journal (مقالات وقصص النيل)', enabled: true },
         { id: 'closingBanner', label: 'Closing Call-to-Action Banner (البانر الختامي)', enabled: true }
       ]
@@ -1336,13 +1352,26 @@ window.NileTrailsCMS = (() => {
       ...baseSettings,
       ...(targetState.settings || {}),
       navLabels: { ...baseSettings.navLabels, ...(targetState.settings?.navLabels || {}) },
-      theme: { ...baseSettings.theme, ...(targetState.settings?.theme || {}) }
+      theme: { ...baseSettings.theme, ...(targetState.settings?.theme || {}) },
+      tripadvisor: {
+        ...baseSettings.tripadvisor,
+        ...(targetState.settings?.tripadvisor || {}),
+        reviews: Array.isArray(targetState.settings?.tripadvisor?.reviews)
+          ? targetState.settings.tripadvisor.reviews
+          : []
+      }
     };
     const baseHome = JSON.parse(JSON.stringify(DEFAULT_DATA.homeConfig));
     const curHome = targetState.homeConfig || {};
     const existingSecs = Array.isArray(curHome.sections) && curHome.sections.length
       ? curHome.sections
       : (Array.isArray(curHome.sectionsOrder) && curHome.sectionsOrder.length ? curHome.sectionsOrder : baseHome.sections);
+    if (!existingSecs.some(sec => sec && sec.id === 'tripadvisorReviews')) {
+      const insertIdx = existingSecs.findIndex(sec => sec && (sec.id === 'storiesSection' || sec.id === 'closingBanner'));
+      const taSecEntry = { id: 'tripadvisorReviews', label: 'Tripadvisor Reviews (تقييمات وآراء عملاء Tripadvisor)', enabled: true };
+      if (insertIdx >= 0) existingSecs.splice(insertIdx, 0, taSecEntry);
+      else existingSecs.push(taSecEntry);
+    }
     targetState.homeConfig = { ...baseHome, ...curHome, sections: existingSecs };
     if (!Array.isArray(targetState.homeConfig.experiences) || !targetState.homeConfig.experiences.length) {
       targetState.homeConfig.experiences = baseHome.experiences;
@@ -1593,6 +1622,20 @@ window.NileTrailsCMS = (() => {
     return list;
   }
 
+  async function syncTripadvisor(url) {
+    const res = await fetch('/api/tripadvisor/sync', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: String(url || '').trim() })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { ok: false, error: data.error || 'تعذر مزامنة رابط Tripadvisor' };
+    }
+    return data;
+  }
+
   loadLocal();
 
   return {
@@ -1600,6 +1643,7 @@ window.NileTrailsCMS = (() => {
     setState: (newState, opts) => { state = newState; return saveToServer(opts); },
     save: saveToServer,
     sync: syncFromServer,
+    syncTripadvisor,
     checkAuth,
     login,
     logout,

@@ -206,6 +206,34 @@
     return `<button type="button" class="nt-live-card-ctrl" data-live-edit-sec="${esc(targetId)}" title="تحرير متقدم">✏ ${esc(labelText)}</button>`;
   }
 
+  function isSafeTripadvisorUrl(rawUrl) {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed) return '';
+    try {
+      const u = new URL(trimmed);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+      if (!/^([a-z0-9-]+\.)*tripadvisor\.[a-z]{2,3}(\.[a-z]{2})?$/i.test(u.hostname)) return '';
+      return u.href;
+    } catch {
+      return '';
+    }
+  }
+
+  function taOwlBadgeSvg(size = 24) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true" style="flex:0 0 auto"><circle cx="16" cy="16" r="16" fill="#00af87"/><circle cx="11.2" cy="16.2" r="4.3" fill="#fff"/><circle cx="20.8" cy="16.2" r="4.3" fill="#fff"/><circle cx="11.2" cy="16.2" r="2.1" fill="#0d2a3a"/><circle cx="20.8" cy="16.2" r="2.1" fill="#0d2a3a"/><path d="M16 17.8l-1.9 2.9 1.9 2 1.9-2-1.9-2.9z" fill="#0d2a3a"/><path d="M7.5 11.4c2.4-1.5 5.4-2.2 8.5-2.2s6.1.7 8.5 2.2" fill="none" stroke="#0d2a3a" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  }
+
+  function renderTaBubbles(score = 5) {
+    const val = Math.min(5, Math.max(0, Number(score) || 0));
+    const rounded = Math.round(val * 2) / 2;
+    let dots = '';
+    for (let i = 1; i <= 5; i++) {
+      const cls = rounded >= i ? 'is-full' : (rounded >= i - 0.5 ? 'is-half' : 'is-empty');
+      dots += `<span class="ta-bubble ${cls}" aria-hidden="true"></span>`;
+    }
+    return `<span class="ta-bubbles" role="img" aria-label="${esc(val.toFixed(1))} out of 5 bubbles on Tripadvisor">${dots}</span>`;
+  }
+
   function liveActionBar(titleText, buttons = []) {
     if (!isLiveEdit()) return '';
     return `<div class="nt-live-inline-bar" role="region" aria-label="أدوات الصفحة الحالية">
@@ -405,6 +433,8 @@
     const canUndo = Boolean(adm.canUndo?.());
     const canRedo = Boolean(adm.canRedo?.());
     const logoSrc = s.brandLogo || (A + 'niletrails-logo.png');
+    const ta = s.tripadvisor || {};
+    const footerTaUrl = (ta.enabled !== false && ta.showInFooter !== false) ? isSafeTripadvisorUrl(ta.url) : '';
     const secText = s.headerSecondaryText || 'Nubian & Nile';
     const secUrl = s.headerSecondaryUrl || 'beyond-the-nile/nubian-and-the-nile';
     const priText = s.headerPrimaryText || 'Plan your journey';
@@ -476,6 +506,7 @@
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:dahabiya">⛵ إضافة ذهبية جديدة للأسطول</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:sight">🏛 إضافة مزار سياحي جديد</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:addon">✨ إضافة Add-on / برنامج ملحق</button>
+                <button type="button" class="nt-live-pop-item" data-live-edit-sec="tripadvisorReviews">🦉 ربط وتعديل تقييمات Tripadvisor</button>
                 <button type="button" class="nt-live-pop-item" data-live-edit-sec="create:faq:${esc(curScopeNorm)}">❓ إضافة سؤال شائع لهذه الصفحة (FAQ)</button>
               </div>
             </div>
@@ -557,6 +588,8 @@
     const footerAbout = s.footerAbout || 'Thoughtful Nile cruises, curated sailing programs, traditional dahabiya vessels and guided sightseeing through Egypt.';
     const footerConv = s.footerConvText || 'No journey is exactly the same. Select a cruise program, add guided sightseeing & extensions, or tell us what you have in mind.';
     const logoSrc = s.brandLogo || (A + 'niletrails-logo.png');
+    const ta = s.tripadvisor || {};
+    const footerTaUrl = (ta.enabled !== false && ta.showInFooter !== false) ? isSafeTripadvisorUrl(ta.url) : '';
 
     const footerHtml = `<footer class="site-footer">
       <div class="wrap">
@@ -594,10 +627,11 @@
             ${s.contactEmail ? `<p style="font-size:12px;color:#dfbc87;margin-bottom:6px"><a href="mailto:${esc(s.contactEmail)}" style="color:#dfbc87;text-decoration:none">✉ ${esc(s.contactEmail)}</a></p>` : ''}
             ${s.contactPhone ? `<p style="font-size:12px;color:#dfbc87;margin-bottom:6px"><a href="tel:${esc(String(s.contactPhone).replace(/\s+/g, ''))}" style="color:#dfbc87;text-decoration:none">☎ ${esc(s.contactPhone)}</a></p>` : ''}
             ${buildWhatsAppUrl('Hello NileTrails! I would like to enquire about a Nile cruise or Egypt journey.') ? `<p style="font-size:12px;color:#dfbc87;margin-bottom:8px"><a href="${esc(buildWhatsAppUrl('Hello NileTrails! I would like to enquire about a Nile cruise or Egypt journey.'))}" target="_blank" rel="noopener noreferrer" style="color:#dfbc87;text-decoration:none">💬 WhatsApp Concierge ↗</a></p>` : ''}
-            ${(s.socialInstagram || s.socialFacebook) ? `
-              <div style="display:flex;gap:12px;margin-bottom:10px;font-size:12px">
+            ${(s.socialInstagram || s.socialFacebook || footerTaUrl) ? `
+              <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-size:12px">
                 ${s.socialInstagram ? `<a href="${esc(s.socialInstagram)}" target="_blank" rel="noopener noreferrer" style="color:#dfbc87">Instagram ↗</a>` : ''}
                 ${s.socialFacebook ? `<a href="${esc(s.socialFacebook)}" target="_blank" rel="noopener noreferrer" style="color:#dfbc87">Facebook ↗</a>` : ''}
+                ${footerTaUrl ? `<a href="${esc(footerTaUrl)}" target="_blank" rel="noopener noreferrer" class="ta-footer-badge">${taOwlBadgeSvg(18)}<span>Tripadvisor · ${Number(ta.rating || 4.9).toFixed(1)}/5 ↗</span></a>` : ''}
               </div>
             ` : ''}
             ${arrow('Send an enquiry', 'contact')}
@@ -911,6 +945,100 @@
             </div>
           </div>
         </section>`,
+      tripadvisorReviews: () => {
+        const ta = st.settings?.tripadvisor || {};
+        const safeTaUrl = isSafeTripadvisorUrl(ta.url);
+        const taRevs = Array.isArray(ta.reviews) ? ta.reviews : [];
+        if (!live && (ta.enabled === false || (!safeTaUrl && !taRevs.length))) return '';
+        const scoreVal = Math.min(5, Math.max(1, Number(ta.rating || 4.9)));
+        const countVal = Number(ta.reviewCount || taRevs.length || 0);
+        const bizName = ta.businessName || st.settings?.brandName || 'NileTrails';
+
+        return `
+        <section class="ta-reviews-section section-space">
+          <div class="wrap">
+            <div class="ta-reviews-head">
+              <div class="ta-reviews-copy">
+                ${label(`<span${liveTextAttr('settings.tripadvisor.eyebrow')}>${esc(ta.eyebrow || 'VERIFIED GUEST VOICES · TRIPADVISOR')}</span>`)}
+                <h2${liveTextAttr('settings.tripadvisor.title', true)}>${ta.title || 'Rated by Travelers <em>on Tripadvisor.</em>'}</h2>
+                <p class="section-desc"${liveTextAttr('settings.tripadvisor.subtitle')}>${esc(ta.subtitle || 'Authentic Nile cruise & dahabiya experiences shared directly by guests from around the world.')}</p>
+              </div>
+              ${ta.showRatingSummary !== false ? `
+                <div class="ta-summary-card">
+                  <div class="ta-summary-brand">
+                    ${taOwlBadgeSvg(32)}
+                    <div>
+                      <small>TRIPADVISOR VERIFIED PROFILE</small>
+                      <strong${liveTextAttr('settings.tripadvisor.businessName')}>${esc(bizName)}</strong>
+                    </div>
+                  </div>
+                  <div class="ta-summary-score">
+                    <span class="ta-score-num">${scoreVal.toFixed(1)}</span>
+                    <div>
+                      ${renderTaBubbles(scoreVal)}
+                      <small>${countVal > 0 ? `Based on <b>${countVal.toLocaleString()}</b> reviews` : 'Official Tripadvisor Traveler Rating'}</small>
+                    </div>
+                  </div>
+                  <div class="ta-summary-actions">
+                    ${safeTaUrl ? `<a href="${esc(safeTaUrl)}" target="_blank" rel="noopener noreferrer" class="button btn-gold ta-cta-btn">Read Reviews on Tripadvisor <span>↗</span></a>` : ''}
+                    ${live ? `<button type="button" class="nt-live-btn is-primary" data-live-edit-sec="tripadvisorReviews">${safeTaUrl ? '✏ تعديل رابط ومراجعة التقييمات' : '🦉 ربط حساب Tripadvisor الآن'}</button>` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            ${live && !safeTaUrl ? `
+              <div class="ta-live-notice" dir="rtl">
+                <div>
+                  <strong>🦉 لم يتم ربط رابط حساب Tripadvisor بعد</strong>
+                  <span>أدخل رابط صفحتك على Tripadvisor لجلب التقييمات وعرض شارة التوثيق للزوار تلقائياً.</span>
+                </div>
+                <button type="button" class="nt-live-btn is-primary" data-live-edit-sec="tripadvisorReviews">🔗 إضافة رابط Tripadvisor الآن</button>
+              </div>
+            ` : ''}
+
+            ${taRevs.length ? `
+              <div class="ta-reviews-grid">
+                ${taRevs.slice(0, 6).map((rv, idx) => {
+                  const rvUrl = isSafeTripadvisorUrl(rv.url) || safeTaUrl;
+                  const initials = String(rv.author || 'TR').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'TR';
+                  return `
+                  <article class="ta-review-card">
+                    <div class="ta-review-top">
+                      ${renderTaBubbles(rv.rating || 5)}
+                      <span class="ta-verified-pill">${taOwlBadgeSvg(14)} Tripadvisor</span>
+                    </div>
+                    <h3${liveTextAttr(`settings.tripadvisor.reviews.${idx}.title`)}>${esc(rv.title || 'Unforgettable Nile Voyage')}</h3>
+                    <blockquote class="ta-quote"${liveTextAttr(`settings.tripadvisor.reviews.${idx}.text`)}>“${esc(rv.text || '')}”</blockquote>
+                    <div class="ta-review-foot">
+                      <div class="ta-reviewer">
+                        <span class="ta-avatar" aria-hidden="true">${esc(initials)}</span>
+                        <div>
+                          <strong${liveTextAttr(`settings.tripadvisor.reviews.${idx}.author`)}>${esc(rv.author || 'Verified Traveler')}</strong>
+                          <small>${esc([rv.location, rv.date].filter(Boolean).join(' · ') || 'Tripadvisor Guest')}</small>
+                        </div>
+                      </div>
+                      ${rvUrl ? `<a href="${esc(rvUrl)}" target="_blank" rel="noopener noreferrer" class="ta-ext-link" aria-label="Read review by ${esc(rv.author || 'Traveler')} on Tripadvisor">Read on Tripadvisor ↗</a>` : ''}
+                    </div>
+                  </article>
+                `;
+                }).join('')}
+              </div>
+            ` : (safeTaUrl ? `
+              <div class="ta-direct-banner">
+                <div class="ta-direct-info">
+                  ${taOwlBadgeSvg(40)}
+                  <div>
+                    <h3>Verified ${esc(bizName)} Guest Reviews on Tripadvisor</h3>
+                    <p>Explore genuine ratings, traveler photos, and verified cruise feedback directly on our official Tripadvisor page.</p>
+                  </div>
+                </div>
+                <a href="${esc(safeTaUrl)}" target="_blank" rel="noopener noreferrer" class="button btn-primary">Explore Tripadvisor Reviews <span>↗</span></a>
+              </div>
+            ` : '')}
+          </div>
+        </section>`;
+      },
       storiesSection: () => activeStories.length ? `
         <section class="stories-section wrap section-space">
           ${sectionTitle(`<span${liveTextAttr('homeConfig.storiesEyebrow')}>${esc(hc.storiesEyebrow || 'FROM THE JOURNAL')}</span>`, `<nt-tx${liveTextAttr('homeConfig.storiesTitle', true)}>${hc.storiesTitle || 'Stories worth <em>taking with you.</em>'}</nt-tx>`, `<nt-tx${liveTextAttr('homeConfig.storiesSub')}>${esc(hc.storiesSub || 'Guides, ideas and inspiration for seeing Egypt with fresh eyes.')}</nt-tx>`, arrow('Visit Nile Stories', 'nile-stories'))}
