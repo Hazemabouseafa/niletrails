@@ -360,11 +360,9 @@
         name: navLabels['nile-cruises'] || 'Nile Cruises',
         url: 'nile-cruises',
         children: resolveKids('nile-cruises', [
-          ['All Nile Cruises', 'nile-cruises'],
           ['Luxury Cruises', 'nile-cruises?category=luxury'],
           ['Deluxe Cruises', 'nile-cruises?category=deluxe'],
-          ...activeCruises.slice(0, 4).map(c => [`${c.title} (${c.nights}N)`, `nile-cruises/${c.slug}`]),
-          ['Superior Cruises', 'nile-cruises?category=superior']
+          ['Standard Cruises', 'nile-cruises?category=standard']
         ])
       },
       {
@@ -372,12 +370,8 @@
         name: navLabels['dahabiyas'] || 'Dahabiyas',
         url: 'dahabiyas',
         children: resolveKids('dahabiyas', [
-          ['Explore Dahabiyas', 'dahabiyas'],
-          ['Luxury Sailing', 'dahabiyas?category=luxury'],
-          ['Deluxe Traditional', 'dahabiyas?category=deluxe'],
-          ['Private Dahabiyas', 'dahabiyas?category=private'],
-          ...activeDahabiyas.map(d => [d.title, `dahabiyas/${d.slug}`]),
-          ['Why Dahabiyas', 'dahabiyas/why-sail-by-dahabiya']
+          ['Deluxe Dahabiya', 'dahabiyas?category=deluxe'],
+          ['Luxury Dahabiya', 'dahabiyas?category=luxury']
         ])
       },
       {
@@ -834,7 +828,7 @@
                 <option value="">All styles</option>
                 <option value="luxury">Luxury</option>
                 <option value="deluxe">Deluxe</option>
-                <option value="superior">Superior</option>
+                <option value="standard">Standard</option>
               </select>
             </label>
             <label for="quick-nights">TIME ON THE NILE
@@ -1102,11 +1096,22 @@
     }).join('')}`;
   }
 
+  function matchesTierFilter(itemTier, selectedCat) {
+    const cat = String(selectedCat || '').trim().toLowerCase();
+    if (!cat) return true;
+    const tier = String(itemTier || '').trim().toLowerCase();
+    if (cat === 'standard' || cat === 'superior') {
+      return tier === 'standard' || tier === 'superior';
+    }
+    return tier === cat;
+  }
+
   function filterBar(type, selected = '') {
     const qs = new URLSearchParams(location.hash.split('?')[1] || '');
-    const cat = selected || (qs.get('category') || '').toLowerCase();
+    let cat = (selected || qs.get('category') || '').toLowerCase();
+    if (cat === 'superior') cat = 'standard';
     const nightsSel = qs.get('nights') || '';
-    let opts = type === 'cruise' ? ['Luxury', 'Deluxe', 'Superior'] : ['Luxury', 'Deluxe', 'Private'];
+    let opts = type === 'cruise' ? ['Luxury', 'Deluxe', 'Standard'] : ['Deluxe', 'Luxury'];
     return `<div class="filters-wrap">
       <div class="filters-top">
         <div><span class="filter-title">FIND YOUR ${type === 'cruise' ? 'CRUISE & PROGRAM' : 'DAHABIYA & PROGRAM'}</span><p>Choose the experience that feels right for you.</p></div>
@@ -1153,7 +1158,7 @@
     const initNight = (qs.get('nights') || '').trim();
     const initialArr = arr.filter(x => {
       const progs = Array.isArray(x.programs) ? x.programs : [];
-      const catOk = !initCat || String(x.tier || '').toLowerCase() === initCat;
+      const catOk = matchesTierFilter(x.tier, initCat);
       const nightOk = !initNight || String(x.nights) === initNight || progs.some(pr => String(pr.nights) === initNight);
       return catOk && nightOk;
     });
@@ -5734,7 +5739,7 @@
         let cat = $('#filter-category').value, routeVal = $('#filter-route').value, night = $('#filter-duration').value, sort = $('#filter-sort').value;
         xs = xs.filter(x => {
           const progs = Array.isArray(x.programs) ? x.programs : [];
-          const catOk = !cat || String(x.tier || '').toLowerCase() === cat;
+          const catOk = matchesTierFilter(x.tier, cat);
           const routeOk = !routeVal || x.route === routeVal || progs.some(pr => String(pr.route || '').includes(routeVal) || String(pr.tabSub || '').includes(routeVal));
           const nightOk = !night || String(x.nights) === night || progs.some(pr => String(pr.nights) === night);
           return catOk && routeOk && nightOk;

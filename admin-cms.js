@@ -2435,7 +2435,7 @@ window.NileTrailsAdmin = (() => {
                       <select name="tier">
                         <option value="Luxury" ${pg.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
                         <option value="Deluxe" ${pg.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
-                        <option value="Superior" ${pg.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                        <option value="Standard" ${(pg.tier === 'Standard' || pg.tier === 'Superior') ? 'selected' : ''}>Standard / قياسية</option>
                         <option value="Private" ${pg.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
                       </select>
                     </label>
@@ -2714,7 +2714,7 @@ window.NileTrailsAdmin = (() => {
               <select name="tier">
                 <option value="Luxury" ${v.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
                 <option value="Deluxe" ${v.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
-                <option value="Superior" ${v.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                <option value="Standard" ${(v.tier === 'Standard' || v.tier === 'Superior') ? 'selected' : ''}>Standard / قياسية</option>
                 <option value="Private" ${v.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
               </select>
             </label>
@@ -2918,7 +2918,7 @@ window.NileTrailsAdmin = (() => {
               <select name="tier">
                 <option value="Luxury" ${targetObj.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
                 <option value="Deluxe" ${targetObj.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
-                <option value="Superior" ${targetObj.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                <option value="Standard" ${(targetObj.tier === 'Standard' || targetObj.tier === 'Superior') ? 'selected' : ''}>Standard / قياسية</option>
                 <option value="Private" ${targetObj.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
               </select>
             </label>
@@ -3117,20 +3117,14 @@ window.NileTrailsAdmin = (() => {
     switch (key) {
       case 'nile-cruises':
         return [
-          ['All Nile Cruises', 'nile-cruises'],
           ['Luxury Cruises', 'nile-cruises?category=luxury'],
           ['Deluxe Cruises', 'nile-cruises?category=deluxe'],
-          ...activeCruises.slice(0, 4).map(c => [`${c.title} (${c.nights}N)`, `nile-cruises/${c.slug}`]),
-          ['Superior Cruises', 'nile-cruises?category=superior']
+          ['Standard Cruises', 'nile-cruises?category=standard']
         ];
       case 'dahabiyas':
         return [
-          ['Explore Dahabiyas', 'dahabiyas'],
-          ['Luxury Sailing', 'dahabiyas?category=luxury'],
-          ['Deluxe Traditional', 'dahabiyas?category=deluxe'],
-          ['Private Dahabiyas', 'dahabiyas?category=private'],
-          ...activeDahabiyas.map(d => [d.title, `dahabiyas/${d.slug}`]),
-          ['Why Dahabiyas', 'dahabiyas/why-sail-by-dahabiya']
+          ['Deluxe Dahabiya', 'dahabiyas?category=deluxe'],
+          ['Luxury Dahabiya', 'dahabiyas?category=luxury']
         ];
       case 'journeys':
         return activeJourneys.map(j => [j.name, 'journeys/' + j.slug]);
@@ -3235,8 +3229,10 @@ window.NileTrailsAdmin = (() => {
         <option value="nile-cruises">كل النايل كروز (All Nile Cruises)</option>
         <option value="nile-cruises?category=luxury">Luxury Cruises</option>
         <option value="nile-cruises?category=deluxe">Deluxe Cruises</option>
-        <option value="nile-cruises?category=superior">Superior Cruises</option>
+        <option value="nile-cruises?category=standard">Standard Cruises</option>
         <option value="dahabiyas">كل الذهبيات (All Dahabiyas)</option>
+        <option value="dahabiyas?category=deluxe">Deluxe Dahabiya</option>
+        <option value="dahabiyas?category=luxury">Luxury Dahabiya</option>
         <option value="dahabiyas/why-sail-by-dahabiya">Why Dahabiyas</option>
         <option value="beyond-the-nile/nubian-and-the-nile">المزارات السياحية (Nubian & the Nile)</option>
         <option value="journeys">برامج الرحلات (Journeys)</option>
@@ -3715,7 +3711,7 @@ window.NileTrailsAdmin = (() => {
                 <select name="tier">
                   <option value="Luxury" ${pg.tier === 'Luxury' ? 'selected' : ''}>Luxury / فاخرة</option>
                   <option value="Deluxe" ${pg.tier === 'Deluxe' ? 'selected' : ''}>Deluxe / ديلوكس</option>
-                  <option value="Superior" ${pg.tier === 'Superior' ? 'selected' : ''}>Superior / متميزة</option>
+                  <option value="Standard" ${(pg.tier === 'Standard' || pg.tier === 'Superior') ? 'selected' : ''}>Standard / قياسية</option>
                   <option value="Private" ${pg.tier === 'Private' ? 'selected' : ''}>Private / خاصة</option>
                 </select>
               </label>
