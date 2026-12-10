@@ -37,9 +37,10 @@
       return `<div class="nt-media-yt-wrap ${cls}"${mAttr} data-media-src="${esc(val)}"><iframe class="nt-media-yt" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&controls=0&rel=0&modestbranding=1&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" tabindex="-1" title="${esc(alt || 'Video')}"></iframe></div>`;
     }
     if (isVideoMediaUrl(val)) {
-      return `<video class="nt-media-video ${cls}"${mAttr} src="${esc(val)}" autoplay muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" aria-label="${esc(alt || 'NileTrails Video')}"></video>`;
+      return `<video class="nt-media-video ${cls}"${mAttr} src="${esc(val)}" autoplay muted loop playsinline preload="${eager ? 'auto' : 'metadata'}" aria-label="${esc(alt || 'NileTrails Video')}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${V}hero-main.mp4';}"></video>`;
     }
-    return `<img class="${cls}"${mAttr} src="${esc(val || IMG.sailing)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="${eager ? 'sync' : 'async'}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${IMG.temple}';}">`;
+    const imgFallback = liveMediaPath === 'settings.brandLogo' ? `${A}niletrails-logo.png` : IMG.temple;
+    return `<img class="${cls}"${mAttr} src="${esc(val || IMG.sailing)}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="${eager ? 'sync' : 'async'}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${imgFallback}';}">`;
   };
 
   function applyTheme(st) {
@@ -302,7 +303,7 @@
     const safePoster = safeBgCssImg(posterImg, IMG.sailing);
     return `
       <div class="hero-video-wrap" aria-hidden="true">
-        <video class="hero-bg-video" src="${esc(videoSrc)}" autoplay muted loop playsinline preload="auto" poster="${esc(safePoster)}"></video>
+        <video class="hero-bg-video" src="${esc(videoSrc)}" autoplay muted loop playsinline preload="auto" poster="${esc(safePoster)}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${V}hero-main.mp4';}else{this.style.display='none';}"></video>
       </div>`;
   }
 

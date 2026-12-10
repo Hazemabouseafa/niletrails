@@ -2,13 +2,13 @@
   "version": 3,
   "settings": {
     "brandName": "NileTrails",
-    "brandLogo": "assets/niletrails-logo.png",
+    "brandLogo": "assets/uploads/1795555431200-niletrails-removebg-preview.png",
     "tagline": "SAILING THE NILE · DISCOVERING EGYPT",
     "currency": "USD",
     "currencySymbol": "$",
-    "contactEmail": "concierge@niletrails.com",
-    "contactPhone": "+20 100 555 8899",
-    "whatsapp": "+201005558899",
+    "contactEmail": "sales@niletrails.com",
+    "contactPhone": "+20 1200 585383",
+    "whatsapp": "+201200585383",
     "youtubeHeroUrl": "https://www.youtube.com/watch?v=otvczRRDdRI",
     "showAdminBar": true,
     "headerSecondaryText": "Nubian & Nile",
@@ -33,13 +33,28 @@
     "footerConvText": "No journey is exactly the same. Select a cruise program, add guided sightseeing & extensions, or tell us what you have in mind.",
     "socialInstagram": "",
     "socialFacebook": "",
+    "tripadvisor": {
+      "url": "https://www.tripadvisor.com/Attraction_Review-g294201-d24835715-Reviews-Kemet_Vacations-Cairo_Cairo_Governorate.html",
+      "businessName": "NileTrails",
+      "enabled": true,
+      "showInFooter": true,
+      "showRatingSummary": true,
+      "eyebrow": "VERIFIED GUEST VOICES · TRIPADVISOR",
+      "title": "Rated by Travelers <em>on Tripadvisor.</em>",
+      "subtitle": "Authentic Nile cruise & dahabiya experiences shared directly by guests from around the world.",
+      "rating": 4.9,
+      "reviewCount": 7,
+      "lastSyncedAt": "",
+      "syncSource": "manual",
+      "reviews": []
+    },
     "theme": {
-      "navy": "#0d2a3a",
-      "gold": "#c7a36a",
-      "cream": "#fcfaf6",
-      "fontScale": 1,
-      "radius": 2,
-      "preset": "royal-navy"
+      "navy": "#010404",
+      "gold": "#e5af43",
+      "cream": "#f6faf7",
+      "fontScale": 1.02,
+      "radius": 6,
+      "preset": "custom"
     }
   },
   "homeConfig": {
@@ -47,7 +62,7 @@
     "heroTitle": "Find your <em>Egypt</em><br>along the Nile.",
     "heroSub": "From timeless river cruises to intimate dahabiyas, guided temple sightseeing and journeys shaped entirely around you.",
     "heroImage": "assets/nile-sailing.webp",
-    "heroVideo": "assets/videos/hero-main.mp4",
+    "heroVideo": "assets/uploads/1796596619957-af70c7a29c59b018275c08bdeb6f043c.mp4",
     "primaryBtnText": "Explore the Nile",
     "primaryBtnUrl": "nile-cruises",
     "secondaryBtnText": "Nubian & the Nile Sightseeing",
@@ -57,7 +72,7 @@
     "searchBtnText": "Discover",
     "introEyebrow": "THE NILETRAILS PHILOSOPHY",
     "introTitle": "More than seeing Egypt.<br><em>Feeling its rhythm.</em>",
-    "introBody": "Every Nile cruise and dahabiya features curated 3, 4 & 7-night programs, full onboard facilities, private Egyptologist sightseeing tours, and seamless add-on extensions across Egypt.",
+    "introBody": "Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.",
     "introLinkText": "Explore Nubian & the Nile Sightseeing",
     "introLinkUrl": "beyond-the-nile/nubian-and-the-nile",
     "expEyebrow": "DISCOVER YOUR WAY",
@@ -69,21 +84,21 @@
         "title": "Nile Cruises",
         "desc": "Curated 3, 4 & 7-night programs with onboard facilities & private Egyptologist.",
         "url": "nile-cruises",
-        "image": "assets/nile-cruise.webp"
+        "image": "assets/uploads/1796589504331-nile-teails.jpg"
       },
       {
         "id": "exp-2",
         "title": "Dahabiyas",
         "desc": "Tradition, intimacy and the unhurried art of wind-powered sailing.",
         "url": "dahabiyas",
-        "image": "assets/nile-sailing.webp"
+        "image": "assets/uploads/1796589336881-images-14-.jpeg"
       },
       {
         "id": "exp-3",
-        "title": "Nubian & the Nile",
+        "title": "Beyond the Nile",
         "desc": "15 iconic temples, tombs & Nubian villages with private tour guide.",
-        "url": "beyond-the-nile/nubian-and-the-nile",
-        "image": "assets/egypt-temple.webp"
+        "url": "page/beyond-the-nile",
+        "image": "assets/uploads/1796857081210-51.jpg"
       },
       {
         "id": "exp-4",
@@ -103,7 +118,7 @@
     "signatureEyebrow": "A DIFFERENT WAY TO TRAVEL",
     "signatureTitle": "Let the days<br><em>unfold naturally.</em>",
     "signatureBody": "There is something transformative about travelling at the pace of the river. Wake to quiet mornings, linger over the landscape and customize your voyage with guided sightseeing and seamless extensions.",
-    "signatureImage": "assets/nile-sailing.webp",
+    "signatureImage": "assets/uploads/1796760354912-e20753eb0ac7fdb93b91514c8376962a.jpg",
     "signaturePoints": [
       "01 / 3, 4 & 7-Night programs with interactive route maps",
       "02 / 15 guided sightseeing places you can add to your journey",
@@ -121,10 +136,10 @@
     "journeysBtnUrl": "journeys",
     "journeysCard1Title": "Classic Nile Journey",
     "journeysCard1Sub": "01 / THE ESSENTIALS",
-    "journeysCard1Image": "assets/egypt-temple.webp",
-    "journeysCard2Title": "Nubian & the Nile Sightseeing",
+    "journeysCard1Image": "assets/uploads/1796857483107-unnamed.png",
+    "journeysCard2Title": "Nubian & the Nile",
     "journeysCard2Sub": "02 / BEYOND THE NILE",
-    "journeysCard2Image": "assets/nile-sailing.webp",
+    "journeysCard2Image": "assets/uploads/1796759735998-db79827c5adc475125f514ce4afab9e0.jpg",
     "storiesEyebrow": "FROM THE JOURNAL",
     "storiesTitle": "Stories worth <em>taking with you.</em>",
     "storiesSub": "Guides, ideas and inspiration for seeing Egypt with fresh eyes.",
@@ -135,7 +150,7 @@
     "closingBody": "Tell us the places you dream about. We will help design the journey that feels right for you.",
     "closingBtnText": "Plan Your Journey",
     "closingBtnUrl": "plan-your-journey",
-    "closingImage": "assets/egypt-temple.webp",
+    "closingImage": "assets/uploads/1796858089592-6b.jpg",
     "sections": [
       {
         "id": "search",
@@ -183,6 +198,11 @@
         "enabled": true
       },
       {
+        "id": "tripadvisorReviews",
+        "label": "Tripadvisor Reviews (تقييمات وآراء عملاء Tripadvisor)",
+        "enabled": true
+      },
+      {
         "id": "storiesSection",
         "label": "Nile Stories Journal (مقالات وقصص النيل)",
         "enabled": true
@@ -192,18 +212,19 @@
         "label": "Closing Call-to-Action Banner (البانر الختامي)",
         "enabled": true
       }
-    ]
+    ],
+    "journeysCard2Url": "page/nubian-the-nile-2"
   },
   "cruises": [
     {
       "id": "cruise-1",
-      "slug": "luxury-nile-cruise-4-nights",
-      "title": "Luxury Nile Cruise (MS Sara / Oberoi Class)",
+      "slug": "sonesta-star-goddess-5-luxury-cruise",
+      "title": "Sonesta Star Goddess 5***** Luxury Cruise",
       "tier": "Luxury",
       "route": "Luxor → Aswan",
       "nights": 4,
-      "image": "assets/nile-cruise.webp",
-      "heroVideo": "assets/videos/hero-cruise-1.mp4",
+      "image": "assets/uploads/1796596792935-caption---2026-12-06t235934-165.jpg",
+      "heroVideo": "assets/uploads/1796579816835-videoplayback.m4v",
       "tag": "5★ Ultra-Luxury Fleet",
       "kind": "cruise",
       "sub": "Panoramic suites, sun deck pool, fine dining and private Egyptologist shore tours between Luxor and Aswan.",
@@ -714,12 +735,12 @@
     },
     {
       "id": "cruise-2",
-      "slug": "deluxe-nile-cruise-3-nights",
-      "title": "Deluxe Nile Cruise",
+      "slug": "oberoi-zahra-nile-cruise",
+      "title": "Oberoi Zahra Nile Cruise",
       "tier": "Deluxe",
       "route": "Aswan → Luxor",
       "nights": 3,
-      "image": "assets/nile-sailing.webp",
+      "image": "assets/uploads/1796852842832-zahra.avif",
       "heroVideo": "assets/videos/hero-cruise-2.mp4",
       "tag": "A classic voyage",
       "kind": "cruise",
@@ -1231,12 +1252,12 @@
     },
     {
       "id": "cruise-3",
-      "slug": "superior-nile-cruise-7-nights",
-      "title": "Superior Nile Cruise",
+      "slug": "movenpick-hamees-nile-cruise",
+      "title": "Movenpick Hamees Nile Cruise",
       "tier": "Superior",
       "route": "Luxor → Aswan",
       "nights": 7,
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796592093565-images-9-.jpeg",
       "heroVideo": "assets/videos/hero-cruise-3.mp4",
       "tag": "More time to explore",
       "kind": "cruise",
@@ -2265,8 +2286,8 @@
     },
     {
       "id": "cruise-5",
-      "slug": "luxury-nile-cruise-7-nights",
-      "title": "Grand Sanctuary Luxury Cruise",
+      "slug": "sonesta-saint-george-ultra-5-luxury-cruise",
+      "title": "Sonesta Saint George Ultra 5***** Luxury Cruise",
       "tier": "Luxury",
       "route": "Aswan → Luxor",
       "nights": 7,
@@ -2274,7 +2295,7 @@
       "heroVideo": "assets/videos/hero-cruise-2.mp4",
       "tag": "A longer escape",
       "kind": "cruise",
-      "sub": "A rewarding round-trip pace, with room to enjoy every temple along the Nile.",
+      "sub": "Noted as one of the most elegant ships on the Nile, the St. George offers a full-service spa and fitness center, restaurant, bars, nightly entertainment and guided excursions.Cabins: 57 Suites",
       "facilities": [
         "Large panoramic / ultra-violet river-view windows",
         "Private en-suite bath with bathtub, shower & hair dryer",
@@ -3301,16 +3322,16 @@
   "dahabiyas": [
     {
       "id": "dahabiya-1",
-      "slug": "luxury-dahabiya-sailing",
-      "title": "Luxury Dahabiya Sailing",
+      "slug": "sonesta-dahabeya-amirat",
+      "title": "Sonesta Dahabeya Amirat",
       "tier": "Luxury",
       "route": "Luxor → Aswan",
       "nights": 4,
-      "image": "assets/nile-sailing.webp",
+      "image": "assets/uploads/1796854379527-images.jpeg",
       "heroVideo": "assets/videos/hero-dahabiya-1.mp4",
       "tag": "The art of slowing down",
       "kind": "dahabiya",
-      "sub": "Intimate wind-powered sailing, quiet river islands and private temple access.",
+      "sub": "Elegant Nile River CruiseStep back in time aboard the Sonesta Dahabeya Amirat, a beautifully appointed traditional sailing vessel that captures the romance and elegance of 1920s Nile travel. Sail between Luxor and Aswan on a seven-night voyage that feels a world away from the ordinary.",
       "facilities": [
         "Large panoramic / ultra-violet river-view windows",
         "Private en-suite bath with bathtub, shower & hair dryer",
@@ -3332,9 +3353,9 @@
       "programs": [
         {
           "id": "luxury-dahabiya-sailing-prog-3n",
-          "slug": "3-nights-aswan-to-luxor",
-          "tabLabel": "3 Nights",
-          "tabSub": "Aswan → Luxor",
+          "slug": "7-nights",
+          "tabLabel": "7 Nights",
+          "tabSub": "Aswan → Luxor - Round trip",
           "title": "4 Days / 3 Nights — Aswan to Luxor Sailing Program",
           "badge": "Classic 3-Night Route",
           "duration": "4 Days / 3 Nights",
@@ -3476,9 +3497,9 @@
         },
         {
           "id": "luxury-dahabiya-sailing-prog-4n",
-          "slug": "4-nights-luxor-to-aswan",
-          "tabLabel": "4 Nights",
-          "tabSub": "Luxor → Aswan",
+          "slug": "7-nights-2",
+          "tabLabel": "7 Nights",
+          "tabSub": "Luxor → Aswan - Round trip",
           "title": "5 Days / 4 Nights — Luxor to Aswan Sailing Program",
           "badge": "Most Popular",
           "duration": "5 Days / 4 Nights",
@@ -3818,12 +3839,12 @@
     },
     {
       "id": "dahabiya-2",
-      "slug": "deluxe-traditional-dahabiya",
-      "title": "Deluxe Traditional Dahabiya",
+      "slug": "turquoise-dahabiya-i-luxury-dahabiya-nile-cruise",
+      "title": "Turquoise Dahabiya I Luxury Dahabiya Nile Cruise",
       "tier": "Deluxe",
       "route": "Aswan → Luxor",
       "nights": 3,
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796854713020-luxury-dahabiya-nile-cruise--terquaz.webp",
       "heroVideo": "assets/videos/hero-dahabiya-2.mp4",
       "tag": "Authentic by nature",
       "kind": "dahabiya",
@@ -3851,7 +3872,7 @@
           "id": "deluxe-traditional-dahabiya-prog-3n",
           "slug": "3-nights-aswan-to-luxor",
           "tabLabel": "3 Nights",
-          "tabSub": "Aswan → Luxor",
+          "tabSub": "Aswan → Luxor- every Fri & Wed",
           "title": "4 Days / 3 Nights — Aswan to Luxor Sailing Program",
           "badge": "Classic 3-Night Route",
           "duration": "4 Days / 3 Nights",
@@ -3995,7 +4016,7 @@
           "id": "deluxe-traditional-dahabiya-prog-4n",
           "slug": "4-nights-luxor-to-aswan",
           "tabLabel": "4 Nights",
-          "tabSub": "Luxor → Aswan",
+          "tabSub": "Luxor → Aswan - every Mon & Sat",
           "title": "5 Days / 4 Nights — Luxor to Aswan Sailing Program",
           "badge": "Most Popular",
           "duration": "5 Days / 4 Nights",
@@ -4335,16 +4356,16 @@
     },
     {
       "id": "dahabiya-3",
-      "slug": "private-dahabiya-charter",
-      "title": "Private Dahabiya Charter",
+      "slug": "merit-dahabiya-luxury-of-adventure",
+      "title": "Merit Dahabiya luxury of adventure",
       "tier": "Private",
       "route": "Tailor-made",
       "nights": 7,
-      "image": "assets/nile-sailing.webp",
+      "image": "assets/uploads/1796592112821-1_slider_zekrayaat-1-.jpg",
       "heroVideo": "assets/videos/hero-dahabiya-1.mp4",
       "tag": "Entirely your own",
       "kind": "dahabiya",
-      "sub": "A private vessel, private chef and a custom Egyptologist itinerary designed around your group.",
+      "sub": "Merit Dahabiya Nile cruise is one of the most luxurious Dahabiya out there that would not only let you encounter a distinctive experience of the Egyptian culture but also a luxurious stay on board.",
       "facilities": [
         "Large panoramic / ultra-violet river-view windows",
         "Private en-suite bath with bathtub, shower & hair dryer",
@@ -4366,9 +4387,9 @@
       "programs": [
         {
           "id": "private-dahabiya-charter-prog-3n",
-          "slug": "3-nights-aswan-to-luxor",
-          "tabLabel": "3 Nights",
-          "tabSub": "Aswan → Luxor",
+          "slug": "5-nights",
+          "tabLabel": "5 Nights",
+          "tabSub": "Luxor → Aswan - every Saturday",
           "title": "4 Days / 3 Nights — Aswan to Luxor Sailing Program",
           "badge": "Classic 3-Night Route",
           "duration": "4 Days / 3 Nights",
@@ -4510,9 +4531,9 @@
         },
         {
           "id": "private-dahabiya-charter-prog-4n",
-          "slug": "4-nights-luxor-to-aswan",
-          "tabLabel": "4 Nights",
-          "tabSub": "Luxor → Aswan",
+          "slug": "7-nights",
+          "tabLabel": "7 Nights",
+          "tabSub": "Luxor → Aswan - every Saturday",
           "title": "5 Days / 4 Nights — Luxor to Aswan Sailing Program",
           "badge": "Most Popular",
           "duration": "5 Days / 4 Nights",
@@ -4664,9 +4685,9 @@
         },
         {
           "id": "private-dahabiya-charter-prog-7n",
-          "slug": "7-nights-round-trip-cruise",
-          "tabLabel": "7 Nights",
-          "tabSub": "Round trip",
+          "slug": "3-nights",
+          "tabLabel": "3 Nights",
+          "tabSub": "Luxor → Aswan - every Wednesday",
           "title": "8 Days / 7 Nights — Complete Round-Trip Nile Cruise Program",
           "badge": "Extended Round Trip",
           "duration": "8 Days / 7 Nights",
@@ -4871,7 +4892,7 @@
       "guideIncluded": "Private Licensed Egyptologist Guide + Entry Tickets + Transfers",
       "price": 65,
       "priceUnit": "per person",
-      "image": "assets/sight-karnak.jpg",
+      "image": "assets/uploads/1796596937728-caption---2026-12-07t000036-777.jpg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -4894,7 +4915,7 @@
       "guideIncluded": "Private Egyptologist Guide + Private Vehicle + All Entry Tickets",
       "price": 120,
       "priceUnit": "per person",
-      "image": "assets/sight-queens.jpg",
+      "image": "assets/uploads/1796596993455-caption---2026-12-07t000201-847.jpg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -4917,7 +4938,7 @@
       "guideIncluded": "Private Egyptologist Guide + Valley Ticket (3 Tombs) + Transfers",
       "price": 75,
       "priceUnit": "per person",
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796597041399-a6yb-nomnnghy_ax4f3owixywftbpsbf12bmi646gbbghrxn.jpeg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -4939,7 +4960,7 @@
       "guideIncluded": "Private Egyptologist Guide + Entry Ticket + Private A/C Transfer",
       "price": 50,
       "priceUnit": "per person",
-      "image": "assets/sight-hatshepsut.jpg",
+      "image": "assets/uploads/1796598549619-55ycjp0rgb49iaoyhiiqqylka8in3ntftlfasjklile8qfcc.jpeg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -4961,7 +4982,7 @@
       "guideIncluded": "Private Egyptologist Guide + Entry Tickets + Transfers",
       "price": 55,
       "priceUnit": "per person",
-      "image": "assets/sight-karnak.jpg",
+      "image": "assets/uploads/1796598628411-caption---2026-12-07t000007-445.jpg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -4983,7 +5004,7 @@
       "guideIncluded": "Private Egyptologist Guide + Entry Ticket + Private Transfer",
       "price": 45,
       "priceUnit": "per person",
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796658000402-caption---2026-12-07t000023-181.jpg",
       "enabled": true,
       "canAddToJourney": true
     },
@@ -5193,7 +5214,7 @@
       "duration": "+3 Days / 2 Nights",
       "price": 480,
       "priceUnit": "per person",
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796857816306-unnamed-1-.png",
       "summary": "Add our 3-day Cairo & Giza program before or after your cruise: private Egyptologist tour of the Pyramids, Sphinx, Grand Egyptian Museum (GEM), 5★ hotel & domestic flights.",
       "enabled": true,
       "showOnHome": true
@@ -5206,7 +5227,7 @@
       "duration": "+Half Day (Morning)",
       "price": 240,
       "priceUnit": "per person",
-      "image": "assets/egypt-temple.webp",
+      "image": "assets/uploads/1796760045553-9f6c47e8-bb38-4a1c-b2bf-bd05d5d353da.png",
       "summary": "Roundtrip domestic flight from Aswan to the UNESCO World Heritage temples of Ramesses II and Queen Nefertari at Abu Simbel with private Egyptologist.",
       "enabled": true,
       "showOnHome": true
@@ -5219,7 +5240,7 @@
       "duration": "Sunrise (3 Hours)",
       "price": 135,
       "priceUnit": "per person",
-      "image": "assets/nile-sailing.webp",
+      "image": "assets/uploads/1796598686253-caption---2026-12-07t000300-368.jpg",
       "summary": "Float peacefully over the Valley of the Kings, Hatshepsut Temple and the Nile Valley at dawn with transfers and flight certificate.",
       "enabled": true,
       "showOnHome": true
@@ -5430,7 +5451,7 @@
       "slug": "choosing-your-nile-cruise",
       "title": "How to Choose Your Nile Cruise",
       "category": "Nile Cruise Guide",
-      "image": "assets/nile-cruise.webp",
+      "image": "assets/uploads/1796759918834-06-1-.jpg",
       "date": "Travel guide",
       "summary": "A practical guide to duration, style and direction so you can find the experience that suits you.",
       "enabled": true
@@ -5527,6 +5548,281 @@
           "type": "booking-form",
           "heading": "Reserve Your Celebration Program",
           "sub": "Complete your details below and select any add-ons or extension programs you wish to include."
+        }
+      ]
+    },
+    {
+      "id": "page-mwsc406dj0ze",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-pqp9",
+      "linkedDomId": "nt-el-mwsc4068pqp9",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mwsc42ckhe68",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-zw0f",
+      "linkedDomId": "nt-el-mwsc42ckzw0f",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mx6mggpgdy9w",
+      "slug": "nubian-the-nile",
+      "linkedDomId": "nt-el-mx6mggpdkm0u",
+      "pageType": "standard",
+      "title": "Nubian & The nile",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "Nubian heritage, traditions, and colorful villages.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/uploads/1796245944364-1_slider_zekrayaat.jpg",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "Nubian & The nile",
+          "body": "Nubian heritage, traditions, and colorful villages.",
+          "image": "assets/uploads/1796245944364-1_slider_zekrayaat.jpg"
+        }
+      ]
+    },
+    {
+      "id": "page-mxaxozyeff1v",
+      "slug": "beyond-the-nile",
+      "linkedDomId": "exp-exp-3",
+      "pageType": "standard",
+      "title": "Beyond the Nile",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "15 iconic temples, tombs & Nubian villages with private tour guide.",
+      "subtitle": "15 iconic temples, tombs & Nubian villages with private tour guide.",
+      "heroImage": "assets/egypt-temple.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "Beyond the Nile",
+          "body": "15 iconic temples, tombs & Nubian villages with private tour guide.",
+          "image": "assets/egypt-temple.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxc4g55pumgd",
+      "slug": "luxury-nile-cruises",
+      "linkedDomId": "",
+      "pageType": "standard",
+      "title": "Luxury Nile Cruises",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "Explore Luxury Nile Cruises — customize this page directly using the Live Visual Editor.",
+      "subtitle": "Explore Luxury Nile Cruises — customize this page directly using the Live Visual Editor.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "Luxury Nile Cruises",
+          "body": "Welcome to Luxury Nile Cruises. Click any text, image, video, price, or section on this page to edit it live, or switch the page type between Standard Page and Cruise Page from the top toolbar.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxcctj50wmty",
+      "slug": "nubian-the-nile-2",
+      "linkedDomId": "journeysCard2Url",
+      "pageType": "standard",
+      "title": "Nubian & the Nile",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "02 / BEYOND THE NILE",
+      "subtitle": "02 / BEYOND THE NILE",
+      "heroImage": "assets/uploads/1796589723244-images-21-.jpeg",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "Nubian & the Nile",
+          "body": "02 / BEYOND THE NILE",
+          "image": "assets/uploads/1796589723244-images-21-.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "page-mxgjtqijkq55",
+      "slug": "explore-nubian-the-nile-sightseeing-dk6e",
+      "linkedDomId": "nt-el-mxgjtqihdk6e",
+      "pageType": "standard",
+      "title": "Explore Nubian & the Nile Sightseeing",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.",
+      "subtitle": "Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "Explore Nubian & the Nile Sightseeing",
+          "body": "Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxglwpc1x3a3",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-99n8",
+      "linkedDomId": "nt-el-mxglwpby99n8",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxglxzslg22v",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-s72b",
+      "linkedDomId": "nt-el-mxglxzsks72b",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxgm0aqv9fjo",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-fq1e",
+      "linkedDomId": "nt-el-mxgm0aqufq1e",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
+        }
+      ]
+    },
+    {
+      "id": "page-mxgm8en1lnkc",
+      "slug": "بطاقة-جديدة-انقر-لتسميتها-5zsd",
+      "linkedDomId": "nt-el-mxgm8emz5zsd",
+      "pageType": "standard",
+      "title": "بطاقة جديدة — انقر لتسميتها",
+      "heroEyebrow": "TAILOR-MADE EXPERIENCE",
+      "heroSub": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "subtitle": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+      "heroImage": "assets/nile-sailing.webp",
+      "heroVideo": "",
+      "enabled": true,
+      "showOnHome": false,
+      "showInNavbar": false,
+      "navParent": "beyond-the-nile",
+      "blocks": [
+        {
+          "type": "text-image",
+          "eyebrow": "FEATURED EXPERIENCE",
+          "heading": "بطاقة جديدة — انقر لتسميتها",
+          "body": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.",
+          "image": "assets/nile-sailing.webp"
         }
       ]
     }
@@ -5687,7 +5983,1054 @@
       "enabled": true
     }
   ],
-  "textOverrides": {},
-  "domEdits": {},
-  "deletedElementTypes": []
+  "textOverrides": {
+    "footer::footer::h_1kv60rp_0": "✉ sales@niletrails.com",
+    "home::nt-el-mx6mggpdkm0u::h_rfw6u5_0": "Nubian & The nile",
+    "nile-cruises?category=luxury::nile-cruises?category=luxury::h_ae7ch3_0": "Luxury Nile Cruises",
+    "header::header::h_wup14_0": "Luxury Nile Cruises",
+    "home::home::h_3oghm6_0": "Verified NileTrails Guest Reviews on Tripadvisor",
+    "home::nt-el-mxgjxus216ms::h_1g0frid_0": "Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.",
+    "home::home::h_1bu2yjv_1": "7 nights · Luxor → Aswan"
+  },
+  "domEdits": {
+    "home": [
+      {
+        "id": "de-mwsc4068pqp9",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":11,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":11,\"tag\":\"SECTION\"}],\"insertIndex\":11}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-pqp9\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mwsc4068pqp9",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1795382040037
+      },
+      {
+        "id": "de-mwsc42ckzw0f",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":11,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":11,\"tag\":\"SECTION\"}],\"insertIndex\":11}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-zw0f\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mwsc42ckzw0f",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1795382042852
+      },
+      {
+        "id": "de-mwtrgml47xa8",
+        "op": "set_attr",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":11,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"A\"}],\"insertIndex\":3}",
+        "attrs": {
+          "href": "#/plan-your-journey",
+          "target": "",
+          "rel": ""
+        },
+        "ts": 1795468289368
+      },
+      {
+        "id": "de-mx6mggpdkm0u",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":3,\"tag\":\"SECTION\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"A\"}],\"insertIndex\":1}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":3,\"tag\":\"SECTION\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "html": "<a href=\"#/page/nubian-the-nile\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>Nubian &amp; The nile</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mx6mggpdkm0u",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1796245943956
+      },
+      {
+        "id": "de-mx6mhei2mjln",
+        "op": "set_attr",
+        "targetSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"steps\":[{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "attrs": {
+          "src": "assets/uploads/1796245944364-1_slider_zekrayaat.jpg",
+          "alt": "بطاقة جديدة"
+        },
+        "ts": 1796245987754
+      },
+      {
+        "id": "de-mx6mhv8y4jgz",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"steps\":[{\"idx\":3,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"P\"}],\"insertIndex\":1}",
+        "ts": 1796246009458
+      },
+      {
+        "id": "de-mx6mj14s6sp3",
+        "op": "set_attr",
+        "targetSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"insertIndex\":2}",
+        "attrs": {
+          "href": "#/page/nubian-the-nile",
+          "target": "",
+          "rel": ""
+        },
+        "ts": 1796246565787
+      },
+      {
+        "id": "de-mx6mrtjanpx1",
+        "op": "set_attr",
+        "targetSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"steps\":[{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "attrs": {
+          "src": "assets/uploads/1796589204935-images-20-.jpeg",
+          "alt": "بطاقة جديدة"
+        },
+        "ts": 1796589211470
+      },
+      {
+        "id": "de-mxaxy1ng6wzm",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":5,\"tag\":\"SECTION\"}],\"insertIndex\":5}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "fontWeight": "700",
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "fontFamily": "var(--serif)"
+        },
+        "ts": 1796507137198
+      },
+      {
+        "id": "de-mxaxzm95ls3k",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":5,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"A\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "#c7a36a",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "fontWeight": "700",
+          "border": "1px solid #b48a4e"
+        },
+        "ts": 1796507178089
+      },
+      {
+        "id": "de-mxch76780gql",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"ARTICLE\"},{\"idx\":0,\"tag\":\"A\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "styles": {
+          "border": "1px solid #c7a36a"
+        },
+        "ts": 1796599909412
+      },
+      {
+        "id": "de-mxch7t6oylun",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "border": "1px solid rgba(13,42,58,0.08)",
+          "backgroundColor": "#ffffff",
+          "color": "#0d2a3a",
+          "borderRadius": "18px",
+          "padding": "20px",
+          "fontWeight": "700",
+          "boxShadow": "0 16px 38px rgba(13,42,58,0.14)"
+        },
+        "ts": 1796657203633
+      },
+      {
+        "id": "de-mxch83cueu6r",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "backgroundColor": "#ffffff",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "fontWeight": "700"
+        },
+        "ts": 1796657381429
+      },
+      {
+        "id": "de-mxch8aegzzjh",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "backgroundColor": "#ffffff",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "color": "#0d2a3a"
+        },
+        "ts": 1796657551857
+      },
+      {
+        "id": "de-mxch9o03kcew",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "border": "none",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)",
+          "borderRadius": "18px"
+        },
+        "ts": 1796657782724
+      },
+      {
+        "id": "de-mxchaba4i5jq",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "border": "none",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)",
+          "borderRadius": "17px"
+        },
+        "ts": 1796657763344
+      },
+      {
+        "id": "de-mxchaghbhoa5",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"}],\"insertIndex\":3}",
+        "styles": {
+          "border": "none",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)",
+          "borderRadius": "14px",
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "padding": "18px"
+        },
+        "ts": 1796762228578
+      },
+      {
+        "id": "de-mxdfbk767ps5",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"ARTICLE\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "border": "none",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "color": "#0d2a3a",
+          "fontWeight": "700",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)"
+        },
+        "ts": 1796657682144
+      },
+      {
+        "id": "de-mxdfd6avt132",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"ARTICLE\"}],\"insertIndex\":2}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "border": "none",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)"
+        },
+        "ts": 1796657689990
+      },
+      {
+        "id": "de-mxdfgkdhsa70",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"ARTICLE\"}],\"insertIndex\":0}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "border": "none",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "boxShadow": "0 6px 18px rgba(13,42,58,0.09)"
+        },
+        "ts": 1796657659096
+      },
+      {
+        "id": "de-mxdfovrr7jhq",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"}],\"insertIndex\":4}",
+        "styles": {
+          "borderRadius": "14px",
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "fontWeight": "700"
+        },
+        "ts": 1796762162550
+      },
+      {
+        "id": "de-mxf3dp367h4n",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"}],\"insertIndex\":2}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "fontWeight": "700",
+          "boxShadow": "0 16px 38px rgba(13,42,58,0.14)",
+          "fontSize": "28px"
+        },
+        "ts": 1796760569355
+      },
+      {
+        "id": "de-mxf4t46smxat",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":3,\"tag\":\"SECTION\"}],\"insertIndex\":3}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "boxShadow": "none",
+          "border": "none",
+          "color": "#0d2a3a"
+        },
+        "ts": 1796762022749
+      },
+      {
+        "id": "de-mxf51ded9owp",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":8,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+        "styles": {
+          "borderRadius": "28px"
+        },
+        "ts": 1796760890139
+      },
+      {
+        "id": "de-mxf51u5wxhoz",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":8,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"A\"}],\"insertIndex\":1}",
+        "styles": {
+          "borderRadius": "23px"
+        },
+        "ts": 1796760903668
+      },
+      {
+        "id": "de-mxgjsudua1ph",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"P\"}],\"insertIndex\":0}",
+        "styles": {
+          "fontSize": "14px",
+          "padding": "2px",
+          "marginBottom": "38px",
+          "fontFamily": "var(--serif)"
+        },
+        "ts": 1796846173312
+      },
+      {
+        "id": "de-mxgjtqihdk6e",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "html": "<div class=\"\"><p style=\"font-size: 14px; padding: 2px; margin-bottom: 38px; font-family: var(--serif);\" class=\"\">Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.</p><a class=\"text-link\" href=\"#/page/explore-nubian-the-nile-sightseeing-dk6e\" data-nt-auto-link=\"1\">Explore Nubian &amp; the Nile Sightseeing<span aria-hidden=\"true\">↗</span></a></div>",
+        "newId": "nt-el-mxgjtqihdk6e",
+        "label": "عنصر div",
+        "ts": 1796846186107
+      },
+      {
+        "id": "de-mxgjuvx4w91d",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "ts": 1796846239769
+      },
+      {
+        "id": "de-mxgjvc6e7tuo",
+        "op": "set_style",
+        "targetSel": "{\"domId\":\"nt-el-mxgjtqihdk6e\",\"steps\":[{\"idx\":0,\"tag\":\"P\"}],\"insertIndex\":0}",
+        "styles": {
+          "fontSize": "16px",
+          "fontWeight": "600",
+          "padding": "12px"
+        },
+        "ts": 1796846290039
+      },
+      {
+        "id": "de-mxgjwnx7nlj7",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxgjtqihdk6e\",\"steps\":[{\"idx\":0,\"tag\":\"P\"}],\"insertIndex\":0}",
+        "ts": 1796846322715
+      },
+      {
+        "id": "de-mxgjxstohsd2",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"}],\"insertIndex\":2}",
+        "html": "<p class=\"nt-blk-para\" style=\"margin:10px 0;line-height:1.7\">فقرة نصية جديدة — انقر للتعديل المباشر وإضافة تفاصيل الرحلة أو المزايا.</p>",
+        "newId": "nt-el-mxgjxstohsd2",
+        "label": "فقرة نصية",
+        "ts": 1796846375724
+      },
+      {
+        "id": "de-mxgjxus216ms",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"}],\"insertIndex\":2}",
+        "html": "<p class=\"nt-blk-para\" style=\"margin:10px 0;line-height:1.7\">فقرة نصية جديدة — انقر للتعديل المباشر وإضافة تفاصيل الرحلة أو المزايا.</p>",
+        "newId": "nt-el-mxgjxus216ms",
+        "label": "فقرة نصية",
+        "ts": 1796846378258
+      },
+      {
+        "id": "de-mxgjy2nsqz5g",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxgjxstohsd2\",\"insertIndex\":2}",
+        "ts": 1796846388472
+      },
+      {
+        "id": "de-mxgjzk6pnvnm",
+        "op": "set_style",
+        "targetSel": "{\"domId\":\"nt-el-mxgjxus216ms\",\"insertIndex\":1}",
+        "styles": {
+          "fontSize": "16px",
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "none",
+          "fontWeight": "400"
+        },
+        "ts": 1796846776700
+      },
+      {
+        "id": "de-mxgk3hijqlsh",
+        "op": "set_style",
+        "targetSel": "{\"domId\":\"nt-el-mxgjtqihdk6e\",\"steps\":[{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+        "styles": {
+          "backgroundColor": "#c7a36a",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "border": "1px solid #b48a4e",
+          "fontWeight": "700"
+        },
+        "ts": 1796847179050
+      },
+      {
+        "id": "de-mxgk6ryb3404",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "styles": {
+          "fontSize": "22px",
+          "marginBottom": "14px",
+          "lineHeight": "1.4"
+        },
+        "ts": 1796846828770
+      },
+      {
+        "id": "de-mxgkbthwwhcq",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"}],\"insertIndex\":4}",
+        "styles": {
+          "backgroundColor": "#ffffff"
+        },
+        "ts": 1796847029780
+      },
+      {
+        "id": "de-mxgkck832ors",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796847069236
+      },
+      {
+        "id": "de-mxgkcsutlnac",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"}],\"insertIndex\":3}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796847075605
+      },
+      {
+        "id": "de-mxgkd48dpzg8",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796847090349
+      },
+      {
+        "id": "de-mxgkdpz6b760",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "fontWeight": "700",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796847142972
+      },
+      {
+        "id": "de-mxglbg84jrco",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+        "styles": {
+          "fontSize": "27px",
+          "padding": "18px",
+          "lineHeight": "1.3",
+          "opacity": "1.00",
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796848821115
+      },
+      {
+        "id": "de-mxgld3uskbi7",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "styles": {
+          "fontSize": "10px",
+          "padding": "18px",
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796848808740
+      },
+      {
+        "id": "de-mxglgo45oyem",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":9,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"A\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "#0d2a3a",
+          "color": "#fcfaf6",
+          "borderRadius": "16px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.4)",
+          "boxShadow": "0 16px 38px rgba(13,42,58,0.14)"
+        },
+        "ts": 1796848972339
+      },
+      {
+        "id": "de-mxglv823rd9e",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "ts": 1796849614731
+      },
+      {
+        "id": "de-mxglvpsdmq4r",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "ts": 1796849637709
+      },
+      {
+        "id": "de-mxglwf447nsd",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "parentSel": "{\"isRoot\":true}",
+        "html": "<figure class=\"photo-frame nt-blk-img\" style=\"margin:14px 0\"><img src=\"assets/nile-sailing.webp\" alt=\"Nile Sailing Media\" loading=\"lazy\"></figure>",
+        "newId": "nt-el-mxglwf447nsd",
+        "label": "صورة / إطار",
+        "ts": 1796849670533
+      },
+      {
+        "id": "de-mxglwpby99n8",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "parentSel": "{\"isRoot\":true}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-99n8\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mxglwpby99n8",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1796849683777
+      },
+      {
+        "id": "de-mxglxcfoe1el",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxglwf447nsd\",\"steps\":[{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "ts": 1796849713716
+      },
+      {
+        "id": "de-mxglxlecny2z",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxglwpby99n8\",\"insertIndex\":7}",
+        "ts": 1796849725332
+      },
+      {
+        "id": "de-mxglxzsks72b",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "parentSel": "{\"isRoot\":true}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-s72b\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mxglxzsks72b",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1796849743989
+      },
+      {
+        "id": "de-mxgly8mbyqir",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxglxzsks72b\",\"insertIndex\":7}",
+        "ts": 1796849755427
+      },
+      {
+        "id": "de-mxgm0aqufq1e",
+        "op": "insert_before",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "parentSel": "{\"isRoot\":true}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-fq1e\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mxgm0aqufq1e",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1796849851495
+      },
+      {
+        "id": "de-mxgm0q7ols78",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxgm0aqufq1e\",\"insertIndex\":6}",
+        "ts": 1796849871540
+      },
+      {
+        "id": "de-mxgm7bkrxkg6",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "html": "<a href=\"https://wa.me/201020885735\" target=\"_blank\" rel=\"noopener\" class=\"button btn-outline nt-blk-wa\" style=\"margin:8px 0;border-color:#21784e;color:#21784e\">💬 تواصل عبر واتساب</a>",
+        "newId": "nt-el-mxgm7bkrxkg6",
+        "label": "زر واتساب",
+        "ts": 1796850179163
+      },
+      {
+        "id": "de-mxgm7mcfqlpf",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxgm7bkrxkg6\",\"insertIndex\":1}",
+        "ts": 1796850193119
+      },
+      {
+        "id": "de-mxgm8emz5zsd",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"P\"}],\"insertIndex\":2}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "html": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-5zsd\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+        "newId": "nt-el-mxgm8emz5zsd",
+        "label": "صورة ولينك (صفحة)",
+        "ts": 1796850229789
+      },
+      {
+        "id": "de-mxgm90v2dnqv",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+        "ts": 1796850258590
+      },
+      {
+        "id": "de-mxgm9f6cp8l1",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+        "ts": 1796850277140
+      },
+      {
+        "id": "de-mxgolgb4a551",
+        "op": "delete",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":2,\"tag\":\"LI\"},{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+        "ts": 1796854197712
+      },
+      {
+        "id": "de-mxgpmb24i6kb",
+        "op": "insert_after",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":1,\"tag\":\"LI\"},{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+        "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":1,\"tag\":\"LI\"}],\"insertIndex\":1}",
+        "html": "<h3 class=\"nt-blk-heading\" style=\"margin:12px 0;font-family:var(--serif);color:var(--navy)\">عنوان جديد قابل للتعديل</h3>",
+        "newId": "nt-el-mxgpmb24i6kb",
+        "label": "عنوان رئيسي",
+        "ts": 1796855917183
+      },
+      {
+        "id": "de-mxgpo850kv62",
+        "op": "delete",
+        "targetSel": "{\"domId\":\"nt-el-mxgpmb24i6kb\",\"insertIndex\":1}",
+        "ts": 1796856006708
+      },
+      {
+        "id": "de-mxgpouhttbbt",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "fontWeight": "700",
+          "border": "2px solid #c7a36a",
+          "boxShadow": "0 16px 38px rgba(13,42,58,0.14)",
+          "fontSize": "15px"
+        },
+        "ts": 1796857202623
+      },
+      {
+        "id": "de-mxgpq3u2356y",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "border": "2px solid #c7a36a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "fontSize": "15px",
+          "color": "#0d2a3a",
+          "fontWeight": "700"
+        },
+        "ts": 1796857343092
+      },
+      {
+        "id": "de-mxgpqpe61al7",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "fontWeight": "700",
+          "border": "2px solid #c7a36a",
+          "fontSize": "15px"
+        },
+        "ts": 1796857363903
+      },
+      {
+        "id": "de-mxgprrfr3jf8",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":0,\"tag\":\"A\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "3px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)",
+          "lineHeight": "1.4",
+          "objectFit": "cover",
+          "aspectRatio": "4/3"
+        },
+        "ts": 1796856542256
+      },
+      {
+        "id": "de-mxgpsqzkbto5",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"}],\"insertIndex\":4}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid rgba(199,163,106,0.35)"
+        },
+        "ts": 1796856217760
+      },
+      {
+        "id": "de-mxgq72bb16cu",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"P\"}],\"insertIndex\":3}",
+        "styles": {
+          "fontWeight": "600"
+        },
+        "ts": 1796856885623
+      },
+      {
+        "id": "de-mxgq7gs8eh5r",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"P\"}],\"insertIndex\":3}",
+        "styles": {
+          "fontWeight": "600"
+        },
+        "ts": 1796856910215
+      },
+      {
+        "id": "de-mxgqes6nqf6z",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "backgroundColor": "#fcfaf6",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "18px",
+          "border": "1px solid #c7a36a",
+          "fontSize": "16px"
+        },
+        "ts": 1796857264472
+      },
+      {
+        "id": "de-mxgqfdpszf2o",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "fontSize": "15px",
+          "backgroundColor": "transparent",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "border": "2px solid #c7a36a"
+        },
+        "ts": 1796857280514
+      },
+      {
+        "id": "de-mxgqg14mntrw",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"DIV\"}],\"insertIndex\":5}",
+        "styles": {
+          "border": "2px solid #c7a36a",
+          "backgroundColor": "transparent",
+          "color": "#0d2a3a",
+          "borderRadius": "14px",
+          "padding": "14px",
+          "fontSize": "16px"
+        },
+        "ts": 1796857324995
+      },
+      {
+        "id": "de-mxgqnykuhl7o",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":8,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"H2\"}],\"insertIndex\":1}",
+        "styles": {
+          "backgroundColor": "transparent",
+          "border": "2px solid #c7a36a",
+          "borderRadius": "14px",
+          "padding": "14px"
+        },
+        "ts": 1796857673934
+      }
+    ],
+    "header": [
+      {
+        "id": "de-mwt87dn75vv2",
+        "op": "set_attr",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+        "attrs": {
+          "href": "#/",
+          "target": "",
+          "rel": ""
+        },
+        "ts": 1795441466120
+      },
+      {
+        "id": "de-mxc4g55pl4n0",
+        "op": "set_attr",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":1,\"tag\":\"NAV\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":2,\"tag\":\"A\"}],\"insertIndex\":2}",
+        "attrs": {
+          "href": "#/page/luxury-nile-cruises"
+        },
+        "ts": 1796578492957
+      },
+      {
+        "id": "de-mxf5knw6dhcn",
+        "op": "set_style",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":0,\"tag\":\"A\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "styles": {
+          "borderRadius": "35px"
+        },
+        "ts": 1796761786652
+      }
+    ],
+    "nile-stories/the-art-of-slow-sailing": [
+      {
+        "id": "de-mxdiiy8aewnf",
+        "op": "set_attr",
+        "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":0,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+        "attrs": {
+          "src": "assets/uploads/1796662604104-caption---2026-12-06t235940-030.jpg",
+          "alt": "The Art of Slow Sailing by Dahabiya"
+        },
+        "ts": 1796662604746
+      }
+    ]
+  },
+  "deletedElementTypes": [
+    {
+      "id": "dt-mxgpo850kv62",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxgpmb24i6kb\",\"insertIndex\":1}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":5,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":1,\"tag\":\"LI\"}],\"insertIndex\":1}",
+      "kindLabel": "عنوان",
+      "tagName": "H3",
+      "previewText": "عنوان جديد قابل للتعديل",
+      "cleanHtml": "<h3 class=\"nt-blk-heading\" style=\"margin:12px 0;font-family:var(--serif);color:var(--navy)\">عنوان جديد قابل للتعديل</h3>",
+      "deletedAt": 1796856006708
+    },
+    {
+      "id": "dt-mxgolgb4a551",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":2,\"tag\":\"LI\"},{\"idx\":0,\"tag\":\"A\"}],\"insertIndex\":0}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":4,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":3,\"tag\":\"ARTICLE\"},{\"idx\":1,\"tag\":\"DIV\"},{\"idx\":4,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"UL\"},{\"idx\":2,\"tag\":\"LI\"}],\"insertIndex\":2}",
+      "kindLabel": "رابط",
+      "tagName": "A",
+      "previewText": "◈ 7 Nights — Round trip",
+      "cleanHtml": "<a href=\"#/dahabiyas/sonesta-dahabeya-amirat?program=7-nights-round-trip-cruise\" class=\"\">◈ 7 Nights — Round trip</a>",
+      "deletedAt": 1796854197712
+    },
+    {
+      "id": "dt-mxgm9f6cp8l1",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+      "parentSel": "{\"isRoot\":true}",
+      "kindLabel": "قسم كامل",
+      "tagName": "SECTION",
+      "previewText": "",
+      "cleanHtml": "<section class=\"signature-section\">\n          \n          \n        </section>",
+      "deletedAt": 1796850277140
+    },
+    {
+      "id": "dt-mxgm90v2dnqv",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+      "kindLabel": "عنصر div",
+      "tagName": "DIV",
+      "previewText": "A DIFFERENT WAY TO TRAVEL Let the daysunfold naturally. ",
+      "cleanHtml": "<div class=\"signature-copy\" style=\"font-size: 27px; padding: 18px; line-height: 1.3; opacity: 1; background-color: rgb(252, 250, 246); color: rgb(13, 42, 58); border-radius: 14px; border: 1px solid rgba(199, 163, 106, 0.35);\">\n            <span class=\"eyebrow\"><span class=\"eyebrow-mark\"></span><span>A DIFFERENT WAY TO TRAVEL</span></span>\n            <h2>Let the days<br><em>unfold naturally.</em></h2>\n            <p>There is something transformative about travelling at the pace of the river. Wake to quiet mornings, linger over the landscape and customize your voyage with guided sightseeing and seamless extensions.</p><a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-5zsd\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>\n            <div class=\"signature-points\">\n              <span>01 / 3, 4 &amp; 7-Night programs with interactive route maps</span><span>02 / 15 guided sightseeing places you can add to your journey</span><span>03 / Full onboard cruise facilities &amp; private Egyptologist guides</span>\n              \n            </div>\n            <a href=\"#/dahabiyas\" class=\"button btn-outline\">Discover Dahabiya Sailing<span aria-hidden=\"true\">↗</span></a>\n          </div>",
+      "deletedAt": 1796850258590
+    },
+    {
+      "id": "dt-mxgm7mcfqlpf",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxgm7bkrxkg6\",\"insertIndex\":1}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+      "kindLabel": "زر إجراء",
+      "tagName": "A",
+      "previewText": "💬 تواصل عبر واتساب",
+      "cleanHtml": "<a href=\"https://wa.me/201020885735\" target=\"_blank\" rel=\"noopener\" class=\"button btn-outline nt-blk-wa\" style=\"margin:8px 0;border-color:#21784e;color:#21784e\">💬 تواصل عبر واتساب</a>",
+      "deletedAt": 1796850193119
+    },
+    {
+      "id": "dt-mxgm0q7ols78",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxgm0aqufq1e\",\"insertIndex\":6}",
+      "parentSel": "{\"isRoot\":true}",
+      "kindLabel": "رابط",
+      "tagName": "A",
+      "previewText": "NEWEXPERIENCEبطاقة جديدة — انقر لتسميتهاوصف مختصر — يتم ",
+      "cleanHtml": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-fq1e\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+      "deletedAt": 1796849871540
+    },
+    {
+      "id": "dt-mxgly8mbyqir",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxglxzsks72b\",\"insertIndex\":7}",
+      "parentSel": "{\"isRoot\":true}",
+      "kindLabel": "رابط",
+      "tagName": "A",
+      "previewText": "NEWEXPERIENCEبطاقة جديدة — انقر لتسميتهاوصف مختصر — يتم ",
+      "cleanHtml": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-s72b\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3>بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+      "deletedAt": 1796849755427
+    },
+    {
+      "id": "dt-mxglxlecny2z",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxglwpby99n8\",\"insertIndex\":7}",
+      "parentSel": "{\"isRoot\":true}",
+      "kindLabel": "رابط",
+      "tagName": "A",
+      "previewText": "NEWEXPERIENCEبطاقة جديدة — انقر لتسميتهاوصف مختصر — يتم ",
+      "cleanHtml": "<a href=\"#/page/بطاقة-جديدة-انقر-لتسميتها-99n8\" class=\"experience-tile nt-blk-imglink\" data-nt-auto-link=\"1\" style=\"display:block;min-height:280px;margin:14px 0;text-decoration:none\"><div class=\"tile-image\"><img src=\"assets/nile-sailing.webp\" alt=\"بطاقة جديدة\" loading=\"lazy\"></div><div class=\"tile-shade\"></div><div class=\"tile-top\">NEW<span>EXPERIENCE</span></div><div class=\"tile-bottom\"><h3 class=\"\">بطاقة جديدة — انقر لتسميتها</h3><p>وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p><span>Explore this way <b>↗</b></span></div></a>",
+      "deletedAt": 1796849725332
+    },
+    {
+      "id": "dt-mxglxcfoe1el",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxglwf447nsd\",\"steps\":[{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+      "parentSel": "{\"domId\":\"nt-el-mxglwf447nsd\",\"insertIndex\":8}",
+      "kindLabel": "صورة / وسائط",
+      "tagName": "IMG",
+      "previewText": "",
+      "cleanHtml": "<img src=\"assets/nile-sailing.webp\" alt=\"Nile Sailing Media\" loading=\"lazy\" class=\"\">",
+      "deletedAt": 1796849713716
+    },
+    {
+      "id": "dt-mxglvpsdmq4r",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"}],\"insertIndex\":6}",
+      "kindLabel": "عنصر div",
+      "tagName": "DIV",
+      "previewText": "",
+      "cleanHtml": "<div class=\"signature-image\"></div>",
+      "deletedAt": 1796849637709
+    },
+    {
+      "id": "dt-mxglv823rd9e",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":0,\"tag\":\"IMG\"}],\"insertIndex\":0}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":6,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+      "kindLabel": "صورة / وسائط",
+      "tagName": "IMG",
+      "previewText": "",
+      "cleanHtml": "<img class=\"\" src=\"assets/uploads/1796760354912-e20753eb0ac7fdb93b91514c8376962a.jpg\" alt=\"Traditional dahabiya sailing on the Nile\" loading=\"eager\" decoding=\"sync\" style=\"font-size: 10px; padding: 18px; background-color: rgb(252, 250, 246); color: rgb(13, 42, 58); border-radius: 14px; border: 1px solid rgba(199, 163, 106, 0.35);\">",
+      "deletedAt": 1796849614731
+    },
+    {
+      "id": "dt-mxgjy2nsqz5g",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxgjxstohsd2\",\"insertIndex\":2}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"}],\"insertIndex\":2}",
+      "kindLabel": "فقرة نصية",
+      "tagName": "P",
+      "previewText": "فقرة نصية جديدة — انقر للتعديل المباشر وإضافة تفاصيل الر",
+      "cleanHtml": "<p class=\"nt-blk-para\" style=\"margin:10px 0;line-height:1.7\">فقرة نصية جديدة — انقر للتعديل المباشر وإضافة تفاصيل الرحلة أو المزايا.</p>",
+      "deletedAt": 1796846388472
+    },
+    {
+      "id": "dt-mxgjwnx7nlj7",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mxgjtqihdk6e\",\"steps\":[{\"idx\":0,\"tag\":\"P\"}],\"insertIndex\":0}",
+      "parentSel": "{\"domId\":\"nt-el-mxgjtqihdk6e\",\"insertIndex\":1}",
+      "kindLabel": "فقرة نصية",
+      "tagName": "P",
+      "previewText": "Every traveler has a different way of discovering the wo",
+      "cleanHtml": "<p style=\"font-size: 16px; padding: 12px; margin-bottom: 38px; font-family: var(--serif); font-weight: 600;\" class=\"\">Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.</p>",
+      "deletedAt": 1796846322715
+    },
+    {
+      "id": "dt-mxgjuvx4w91d",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"DIV\"}],\"insertIndex\":1}",
+      "parentSel": "{\"anchorId\":\"\",\"steps\":[{\"idx\":2,\"tag\":\"SECTION\"},{\"idx\":0,\"tag\":\"DIV\"}],\"insertIndex\":0}",
+      "kindLabel": "عنصر div",
+      "tagName": "DIV",
+      "previewText": "Every traveler has a different way of discovering the wo",
+      "cleanHtml": "<div class=\"\"><p style=\"font-size: 14px; padding: 2px; margin-bottom: 38px; font-family: var(--serif);\" class=\"\">Every traveler has a different way of discovering the world, and we believe your journey along the Nile should be just as unique. At NileTrails, we offer a diverse collection of Nile cruising experiences designed to match your travel style, preferred budget, available time, and personal interests. Whether you are looking for exceptional luxury, timeless elegance, traditional sailing, or an authentic cultural experience, we help you find the perfect way to explore the wonders of Egypt.Discover our carefully selected collection of Nile cruises, featuring renowned vessels such as Sonesta Nile Goddess, Mövenpick Hamees, Soleil Nile Cruise, and The Oberoi Philae, alongside a distinctive selection of traditional and luxury Dahabiyas.Our collection covers different categories, from Standard and Deluxe to Luxury and Ultra-Luxury cruises, as well as intimate Dahabiya journeys. Choose from a variety of itineraries, ranging from 3-night escapes to 7-night voyages between Luxor and Aswan, each offering its own atmosphere, onboard comforts, sailing experience, and opportunities to discover Egypt's remarkable ancient heritage.Your Nile journey, your way — discover the experience that speaks to you.</p><a class=\"text-link\" href=\"#/beyond-the-nile/nubian-and-the-nile\">Explore Nubian &amp; the Nile Sightseeing<span aria-hidden=\"true\">↗</span></a></div>",
+      "deletedAt": 1796846239769
+    },
+    {
+      "id": "dt-mx6mhv8y4jgz",
+      "mode": "dom",
+      "scope": "home",
+      "regionKey": "home",
+      "targetSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"steps\":[{\"idx\":3,\"tag\":\"DIV\"},{\"idx\":1,\"tag\":\"P\"}],\"insertIndex\":1}",
+      "parentSel": "{\"domId\":\"nt-el-mx6mggpdkm0u\",\"steps\":[{\"idx\":3,\"tag\":\"DIV\"}],\"insertIndex\":3}",
+      "kindLabel": "فقرة نصية",
+      "tagName": "P",
+      "previewText": "وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائيا",
+      "cleanHtml": "<p class=\"\">وصف مختصر — يتم إنشاء رابط وصفحة خاصة بنفس الاسم تلقائياً.</p>",
+      "deletedAt": 1796246009458
+    }
+  ]
 }
