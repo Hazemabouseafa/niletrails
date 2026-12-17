@@ -2858,6 +2858,7 @@
   function renderPageFaqSection(scope = 'all', exactScope = '') {
     const st = CMS.getState();
     const pageScope = exactScope || getCurrentRouteScope();
+    const pageScopeBase = String(pageScope || '').split('?')[0];
     const allEnabled = (st.faqs || CMS.DEFAULT_FAQS || []).filter(f => f && f.enabled !== false);
     if (!allEnabled.length) return isLiveEdit() ? `<section class="faq-section wrap section-space" id="page-faq">${liveListAddBtn('faqs', 'سؤال شائع')}</section>` : '';
 
@@ -2869,20 +2870,25 @@
       picked.push(item);
     };
 
-    // 1. Exact page-specific FAQs first (e.g. nile-cruises?category=deluxe or nile-cruises/deluxe-nile-cruise-3-nights)
+    // 1. Exact page-specific FAQs first (e.g. nile-cruises?category=deluxe or nile-cruises/sonesta-star-goddess-5-luxury-cruise)
     allEnabled.filter(f => f.scope === pageScope).forEach(pushItem);
+    // 1b. Base vessel/page FAQs across any program tab (?program=...)
+    if (pageScopeBase && pageScopeBase !== pageScope) {
+      allEnabled.filter(f => f.scope === pageScopeBase).forEach(pushItem);
+    }
+    const ownedCount = picked.length;
     // 2. Section FAQs next (only if section scope differs from exact pageScope)
-    if (scope && scope !== 'all' && scope !== pageScope) {
+    if (scope && scope !== 'all' && scope !== pageScope && scope !== pageScopeBase) {
       allEnabled.filter(f => f.scope === scope).forEach(pushItem);
     }
     // 3. Global FAQs next
     allEnabled.filter(f => !f.scope || f.scope === 'all').forEach(pushItem);
     // 4. Never pull custom FAQs from other specific pages as fallback
     if (picked.length < 4) {
-      allEnabled.filter(f => !f.scope || f.scope === 'all' || f.scope === scope || f.scope === pageScope).forEach(pushItem);
+      allEnabled.filter(f => !f.scope || f.scope === 'all' || f.scope === scope || f.scope === pageScope || (pageScopeBase && f.scope === pageScopeBase)).forEach(pushItem);
     }
 
-    const visibleFaqs = picked.slice(0, 7);
+    const visibleFaqs = picked.slice(0, Math.max(7, ownedCount));
     if (!visibleFaqs.length) return '';
 
     const scopeLabels = {
@@ -2895,8 +2901,8 @@
 
     return `
       <section class="faq-section accordion wrap section-space" id="page-faq" aria-labelledby="page-faq-heading">
-        ${liveActionBar(`الأسئلة الشائعة (${pageScope})`, [
-          { target: `create:faq:${pageScope}`, label: '+ إضافة سؤال جديد لهذه الصفحة', primary: true }
+        ${liveActionBar(`الأسئلة الشائعة (${pageScopeBase || pageScope})`, [
+          { target: `create:faq:${pageScopeBase || pageScope}`, label: '+ إضافة سؤال جديد لهذه الصفحة', primary: true }
         ])}
         <div class="faq-header-row">
           <div>
@@ -2910,10 +2916,10 @@
         </div>
         <div class="faq-list">
           ${visibleFaqs.map((faq, idx) => {
-            const isOwned = faq.scope === pageScope;
+            const isOwned = faq.scope === pageScope || (pageScopeBase && faq.scope === pageScopeBase);
             return `
             <details class="faq-item"${idx === 0 ? ' open' : ''}${isOwned ? liveListAttr('faqs', 'id:' + faq.id, 'سؤال شائع', { preview: faq.question }) : ''}>
-              <summary><b class="faq-q-text"${isOwned ? liveTextAttr(`faqs[id=${faq.id}].question`) : ''}>${esc(faq.question)}</b>${isLiveEdit() ? `<button type="button" class="nt-live-faq-edit" data-live-edit-sec="faq:${esc(faq.id)}:${esc(pageScope)}">✏ تعديل</button>` : ''}</summary>
+              <summary><b class="faq-q-text"${isOwned ? liveTextAttr(`faqs[id=${faq.id}].question`) : ''}>${esc(faq.question)}</b>${isLiveEdit() ? `<button type="button" class="nt-live-faq-edit" data-live-edit-sec="faq:${esc(faq.id)}:${esc(pageScopeBase || pageScope)}">✏ تعديل</button>` : ''}</summary>
               <div class="faq-answer"><p${isOwned ? liveTextAttr(`faqs[id=${faq.id}].answer`) : ''}>${esc(faq.answer)}</p></div>
             </details>`;
           }).join('')}

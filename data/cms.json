@@ -227,37 +227,33 @@
       "heroVideo": "assets/uploads/1796579816835-videoplayback.m4v",
       "tag": "5★ Ultra-Luxury Fleet",
       "kind": "cruise",
-      "sub": "Panoramic suites, sun deck pool, fine dining and private Egyptologist shore tours between Luxor and Aswan.",
+      "sub": "All-suites 5-star luxury Nile cruise sailing between Aswan (Nile Dream Dock) and Luxor (in front of Luxor Temple). Full board including breakfast, lunch, dinner, afternoon tea & in-suite dining until midnight.",
       "facilities": [
-        "Large panoramic / ultra-violet river-view windows",
-        "Private en-suite bath with bathtub, shower & hair dryer",
-        "All cabins air-conditioned with individual climate controls",
-        "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-        "Full-board fine dining restaurant (Egyptian & international cuisine)",
-        "Certified English & multilingual Egyptologist tour guide onboard",
-        "Complimentary high-speed Wi-Fi & internet access in public areas",
-        "Panoramic lounge bar, reading library & evening dance floor",
-        "Spa, massage treatment suite & fitness gym room",
-        "Mini-bar, personal electronic safe box & 24-hour room service",
-        "Colored LCD TV with satellite, movie & music channels",
-        "Doctor on call 24/7 & express onboard laundry service",
-        "Non-smoking cabins & UV-treated water filtration system",
-        "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+        "All-suites ship with private balconies overlooking the Nile",
+        "Full board included (Breakfast, Lunch, Dinner & Afternoon Tea)",
+        "In-suite dining available until midnight",
+        "Beautiful Sun Deck & Barbecue Lounge with swimming pool",
+        "Whirling Dervish, Belly Dance, Nubian Folkloric Show & Galabeya Party",
+        "Panorama Lounge Bar, live lounge music & evening Disco",
+        "English-speaking Egyptologist guided excursions (other languages on request)",
+        "Private air-conditioned transfers available to/from Luxor & Aswan docks",
+        "Individually controlled air-conditioning, satellite TV, safety box & minibar",
+        "Spa, fitness gym, private en-suite bathroom & hair dryer"
       ],
       "enabled": true,
       "showOnHome": true,
       "programs": [
         {
-          "id": "luxury-nile-cruise-4-nights-prog-3n",
+          "id": "star-goddess-prog-3n-wed",
           "slug": "3-nights-aswan-to-luxor",
           "tabLabel": "3 Nights",
-          "tabSub": "Aswan → Luxor",
-          "title": "4 Days / 3 Nights — Aswan to Luxor Sailing Program",
-          "badge": "Classic 3-Night Route",
+          "tabSub": "Aswan → Luxor (Each Wednesday)",
+          "title": "3 Nights / 4 Days — Aswan to Luxor (Each Wednesday)",
+          "badge": "Every Wednesday · 3 Nights",
           "duration": "4 Days / 3 Nights",
           "nights": 3,
           "route": "Aswan → Kom Ombo → Edfu → Luxor",
-          "departureDays": "Every Friday & Monday",
+          "departureDays": "Each Wednesday (Aswan Nile Dream Dock)",
           "heroVideo": "assets/videos/hero-cruise-1.mp4",
           "basePrice": 890,
           "pricingSeasons": {
@@ -274,134 +270,128 @@
               "single": 1736
             }
           },
-          "summary": "Sail downstream from Aswan to Luxor aboard Luxury Nile Cruise (MS Sara / Oberoi Class) on full-board basis with a licensed Egyptologist guide, visiting Philae Temple, High Dam, Unfinished Obelisk, Kom Ombo, Edfu, Valley of the Kings, Hatshepsut & Karnak.",
+          "summary": "3 Nights / 4 Days downstream cruise from Aswan to Luxor departing every Wednesday aboard the all-suites Sonesta Star Goddess. Includes Felucca Ride, High Dam, Granite Quarries, Philae Temple, Kom Ombo, Edfu, Valley of the Kings & Queens, Hatshepsut, Karnak & Luxor Temples.",
           "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
-            "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "All-suites ship with private balconies overlooking the Nile",
+            "Full board included (Breakfast, Lunch, Dinner & Afternoon Tea)",
+            "In-suite dining available until midnight",
+            "Beautiful Sun Deck & Barbecue Lounge with swimming pool",
+            "Whirling Dervish, Belly Dance, Nubian Folkloric Show & Galabeya Party",
+            "Panorama Lounge Bar, live lounge music & evening Disco",
+            "English-speaking Egyptologist guided excursions (other languages on request)",
+            "Private air-conditioned transfers available to/from Luxor & Aswan docks",
+            "Individually controlled air-conditioning, satellite TV, safety box & minibar",
+            "Spa, fitness gym, private en-suite bathroom & hair dryer"
           ],
           "highlights": [
-            "Egyptologist — Licensed guide on board",
-            "Full Board — All gourmet meals included",
-            "Aswan → Luxor — Scenic 3-night sailing",
-            "Free WiFi & Panoramic Sun Deck Pool"
+            "All-Suites Ship with Private Balconies",
+            "Each Wednesday Departure (Aswan → Luxor)",
+            "Felucca Ride, Whirling Dervish & Belly Dance Show",
+            "Full Board + In-suite Dining until Midnight"
           ],
           "included": [
-            "Meet & assist on arrival at Aswan Airport / Station with flowers",
-            "Complimentary mineral water during all shore tours",
-            "Egyptologist English / Multilingual-speaking guide",
-            "3 nights accommodation aboard Luxury Nile Cruise (MS Sara / Oberoi Class) on full-board basis",
-            "Private air-conditioned transfers for all excursions",
-            "All taxes & service charges",
-            "Entrance fees for all sites mentioned in the programme"
+            "All-suites accommodation aboard Sonesta Star Goddess Cruise Ship",
+            "Full board dining: Breakfast, Lunch, Dinner & Afternoon Tea (plus in-suite dining until midnight)",
+            "Guided excursions led by English-speaking Egyptologist guide (other languages on request for extra charge)",
+            "Evening entertainment: Nubian Folkloric Show, Whirling Dervish & Belly Dance Show, Galabeya Party & Lounge Music",
+            "All taxes & onboard service charges"
           ],
           "excluded": [
-            "Any optional sightseeing tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
-            "Extra meals & alcoholic / specialty beverages",
-            "Personal expenses & spa treatments",
+            "Optional tours (Abu Simbel, Hot Air Balloon, additional language guides on request)",
+            "Alcoholic / specialty beverages & personal expenses",
+            "Spa & laundry services",
             "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
-              "priceDelta": -20,
-              "desc": "Comfortable panoramic river-view cabin configured for 3 guests sharing."
+              "id": "triple-suite",
+              "name": "Senator Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "All-suite cabin with private balcony configured for 3 guests sharing."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen by Couples)",
+              "id": "double-suite",
+              "name": "Senator Suite — Double Occupancy (All-Suites)",
               "priceDelta": 0,
-              "desc": "Standard panoramic window cabin on main/upper deck for 2 guests sharing."
+              "desc": "Signature Star Goddess suite with private balcony & full board dining."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
+              "id": "single-suite",
+              "name": "Senator Suite — Single Private Use",
               "priceDelta": 579,
-              "desc": "Private sole-occupancy river-view cabin."
+              "desc": "Private sole-occupancy suite with in-suite dining until midnight."
             },
             {
               "id": "royal-suite",
-              "name": "Royal Panoramic Suite",
+              "name": "Royal / Imperial Balcony Suite",
               "priceDelta": 420,
-              "desc": "Expansive suite with private balcony, living lounge & VIP amenities."
+              "desc": "Expansive luxury suite aboard the all-suites Sonesta Star Goddess."
             }
           ],
           "routeStops": [
             {
               "stop": "Aswan",
-              "day": "Day 1"
+              "day": "Day 1 (Wed)"
             },
             {
-              "stop": "Kom Ombo & Edfu",
-              "day": "Day 2"
+              "stop": "Kom Ombo → Edfu",
+              "day": "Day 2 (Thu)"
             },
             {
-              "stop": "Luxor",
-              "day": "Day 3"
+              "stop": "Edfu → Luxor",
+              "day": "Day 3 (Fri)"
             },
             {
-              "stop": "Disembarkation",
-              "day": "Day 4"
+              "stop": "Luxor West & East",
+              "day": "Day 4 (Sat)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
               "stop": "Aswan",
-              "title": "Arrival at Aswan — Aswan City Tour (High Dam, Philae & Obelisk)",
+              "title": "Wednesday · Embarkation in Aswan, Felucca Ride & Nubian Show",
               "meals": "Lunch · Dinner",
-              "desc": "Welcome to Aswan! When you arrive at the airport or train station in Aswan, our representative will meet you and transfer you to Luxury Nile Cruise (MS Sara / Oberoi Class). Start your guided visits in Aswan with the Aswan High Dam, followed by a motorboat ride to the island Temple of Philae (Temple of Isis), and the Unfinished Obelisk of Queen Hatshepsut. Embark the cruise to enjoy lunch, afternoon tea, dinner and overnight on board in Aswan."
+              "desc": "11:00 Embarkation before lunch (Nile Dream Dock in front of Aswan Sport Club). 13:00 Lunch on board. 15:00 Felucca Ride. 19:30 Captain's Welcome Cocktail. 20:00 Dinner on board. 21:30 Nubian Folkloric Show. Overnight in Aswan."
             },
             {
               "day": "Day 2",
-              "stop": "Kom Ombo & Edfu",
-              "title": "Nile Cruise Sailing — Kom Ombo Temple, Edfu Temple & Esna Lock",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy breakfast on board while sailing north to Kom Ombo, where you will visit the unique symmetrical double Temple of Kom Ombo dedicated to Sobek the Crocodile God and Horus the Falcon, plus the Crocodile Museum. Sail onward to Edfu to visit the best-preserved Temple of Horus, then continue sailing across Esna Lock toward Luxor with dinner and overnight onboard."
+              "stop": "Aswan · Kom Ombo · Edfu",
+              "title": "Thursday · High Dam, Granite Quarries, Philae & Kom Ombo Temple",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Wake-up call & Breakfast on board. 07:30 Visit the High Dam, the Granite Quarries and the Temple of Philae. 13:00 Lunch on board. 13:30 Sail to Kom Ombo. 17:00 Afternoon Tea. 17:30 Visit the Temple shared by two gods Sobek and Haeroris in Kom Ombo. 19:00 Sail to Edfu. 20:00 Dinner on board. 21:30 Galabeya Party. Overnight in Edfu."
             },
             {
               "day": "Day 3",
-              "stop": "Luxor",
-              "title": "West Bank & East Bank of Luxor (Valley of the Kings, Hatshepsut & Karnak)",
+              "stop": "Edfu → Luxor",
+              "title": "Friday · Horus Temple in Edfu, Sail to Luxor & Whirling Dervish Show",
               "meals": "Breakfast · Lunch · Dinner",
-              "desc": "After breakfast on board, cross to the West Bank of Luxor to explore the royal tombs of the Valley of the Kings, the terraced Temple of Queen Hatshepsut at Deir el-Bahari, and the Colossi of Memnon. After lunch onboard, visit the monumental Karnak Temple and Luxor Temple on the East Bank. Dinner and overnight in Luxor."
+              "desc": "06:00 Wake-up call. 06:30 Visit Horus Temple in Edfu. 08:15 Sail to Luxor. 08:30 Breakfast on board. 13:30 Lunch on board. 20:00 Whirling Dervish & Belly Dance show. 20:30 Dinner on board. 22:00 Music in the lounge bar. Overnight in Luxor."
             },
             {
               "day": "Day 4",
-              "stop": "Disembarkation",
-              "title": "Disembarkation in Luxor / Final Departure or Extension",
+              "stop": "Luxor",
+              "title": "Saturday · Disembarkation, West Bank & East Bank (Karnak & Luxor)",
               "meals": "Breakfast",
-              "desc": "After enjoying your final breakfast and check-out from the cruise at 08:00 AM, our representative will transfer you by private air-conditioned vehicle to Luxor Airport, railway station, or your selected Add-on Program."
+              "desc": "06:00 Wake-up call. 07:00 Breakfast on board. 08:00 Disembarkation. 08:00 Visit West Bank (Valley of the Kings & Queens, Hatshepsut). 14:30 Visit East Bank (Karnak Temple and Luxor Temple)."
             }
           ]
         },
         {
-          "id": "luxury-nile-cruise-4-nights-prog-4n",
+          "id": "star-goddess-prog-4n-sat",
           "slug": "4-nights-luxor-to-aswan",
           "tabLabel": "4 Nights",
-          "tabSub": "Luxor → Aswan",
-          "title": "5 Days / 4 Nights — Luxor to Aswan Sailing Program",
-          "badge": "Most Popular",
+          "tabSub": "Luxor → Aswan (Each Saturday)",
+          "title": "4 Nights / 5 Days — Luxor to Aswan (Each Saturday)",
+          "badge": "Every Saturday · 4 Nights",
           "duration": "5 Days / 4 Nights",
           "nights": 4,
           "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan",
-          "departureDays": "Every Monday & Saturday",
+          "departureDays": "Each Saturday (In front of Luxor Temple)",
           "heroVideo": "assets/videos/hero-cruise-1.mp4",
           "basePrice": 1050,
           "pricingSeasons": {
@@ -418,144 +408,139 @@
               "single": 2016
             }
           },
-          "summary": "The classic 4-night Upper Egypt voyage from Luxor to Aswan aboard Luxury Nile Cruise (MS Sara / Oberoi Class) with private Egyptologist-led excursions to Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo and Aswan.",
+          "summary": "4 Nights / 5 Days upstream cruise from Luxor to Aswan departing each Saturday aboard Sonesta Star Goddess. Visits Karnak & Luxor Temples, Valley of Kings & Queens, Hatshepsut, Edfu, Kom Ombo, High Dam, Granite Quarries, Philae Temple & Felucca sail around Kitchener's Island & Agha Khan.",
           "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
-            "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "All-suites ship with private balconies overlooking the Nile",
+            "Full board included (Breakfast, Lunch, Dinner & Afternoon Tea)",
+            "In-suite dining available until midnight",
+            "Beautiful Sun Deck & Barbecue Lounge with swimming pool",
+            "Whirling Dervish, Belly Dance, Nubian Folkloric Show & Galabeya Party",
+            "Panorama Lounge Bar, live lounge music & evening Disco",
+            "English-speaking Egyptologist guided excursions (other languages on request)",
+            "Private air-conditioned transfers available to/from Luxor & Aswan docks",
+            "Individually controlled air-conditioning, satellite TV, safety box & minibar",
+            "Spa, fitness gym, private en-suite bathroom & hair dryer"
           ],
           "highlights": [
-            "Egyptologist — Certified guide on board",
-            "Full Board — Breakfast, Lunch & Dinner daily",
-            "Luxor → Aswan — Classic 4-night itinerary",
-            "Free WiFi, Swimming Pool & Cultural Shows"
+            "All-Suites with Private Balconies",
+            "Each Saturday Departure (Luxor → Aswan)",
+            "Felucca around Kitchener's Island & Agha Khan",
+            "Belly Dance, Galabeya Party & Nubian Show"
           ],
           "included": [
-            "Meet & assist on arrival at Luxor Airport / Station with flowers",
-            "Complimentary mineral water on all shore excursions",
-            "Licensed Egyptologist guide in your preferred language",
-            "4 nights accommodation aboard Luxury Nile Cruise (MS Sara / Oberoi Class) on full-board basis",
-            "Private air-conditioned transfers throughout the journey",
-            "All taxes, port fees & service charges",
-            "Entrance tickets to all temples & tombs in the itinerary"
+            "All-suites accommodation aboard Sonesta Star Goddess Cruise Ship",
+            "Full board dining: Breakfast, Lunch, Dinner & Afternoon Tea (plus in-suite dining until midnight)",
+            "Guided excursions led by English-speaking Egyptologist guide (other languages on request for extra charge)",
+            "Evening entertainment: Nubian Folkloric Show, Whirling Dervish & Belly Dance Show, Galabeya Party & Lounge Music",
+            "All taxes & onboard service charges"
           ],
           "excluded": [
-            "Optional tours (Sunrise Hot Air Balloon, Abu Simbel, Nubian Village)",
-            "Beverages & personal laundry",
-            "Gratuities / Tipping"
+            "Optional tours (Abu Simbel, Hot Air Balloon, additional language guides on request)",
+            "Alcoholic / specialty beverages & personal expenses",
+            "Spa & laundry services",
+            "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
+              "id": "triple-suite",
+              "name": "Senator Suite — Triple Sharing",
               "priceDelta": -25,
-              "desc": "Spacious panoramic cabin for 3 guests sharing."
+              "desc": "All-suite cabin with private balcony configured for 3 guests sharing."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen by Couples)",
+              "id": "double-suite",
+              "name": "Senator Suite — Double Occupancy (All-Suites)",
               "priceDelta": 0,
-              "desc": "Panoramic river-view cabin with twin or king bed for 2 guests."
+              "desc": "Signature Star Goddess suite with private balcony & full board dining."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
-              "priceDelta": 683,
-              "desc": "Sole occupancy river-view cabin."
+              "id": "single-suite",
+              "name": "Senator Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite with in-suite dining until midnight."
             },
             {
               "id": "royal-suite",
-              "name": "Royal Presidential Suite",
-              "priceDelta": 480,
-              "desc": "Upper deck corner suite with private terrace & VIP dining."
+              "name": "Royal / Imperial Balcony Suite",
+              "priceDelta": 420,
+              "desc": "Expansive luxury suite aboard the all-suites Sonesta Star Goddess."
             }
           ],
           "routeStops": [
             {
               "stop": "Luxor East",
-              "day": "Day 1"
+              "day": "Day 1 (Sat)"
             },
             {
-              "stop": "Luxor West",
-              "day": "Day 2"
+              "stop": "West Bank → Esna",
+              "day": "Day 2 (Sun)"
             },
             {
               "stop": "Edfu & Kom Ombo",
-              "day": "Day 3"
+              "day": "Day 3 (Mon)"
             },
             {
               "stop": "Aswan",
-              "day": "Day 4"
+              "day": "Day 4 (Tue)"
             },
             {
               "stop": "Disembarkation",
-              "day": "Day 5"
+              "day": "Day 5 (Wed)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
               "stop": "Luxor East",
-              "title": "Arrival at Luxor — Karnak Temple and Luxor Temple",
-              "meals": "Lunch · Dinner",
-              "desc": "Welcome to Luxor! Our representative meets you at Luxor Airport or railway station and transfers you to Luxury Nile Cruise (MS Sara / Oberoi Class) for check-in before lunch. In the afternoon, visit the monumental Temple of Karnak and the majestic Temple of Luxor linked by the Avenue of Sphinxes. Dinner and overnight onboard in Luxor."
+              "title": "Saturday · Embarkation in Luxor & Karnak / Luxor Temples",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "11:00 Embarkation before lunch (in front of Luxor Temple, before Luxor Bridge). 13:00 Lunch on board. 14:30 Visit Karnak Temple & Luxor Temple. 17:30 Afternoon tea. 19:30 Belly Dance Show. 20:00 Dinner on board. 21:30 Enjoy music in the lounge."
             },
             {
               "day": "Day 2",
-              "stop": "Luxor West",
-              "title": "Luxor West Bank Tour (Valley of the Kings, Hatshepsut & Memnon) & Sail to Edfu",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Optional pre-dawn Sunrise Hot Air Balloon ride. After breakfast onboard, cross to the West Bank to visit the Valley of the Kings, the cliffside Temple of Queen Hatshepsut, and the Colossi of Memnon. Return for lunch as we set sail across Esna Lock toward Edfu. Dinner and overnight in Edfu."
+              "stop": "West Bank → Esna",
+              "title": "Sunday · West Bank (Kings & Queens, Hatshepsut) & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:00 Wake-up call & Breakfast on board. 07:00 Visit West Bank (Valley of Kings & Queens, Hatshepsut). 12:30 Sail to Esna. 13:00 Lunch on board. 17:30 Afternoon tea. 19:30 Captain's Welcome Cocktail Party. 20:00 Dinner on board. 21:30 Enjoy music in the lounge."
             },
             {
               "day": "Day 3",
               "stop": "Edfu & Kom Ombo",
-              "title": "Temple of Horus in Edfu & Temple of Kom Ombo",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy breakfast onboard, then visit the remarkably preserved Temple of Horus in Edfu. Sail along the palm-lined Nile to Kom Ombo with lunch on deck, then visit the double Temple of Sobek and Horus and the Crocodile Museum at sunset. Continue sailing to Aswan with an Egyptian Galabeya Party tonight."
+              "title": "Monday · Edfu Temple, Kom Ombo Temple & Galabeya Party",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Edfu. 07:00 Wake-up call. 07:30 Breakfast on board. 08:30 Visit Edfu Temple. 10:30 Sail to Kom Ombo. 13:00 Lunch on board. 17:00 Afternoon tea. 17:30 Visit Kom Ombo Temple. 20:00 Dinner on board. 21:30 Galabeya party."
             },
             {
               "day": "Day 4",
               "stop": "Aswan",
-              "title": "Aswan City Tour — High Dam, Philae Temple & Unfinished Obelisk",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "After breakfast, discover Aswan’s highlights with your Egyptologist: the Aswan High Dam, the granite quarries of the Unfinished Obelisk, and a motorboat ride to the island Temple of Philae dedicated to Isis. Afternoon free for an optional Nubian Village sail. Evening Nubian folkloric show and overnight in Aswan."
+              "title": "Tuesday · High Dam, Granite Quarries, Philae & Felucca around Kitchener's Island",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Aswan. 07:00 Wake-up call. 07:30 Breakfast on board. 08:30 Visit the High Dam, the Granite Quarries and the Temple of Philae. 13:00 Lunch on board. 15:30 Sail on the Nile by Felucca around Kitchener's Island & Agha Khan. 17:30 Afternoon tea. 19:30 Nubian Folkloric Show. 20:00 Dinner on board. 21:30 Enjoy music in the lounge."
             },
             {
               "day": "Day 5",
               "stop": "Disembarkation",
-              "title": "Disembarkation in Aswan (Optional Abu Simbel Excursion)",
+              "title": "Wednesday · Breakfast & Disembarkation in Aswan",
               "meals": "Breakfast",
-              "desc": "Breakfast onboard and check-out at 08:00 AM (with optional early excursion to the Great Temples of Abu Simbel by road or flight), followed by private transfer to Aswan Airport or railway station."
+              "desc": "07:00 Wake-up call & Breakfast on board. 08:00 Disembarkation. *Itineraries may be changed without prior notice due to navigational circumstances, in sequence not in visits."
             }
           ]
         },
         {
-          "id": "luxury-nile-cruise-4-nights-prog-7n",
-          "slug": "7-nights-round-trip-cruise",
-          "tabLabel": "7 Nights",
-          "tabSub": "Round trip",
-          "title": "8 Days / 7 Nights — Complete Round-Trip Nile Cruise Program",
-          "badge": "Extended Round Trip",
+          "id": "star-goddess-prog-7n-aswan",
+          "slug": "7-nights-aswan-roundtrip",
+          "tabLabel": "7 Nights (Aswan)",
+          "tabSub": "Aswan Roundtrip (Each Wednesday)",
+          "title": "7 Nights / 8 Days — Aswan Roundtrip (Each Wednesday)",
+          "badge": "Aswan Roundtrip · Wed",
           "duration": "8 Days / 7 Nights",
           "nights": 7,
-          "route": "Luxor ↔ Edfu ↔ Kom Ombo ↔ Aswan ↔ Abu Simbel",
-          "departureDays": "Every Saturday & Monday",
+          "route": "Aswan → Kom Ombo → Edfu → Luxor → Esna → Edfu → Kom Ombo → Aswan",
+          "departureDays": "Each Wednesday (Aswan Roundtrip)",
           "heroVideo": "assets/videos/hero-cruise-1.mp4",
           "basePrice": 1690,
           "pricingSeasons": {
@@ -572,161 +557,340 @@
               "single": 3211
             }
           },
-          "summary": "An unhurried 8-day / 7-night round-trip voyage aboard Luxury Nile Cruise (MS Sara / Oberoi Class) giving you double the sailing time on the Nile plus dedicated days for West Bank treasures, Aswan islands and Abu Simbel.",
-          "canBeAddonForOthers": true,
+          "summary": "Full 7 Nights / 8 Days Aswan roundtrip aboard Sonesta Star Goddess departing every Wednesday. Combines the complete downstream & upstream Nile route with Felucca sailing, all major temples once, Whirling Dervish & Belly Dance show, Galabeya parties, Disco & Nubian Folkloric Show.",
+          "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
-            "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "All-suites ship with private balconies overlooking the Nile",
+            "Full board included (Breakfast, Lunch, Dinner & Afternoon Tea)",
+            "In-suite dining available until midnight",
+            "Beautiful Sun Deck & Barbecue Lounge with swimming pool",
+            "Whirling Dervish, Belly Dance, Nubian Folkloric Show & Galabeya Party",
+            "Panorama Lounge Bar, live lounge music & evening Disco",
+            "English-speaking Egyptologist guided excursions (other languages on request)",
+            "Private air-conditioned transfers available to/from Luxor & Aswan docks",
+            "Individually controlled air-conditioning, satellite TV, safety box & minibar",
+            "Spa, fitness gym, private en-suite bathroom & hair dryer"
           ],
           "highlights": [
-            "7 Nights Round-Trip — Unhurried pace along the Nile",
-            "Full Board — 21 freshly prepared onboard meals",
-            "Egyptologist — Dedicated private guided tours",
-            "Time for Abu Simbel, Nubian Village & Dendera"
+            "8-Day Roundtrip from Aswan (Each Wednesday)",
+            "All Major Temples + Granite Quarries & Felucca Ride",
+            "Whirling Dervish, Belly Dance, Disco & Nubian Show",
+            "Full Board + In-suite Dining until Midnight"
           ],
           "included": [
-            "Airport meet & assist on arrival and departure",
-            "7 nights full-board accommodation aboard Luxury Nile Cruise (MS Sara / Oberoi Class)",
-            "All guided shore excursions in Luxor, Edfu, Kom Ombo & Aswan",
-            "All temple & tomb entry tickets per itinerary",
-            "Licensed Egyptologist guide & private A/C vehicles",
-            "All service charges and local taxes"
+            "All-suites accommodation aboard Sonesta Star Goddess Cruise Ship",
+            "Full board dining: Breakfast, Lunch, Dinner & Afternoon Tea (plus in-suite dining until midnight)",
+            "Guided excursions led by English-speaking Egyptologist guide (other languages on request for extra charge)",
+            "Evening entertainment: Nubian Folkloric Show, Whirling Dervish & Belly Dance Show, Galabeya Party & Lounge Music",
+            "All taxes & onboard service charges"
           ],
           "excluded": [
-            "Optional excursions (Abu Simbel, Hot Air Balloon, Dendera & Abydos)",
-            "Personal beverages & tipping"
+            "Optional tours (Abu Simbel, Hot Air Balloon, additional language guides on request)",
+            "Alcoholic / specialty beverages & personal expenses",
+            "Spa & laundry services",
+            "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
-              "priceDelta": -45,
-              "desc": "7 nights full-board for 3 guests sharing."
+              "id": "triple-suite",
+              "name": "Senator Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "All-suite cabin with private balcony configured for 3 guests sharing."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen)",
+              "id": "double-suite",
+              "name": "Senator Suite — Double Occupancy (All-Suites)",
               "priceDelta": 0,
-              "desc": "7 nights full-board panoramic cabin for 2 guests."
+              "desc": "Signature Star Goddess suite with private balcony & full board dining."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
-              "priceDelta": 1099,
-              "desc": "7 nights sole-use panoramic cabin."
+              "id": "single-suite",
+              "name": "Senator Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite with in-suite dining until midnight."
             },
             {
               "id": "royal-suite",
-              "name": "Royal Nile Suite",
-              "priceDelta": 780,
-              "desc": "7 nights luxury suite with private deck lounge & VIP perks."
+              "name": "Royal / Imperial Balcony Suite",
+              "priceDelta": 420,
+              "desc": "Expansive luxury suite aboard the all-suites Sonesta Star Goddess."
             }
           ],
           "routeStops": [
             {
-              "stop": "Embarkation",
-              "day": "Day 1"
-            },
-            {
-              "stop": "West Bank",
-              "day": "Day 2"
-            },
-            {
-              "stop": "Edfu",
-              "day": "Day 3"
-            },
-            {
               "stop": "Aswan",
-              "day": "Day 4"
+              "day": "Day 1 (Wed)"
             },
             {
-              "stop": "Abu Simbel",
-              "day": "Day 5"
+              "stop": "Kom Ombo → Edfu",
+              "day": "Day 2 (Thu)"
             },
             {
-              "stop": "Kom Ombo",
-              "day": "Day 6"
+              "stop": "Edfu → Luxor",
+              "day": "Day 3 (Fri)"
             },
             {
-              "stop": "East Bank",
-              "day": "Day 7"
+              "stop": "Luxor East",
+              "day": "Day 4 (Sat)"
+            },
+            {
+              "stop": "West Bank → Esna",
+              "day": "Day 5 (Sun)"
+            },
+            {
+              "stop": "Edfu → Kom Ombo",
+              "day": "Day 6 (Mon)"
+            },
+            {
+              "stop": "Aswan & Philae",
+              "day": "Day 7 (Tue)"
             },
             {
               "stop": "Disembarkation",
-              "day": "Day 8"
+              "day": "Day 8 (Wed)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
-              "stop": "Embarkation",
-              "title": "Embarkation at Nile Cruise",
+              "stop": "Aswan",
+              "title": "Wednesday · Aswan Embarkation, Felucca Ride & Nubian Show",
               "meals": "Lunch · Dinner",
-              "desc": "Our representative meets and assists you at the airport or train station, then transfers you to Luxury Nile Cruise (MS Sara / Oberoi Class) for check-in before lunch. Enjoy a welcome cocktail, dinner and overnight onboard."
+              "desc": "13:00 Lunch on board. 15:30 Felucca Ride. 19:30 Captain's Welcome Cocktail. 20:00 Dinner on board. 21:30 Nubian Folkloric Show."
             },
             {
               "day": "Day 2",
-              "stop": "West Bank",
-              "title": "Tour of the West Bank (Valley of the Kings, Hatshepsut & Memnon)",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Breakfast on board, then enjoy a guided tour to the West Bank of Luxor to visit the Valley of the Kings, the Temple of Queen Hatshepsut, and the Colossi of Memnon. Lunch before sailing across Esna Lock to Edfu."
+              "stop": "Kom Ombo → Edfu",
+              "title": "Thursday · Scenic Sail via Kom Ombo to Edfu & Galabeya Party",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Wake-up call & Breakfast on board. 13:00 Lunch on board. 13:30 Sail to Kom Ombo. 17:00 Afternoon tea. 19:00 Sail to Edfu. 20:00 Dinner on board. 21:30 Galabeya Party."
             },
             {
               "day": "Day 3",
-              "stop": "Edfu",
-              "title": "Temple of Horus in Edfu & Sail to Aswan",
+              "stop": "Edfu → Luxor",
+              "title": "Friday · Horus Temple in Edfu, Sail to Luxor & Whirling Dervish Show",
               "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Visit the wonderfully preserved Temple of Horus in Edfu after breakfast, then enjoy a full scenic day of sailing south to Aswan with afternoon tea on the sun deck and evening Galabeya party."
+              "desc": "06:00 Wake-up call. 06:30 Visit Horus Temple in Edfu. 08:15 Sail to Luxor. 08:30 Breakfast on board. 13:30 Lunch on board. 20:00 Whirling Dervish & Belly Dance Show. 20:30 Dinner on board. 22:00 Enjoy music in the lounge."
             },
             {
               "day": "Day 4",
-              "stop": "Aswan",
-              "title": "Aswan Visits (High Dam, Unfinished Obelisk & Philae Temple)",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Guided morning visit to the Aswan High Dam, the Unfinished Obelisk, and the island Temple of Philae by motorboat. Afternoon optional felucca sail to the Nubian Village."
+              "stop": "Luxor East",
+              "title": "Saturday · Free Morning & Karnak / Luxor Temples",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "08:00 Breakfast on board & Free Morning. 13:00 Lunch on board. 14:30 Visit Karnak Temple & Luxor Temple. 17:30 Afternoon tea. 20:00 Dinner on board. 21:30 Disco."
             },
             {
               "day": "Day 5",
-              "stop": "Abu Simbel",
-              "title": "Free Leisure Day in Aswan / Optional Tour of Abu Simbel Temples",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy free time in Aswan or join the excursion to the magnificent rock-cut Temples of Ramesses II and Queen Nefertari at Abu Simbel. Evening Nubian folkloric show onboard in Aswan."
+              "stop": "West Bank → Esna",
+              "title": "Sunday · West Bank (Kings & Queens, Hatshepsut) & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "07:30 Breakfast on board. 08:00 Visit West Bank (Valley of the Kings & Queens, Hatshepsut). 11:30 Sail to Esna. 13:00 Lunch on board. 17:30 Afternoon Tea. 19:30 Captain's Welcome Cocktail Party. 20:00 Dinner on board. 22:00 Disco."
             },
             {
               "day": "Day 6",
-              "stop": "Kom Ombo",
-              "title": "Sail to Kom Ombo Temple & Return Toward Luxor",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Sail to Kom Ombo during breakfast and visit the double Temple of Sobek and Horus with its Crocodile Museum. Continue sailing north to Edfu and Esna with afternoon tea on deck."
+              "stop": "Edfu → Kom Ombo",
+              "title": "Monday · Sail to Edfu & Visit Sobek & Haeroris Temple in Kom Ombo",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Edfu. 07:30 Wake-up call & Breakfast on board. 10:30 Sail to Kom Ombo. 13:00 Lunch on board. 17:00 Afternoon Tea. 17:30 Visit the Temple shared by two gods Sobek and Haeroris in Kom Ombo. 20:00 Dinner on board. 21:30 Galabeya Party."
             },
             {
               "day": "Day 7",
-              "stop": "East Bank",
-              "title": "East Bank Tour — Karnak Temples & Luxor Temple",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Arrive in Luxor and enjoy a guided tour of the monumental Karnak Temple complex and Luxor Temple on the East Bank. Farewell gala dinner and overnight onboard in Luxor."
+              "stop": "Aswan",
+              "title": "Tuesday · High Dam, Granite Quarries, Philae Temple & Nubian Show",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "04:00 Sail to Aswan. 07:30 Wake-up call & Breakfast on board. 08:30 Visit the High Dam, the Granite Quarries and the Temple of Philae. 13:00 Lunch on board. 17:30 Afternoon Tea. 19:30 Nubian Folkloric Show. 21:30 Dinner on board."
             },
             {
               "day": "Day 8",
               "stop": "Disembarkation",
-              "title": "Disembarkation & Departure Transfer",
+              "title": "Wednesday · Breakfast & Disembarkation in Aswan",
               "meals": "Breakfast",
-              "desc": "Breakfast onboard, check-out at 08:00 AM and private transfer to the airport, train station, or your chosen extension program."
+              "desc": "07:00 Breakfast on board. 08:00 Disembarkation. (We organize site visits once.)"
+            }
+          ]
+        },
+        {
+          "id": "star-goddess-prog-7n-luxor",
+          "slug": "7-nights-luxor-roundtrip",
+          "tabLabel": "7 Nights (Luxor)",
+          "tabSub": "Luxor Roundtrip (Each Saturday)",
+          "title": "7 Nights / 8 Days — Luxor Roundtrip (Each Saturday)",
+          "badge": "Luxor Roundtrip · Sat",
+          "duration": "8 Days / 7 Nights",
+          "nights": 7,
+          "route": "Luxor → Esna → Kom Ombo → Aswan → Edfu → Luxor",
+          "departureDays": "Each Saturday (Luxor Roundtrip)",
+          "heroVideo": "assets/videos/hero-cruise-1.mp4",
+          "basePrice": 1690,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 1606,
+              "double": 1690,
+              "single": 2789
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 1943,
+              "double": 1994,
+              "single": 3211
+            }
+          },
+          "summary": "Full 7 Nights / 8 Days Luxor roundtrip aboard Sonesta Star Goddess departing every Saturday. Includes Karnak & Luxor, Kom Ombo, High Dam, Granite Quarries, Philae, Felucca around Agha Khan mausoleum, mid-week Aswan stay, Edfu Horus Temple & full onboard entertainment.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "All-suites ship with private balconies overlooking the Nile",
+            "Full board included (Breakfast, Lunch, Dinner & Afternoon Tea)",
+            "In-suite dining available until midnight",
+            "Beautiful Sun Deck & Barbecue Lounge with swimming pool",
+            "Whirling Dervish, Belly Dance, Nubian Folkloric Show & Galabeya Party",
+            "Panorama Lounge Bar, live lounge music & evening Disco",
+            "English-speaking Egyptologist guided excursions (other languages on request)",
+            "Private air-conditioned transfers available to/from Luxor & Aswan docks",
+            "Individually controlled air-conditioning, satellite TV, safety box & minibar",
+            "Spa, fitness gym, private en-suite bathroom & hair dryer"
+          ],
+          "highlights": [
+            "8-Day Roundtrip from Luxor (Each Saturday)",
+            "Felucca around Agha Khan Mausoleum",
+            "Mid-Voyage Aswan Harbour Stay & Shows",
+            "Full Board + In-suite Dining until Midnight"
+          ],
+          "included": [
+            "All-suites accommodation aboard Sonesta Star Goddess Cruise Ship",
+            "Full board dining: Breakfast, Lunch, Dinner & Afternoon Tea (plus in-suite dining until midnight)",
+            "Guided excursions led by English-speaking Egyptologist guide (other languages on request for extra charge)",
+            "Evening entertainment: Nubian Folkloric Show, Whirling Dervish & Belly Dance Show, Galabeya Party & Lounge Music",
+            "All taxes & onboard service charges"
+          ],
+          "excluded": [
+            "Optional tours (Abu Simbel, Hot Air Balloon, additional language guides on request)",
+            "Alcoholic / specialty beverages & personal expenses",
+            "Spa & laundry services",
+            "Tipping for crew and guide"
+          ],
+          "cabins": [
+            {
+              "id": "triple-suite",
+              "name": "Senator Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "All-suite cabin with private balcony configured for 3 guests sharing."
+            },
+            {
+              "id": "double-suite",
+              "name": "Senator Suite — Double Occupancy (All-Suites)",
+              "priceDelta": 0,
+              "desc": "Signature Star Goddess suite with private balcony & full board dining."
+            },
+            {
+              "id": "single-suite",
+              "name": "Senator Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite with in-suite dining until midnight."
+            },
+            {
+              "id": "royal-suite",
+              "name": "Royal / Imperial Balcony Suite",
+              "priceDelta": 420,
+              "desc": "Expansive luxury suite aboard the all-suites Sonesta Star Goddess."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor East",
+              "day": "Day 1 (Sat)"
+            },
+            {
+              "stop": "Esna",
+              "day": "Day 2 (Sun)"
+            },
+            {
+              "stop": "Edfu → Kom Ombo",
+              "day": "Day 3 (Mon)"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4 (Tue)"
+            },
+            {
+              "stop": "Aswan Felucca",
+              "day": "Day 5 (Wed)"
+            },
+            {
+              "stop": "Aswan → Edfu",
+              "day": "Day 6 (Thu)"
+            },
+            {
+              "stop": "Edfu → Luxor",
+              "day": "Day 7 (Fri)"
+            },
+            {
+              "stop": "Disembarkation",
+              "day": "Day 8 (Sat)"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor East",
+              "title": "Saturday · Embarkation in Luxor, Karnak & Luxor Temples & Disco",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "Embarkation before lunch. 13:00 Lunch on board. 14:30 Visit Karnak Temple & Luxor Temple. 17:30 Afternoon Tea. 20:00 Dinner on board. 22:00 Disco."
+            },
+            {
+              "day": "Day 2",
+              "stop": "Esna",
+              "title": "Sunday · Free Morning in Luxor, Sail to Esna & Welcome Cocktail",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "08:00 Breakfast on board & Free Morning. 12:30 Sail to Esna. 13:00 Lunch on board. 17:30 Afternoon Tea. 19:30 Captain's Welcome Cocktail Party. 20:00 Dinner on board. 22:00 Disco."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu → Kom Ombo",
+              "title": "Monday · Sail to Edfu, Kom Ombo Temple & Galabeya Party",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Edfu & Free Wake-Up Time. 08:00 Breakfast on board & Free Morning. 10:00 Sail to Kom Ombo. 13:00 Lunch on board. 17:00 Afternoon Tea. 17:30 Visit the Temple shared by two gods Sobek and Haeroris in Kom Ombo. 20:00 Dinner on board. 21:30 Galabeya Party."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "Tuesday · High Dam, Granite Quarries, Philae & Felucca around Agha Khan",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Aswan. 07:30 Wake-up call & Breakfast on board. 08:30 Visit the High Dam, the Granite Quarries and the Temple of Philae. 13:00 Lunch on board. 15:00 Sail on the Nile by Felucca around Agha Khan mausoleum. 17:30 Afternoon Tea. 19:30 Nubian Folkloric Show. 20:00 Dinner on board."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Aswan",
+              "title": "Wednesday · Aswan Cruise Cycle Day, Felucca Ride & Nubian Show",
+              "meals": "Lunch · Dinner",
+              "desc": "11:00 New embarkation welcome in Aswan. 13:00 Lunch on board. 15:00 Felucca Ride. 19:30 Captain's Welcome Cocktail. 20:00 Dinner on board. 21:30 Nubian Folkloric Show."
+            },
+            {
+              "day": "Day 6",
+              "stop": "Aswan → Edfu",
+              "title": "Thursday · High Dam, Philae, Kom Ombo & Sail to Edfu",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Wake-up call & Breakfast on board. 07:30 Visit the High Dam, the Granite Quarries and the Temple of Philae. 13:00 Lunch on board. 13:30 Sail to Kom Ombo. 17:00 Afternoon Tea. 17:30 Visit the Temple shared by two gods Sobek and Haeroris in Kom Ombo. 19:00 Sail to Edfu. 20:00 Dinner on board. 21:30 Galabeya Party."
+            },
+            {
+              "day": "Day 7",
+              "stop": "Edfu → Luxor",
+              "title": "Friday · Horus Temple in Edfu, Sail to Luxor & Whirling Dervish",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Wake-up call. 06:30 Visit Horus Temple in Edfu. 08:15 Sail to Luxor. 08:30 Breakfast on board. 13:00 Lunch on board. 20:00 Whirling Dervish & Belly Dance show. 20:00 Dinner on board. 22:00 Enjoy music in the lounge."
+            },
+            {
+              "day": "Day 8",
+              "stop": "Disembarkation",
+              "title": "Saturday · Breakfast & Disembarkation in Luxor",
+              "meals": "Breakfast",
+              "desc": "06:00 Wake-up call. 07:00 Breakfast on board. 08:00 Disembarkation."
             }
           ]
         }
@@ -2287,45 +2451,43 @@
     {
       "id": "cruise-5",
       "slug": "sonesta-saint-george-ultra-5-luxury-cruise",
-      "title": "Sonesta Saint George Ultra 5***** Luxury Cruise",
+      "title": "Sonesta St. George 1 — 5***** Ultra Luxury Cruise",
       "tier": "Luxury",
       "route": "Aswan → Luxor",
       "nights": 7,
       "image": "assets/nile-sailing.webp",
       "heroVideo": "assets/videos/hero-cruise-2.mp4",
-      "tag": "A longer escape",
+      "tag": "57 Suites · Ultra Luxury",
       "kind": "cruise",
-      "sub": "Noted as one of the most elegant ships on the Nile, the St. George offers a full-service spa and fitness center, restaurant, bars, nightly entertainment and guided excursions.Cabins: 57 Suites",
+      "sub": "Noted as one of the most elegant ships on the Nile, the St. George offers a full-service spa and fitness center, restaurant, bars, nightly entertainment and guided excursions. Cabins: 57 Suites.",
       "facilities": [
-        "Large panoramic / ultra-violet river-view windows",
+        "57 luxury river-view Suites with panoramic windows",
+        "Full-service Spa, massage suites, sauna & steam",
+        "Well-equipped onboard Fitness Center / Gym",
+        "Fine Dining Main Restaurant with A la carte & oriental buffets",
+        "Panoramic lounge, piano bar & expansive sundeck bar",
+        "Swimming pool & sun deck loungers overlooking the Nile",
+        "Nightly onboard entertainment (Nubian Show, Galabia Party, Belly Dancer, Karaoke & Cooking Class)",
+        "Ship tour with the Captain & Captain's Welcome Cocktail",
+        "Guided shore excursions with licensed Egyptologist tour guide",
         "Private en-suite bath with bathtub, shower & hair dryer",
-        "All cabins air-conditioned with individual climate controls",
-        "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-        "Full-board fine dining restaurant (Egyptian & international cuisine)",
-        "Certified English & multilingual Egyptologist tour guide onboard",
-        "Complimentary high-speed Wi-Fi & internet access in public areas",
-        "Panoramic lounge bar, reading library & evening dance floor",
-        "Spa, massage treatment suite & fitness gym room",
-        "Mini-bar, personal electronic safe box & 24-hour room service",
-        "Colored LCD TV with satellite, movie & music channels",
-        "Doctor on call 24/7 & express onboard laundry service",
-        "Non-smoking cabins & UV-treated water filtration system",
-        "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+        "Individually controlled air conditioning, satellite LCD TV, minibar & safety box",
+        "24-hour reception, laundry service & doctor on call"
       ],
       "enabled": true,
       "showOnHome": false,
       "programs": [
         {
-          "id": "luxury-nile-cruise-7-nights-prog-3n",
+          "id": "st-george-prog-3n-fri",
           "slug": "3-nights-aswan-to-luxor",
           "tabLabel": "3 Nights",
-          "tabSub": "Aswan → Luxor",
-          "title": "4 Days / 3 Nights — Aswan to Luxor Sailing Program",
-          "badge": "Classic 3-Night Route",
+          "tabSub": "Aswan → Luxor (Each Friday)",
+          "title": "3 Nights / 4 Days — Aswan to Luxor (Each Friday)",
+          "badge": "Every Friday · 3 Nights",
           "duration": "4 Days / 3 Nights",
           "nights": 3,
-          "route": "Aswan → Kom Ombo → Edfu → Luxor",
-          "departureDays": "Every Friday & Monday",
+          "route": "Aswan → Kom Ombo → Edfu → Esna → Luxor",
+          "departureDays": "Each Friday",
           "heroVideo": "assets/videos/hero-cruise-2.mp4",
           "basePrice": 890,
           "pricingSeasons": {
@@ -2342,134 +2504,130 @@
               "single": 1736
             }
           },
-          "summary": "Sail downstream from Aswan to Luxor aboard Grand Sanctuary Luxury Cruise on full-board basis with a licensed Egyptologist guide, visiting Philae Temple, High Dam, Unfinished Obelisk, Kom Ombo, Edfu, Valley of the Kings, Hatshepsut & Karnak.",
+          "summary": "3 Nights / 4 Days sailing from Aswan to Luxor departing each Friday aboard Sonesta St. George 1 (57 Suites). Features guided visits to the High Dam, Philae Temple by motorboat, Kom Ombo, Edfu, Luxor West Bank (including Habu Temple & Hatshepsut) and East Bank (Karnak & Luxor).",
           "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
+            "57 luxury river-view Suites with panoramic windows",
+            "Full-service Spa, massage suites, sauna & steam",
+            "Well-equipped onboard Fitness Center / Gym",
+            "Fine Dining Main Restaurant with A la carte & oriental buffets",
+            "Panoramic lounge, piano bar & expansive sundeck bar",
+            "Swimming pool & sun deck loungers overlooking the Nile",
+            "Nightly onboard entertainment (Nubian Show, Galabia Party, Belly Dancer, Karaoke & Cooking Class)",
+            "Ship tour with the Captain & Captain's Welcome Cocktail",
+            "Guided shore excursions with licensed Egyptologist tour guide",
             "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "Individually controlled air conditioning, satellite LCD TV, minibar & safety box",
+            "24-hour reception, laundry service & doctor on call"
           ],
           "highlights": [
-            "Egyptologist — Licensed guide on board",
-            "Full Board — All gourmet meals included",
-            "Aswan → Luxor — Scenic 3-night sailing",
-            "Free WiFi & Panoramic Sun Deck Pool"
+            "57 Suites — Ultra-luxury cabins",
+            "Full-service Spa & Fitness Center",
+            "Each Friday Departure (Aswan → Luxor)",
+            "Cooking Class, Nubian Show & Galabia Party"
           ],
           "included": [
-            "Meet & assist on arrival at Aswan Airport / Station with flowers",
-            "Complimentary mineral water during all shore tours",
-            "Egyptologist English / Multilingual-speaking guide",
-            "3 nights accommodation aboard Grand Sanctuary Luxury Cruise on full-board basis",
-            "Private air-conditioned transfers for all excursions",
-            "All taxes & service charges",
-            "Entrance fees for all sites mentioned in the programme"
+            "3 nights accommodation aboard Sonesta St. George I (57 Suites) on full-board basis",
+            "Afternoon tea on the sundeck & nightly onboard shows (Nubian Show, Galabia Party, Belly Dancer)",
+            "Guided shore excursions per itinerary with licensed Egyptologist tour guide",
+            "Private air-conditioned transfers for all scheduled temple visits",
+            "Entrance fees for all scheduled sites & all service charges and taxes"
           ],
           "excluded": [
-            "Any optional sightseeing tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
-            "Extra meals & alcoholic / specialty beverages",
-            "Personal expenses & spa treatments",
+            "Optional tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
+            "Beverages & items of personal nature",
+            "Spa, massage treatments & laundry charges",
             "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
-              "priceDelta": -20,
-              "desc": "Comfortable panoramic river-view cabin configured for 3 guests sharing."
+              "id": "triple-suite",
+              "name": "Deluxe Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "Elegant river-view suite accommodating 3 guests sharing on full-board basis."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen by Couples)",
+              "id": "double-suite",
+              "name": "Deluxe Suite — Double Occupancy (57 Suites)",
               "priceDelta": 0,
-              "desc": "Standard panoramic window cabin on main/upper deck for 2 guests sharing."
+              "desc": "Signature St. George panoramic suite for 2 guests with spa & lounge access."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
+              "id": "single-suite",
+              "name": "Deluxe Suite — Single Private Use",
               "priceDelta": 579,
-              "desc": "Private sole-occupancy river-view cabin."
+              "desc": "Private sole-occupancy suite aboard Sonesta St. George I."
             },
             {
-              "id": "royal-suite",
-              "name": "Royal Panoramic Suite",
-              "priceDelta": 420,
-              "desc": "Expansive suite with private balcony, living lounge & VIP amenities."
+              "id": "presidential-royal-suite",
+              "name": "Presidential / Royal Suite",
+              "priceDelta": 450,
+              "desc": "Top-tier ultra-luxury suite with expansive living area and VIP amenities."
             }
           ],
           "routeStops": [
             {
               "stop": "Aswan",
-              "day": "Day 1"
+              "day": "Day 1 (Fri)"
             },
             {
               "stop": "Kom Ombo & Edfu",
-              "day": "Day 2"
+              "day": "Day 2 (Sat)"
             },
             {
-              "stop": "Luxor",
-              "day": "Day 3"
+              "stop": "Luxor West Bank",
+              "day": "Day 3 (Sun)"
             },
             {
-              "stop": "Disembarkation",
-              "day": "Day 4"
+              "stop": "Luxor East Bank",
+              "day": "Day 4 (Mon)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
               "stop": "Aswan",
-              "title": "Arrival at Aswan — Aswan City Tour (High Dam, Philae & Obelisk)",
-              "meals": "Lunch · Dinner",
-              "desc": "Welcome to Aswan! When you arrive at the airport or train station in Aswan, our representative will meet you and transfer you to Grand Sanctuary Luxury Cruise. Start your guided visits in Aswan with the Aswan High Dam, followed by a motorboat ride to the island Temple of Philae (Temple of Isis), and the Unfinished Obelisk of Queen Hatshepsut. Embark the cruise to enjoy lunch, afternoon tea, dinner and overnight on board in Aswan."
+              "title": "Friday · Embarkation in Aswan — High Dam & Philae Temple",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "12:00 Embarkation before lunch. 12:30 Lunch on board. 13:30 Visit the High Dam, Philae Temple and sail on the Nile by motorboat. 16:00 Afternoon tea on sundeck. 19:00 Captain's welcome cocktail. 19:30 Nubian Show. 20:00 A la carte dinner on board. Overnight in Aswan."
             },
             {
               "day": "Day 2",
               "stop": "Kom Ombo & Edfu",
-              "title": "Nile Cruise Sailing — Kom Ombo Temple, Edfu Temple & Esna Lock",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy breakfast on board while sailing north to Kom Ombo, where you will visit the unique symmetrical double Temple of Kom Ombo dedicated to Sobek the Crocodile God and Horus the Falcon, plus the Crocodile Museum. Sail onward to Edfu to visit the best-preserved Temple of Horus, then continue sailing across Esna Lock toward Luxor with dinner and overnight onboard."
+              "title": "Saturday · Kom Ombo Temple, Edfu Temple & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Dinner",
+              "desc": "06:00 Sail to Kom Ombo. 07:30 Breakfast on board. 09:00 Visit the Kom Ombo Temple featuring the two Gods Sobek & Haeroris. 10:30 Sail to Edfu. 11:00 Ship tour with the captain. 13:00 Lunch on board. 14:30 Visit Edfu Temple. 16:30 Sail to Esna / Afternoon tea. 18:00 Cooking class. 19:30 Sundeck oriental dinner. 21:00 Galabia party. Overnight in Esna."
             },
             {
               "day": "Day 3",
-              "stop": "Luxor",
-              "title": "West Bank & East Bank of Luxor (Valley of the Kings, Hatshepsut & Karnak)",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "After breakfast on board, cross to the West Bank of Luxor to explore the royal tombs of the Valley of the Kings, the terraced Temple of Queen Hatshepsut at Deir el-Bahari, and the Colossi of Memnon. After lunch onboard, visit the monumental Karnak Temple and Luxor Temple on the East Bank. Dinner and overnight in Luxor."
+              "stop": "Luxor West Bank",
+              "title": "Sunday · Luxor West Bank (Valley of Kings, Habu, Hatshepsut & Memnon)",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Early morning sail to Luxor. 06:30 Breakfast on board. 07:30 Visit the West Bank: Valley of Kings, Habu Temple, Temple of Queen Hatshepsut at El-Deir El Bahari, and The Colossi Memnon. 13:00 Lunch on board. 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
             },
             {
               "day": "Day 4",
-              "stop": "Disembarkation",
-              "title": "Disembarkation in Luxor / Final Departure or Extension",
+              "stop": "Luxor East Bank",
+              "title": "Monday · Disembarkation & East Bank (Karnak & Luxor Temples)",
               "meals": "Breakfast",
-              "desc": "After enjoying your final breakfast and check-out from the cruise at 08:00 AM, our representative will transfer you by private air-conditioned vehicle to Luxor Airport, railway station, or your selected Add-on Program."
+              "desc": "06:30 Breakfast on board. 08:00 Disembarkation. 08:30 – 12:00 Visit the East Bank (Karnak & Luxor Temples). *Slight changes might occur due to circumstances beyond our control."
             }
           ]
         },
         {
-          "id": "luxury-nile-cruise-7-nights-prog-4n",
+          "id": "st-george-prog-4n-mon",
           "slug": "4-nights-luxor-to-aswan",
           "tabLabel": "4 Nights",
-          "tabSub": "Luxor → Aswan",
-          "title": "5 Days / 4 Nights — Luxor to Aswan Sailing Program",
-          "badge": "Most Popular",
+          "tabSub": "Luxor → Aswan (Each Monday)",
+          "title": "4 Nights / 5 Days — Luxor to Aswan (Each Monday)",
+          "badge": "Every Monday · 4 Nights",
           "duration": "5 Days / 4 Nights",
           "nights": 4,
           "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan",
-          "departureDays": "Every Monday & Saturday",
+          "departureDays": "Each Monday",
           "heroVideo": "assets/videos/hero-cruise-2.mp4",
           "basePrice": 1050,
           "pricingSeasons": {
@@ -2486,144 +2644,141 @@
               "single": 2016
             }
           },
-          "summary": "The classic 4-night Upper Egypt voyage from Luxor to Aswan aboard Grand Sanctuary Luxury Cruise with private Egyptologist-led excursions to Karnak, Luxor Temple, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo and Aswan.",
+          "summary": "4 Nights / 5 Days upstream sailing from Luxor to Aswan departing each Monday aboard Sonesta St. George 1. Includes Karnak & Luxor Temples, Valley of Kings, Habu & Hatshepsut, Horus Temple in Edfu, Kom Ombo, High Dam, Philae Temple, and botanical garden by motorboat.",
           "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
+            "57 luxury river-view Suites with panoramic windows",
+            "Full-service Spa, massage suites, sauna & steam",
+            "Well-equipped onboard Fitness Center / Gym",
+            "Fine Dining Main Restaurant with A la carte & oriental buffets",
+            "Panoramic lounge, piano bar & expansive sundeck bar",
+            "Swimming pool & sun deck loungers overlooking the Nile",
+            "Nightly onboard entertainment (Nubian Show, Galabia Party, Belly Dancer, Karaoke & Cooking Class)",
+            "Ship tour with the Captain & Captain's Welcome Cocktail",
+            "Guided shore excursions with licensed Egyptologist tour guide",
             "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "Individually controlled air conditioning, satellite LCD TV, minibar & safety box",
+            "24-hour reception, laundry service & doctor on call"
           ],
           "highlights": [
-            "Egyptologist — Certified guide on board",
-            "Full Board — Breakfast, Lunch & Dinner daily",
-            "Luxor → Aswan — Classic 4-night itinerary",
-            "Free WiFi, Swimming Pool & Cultural Shows"
+            "57 Suites — Full-service Spa & Gym",
+            "Each Monday Departure (Luxor → Aswan)",
+            "Karaoke Night, Cooking Class & Belly Dancer",
+            "Botanical Garden Motorboat Excursion"
           ],
           "included": [
-            "Meet & assist on arrival at Luxor Airport / Station with flowers",
-            "Complimentary mineral water on all shore excursions",
-            "Licensed Egyptologist guide in your preferred language",
-            "4 nights accommodation aboard Grand Sanctuary Luxury Cruise on full-board basis",
-            "Private air-conditioned transfers throughout the journey",
-            "All taxes, port fees & service charges",
-            "Entrance tickets to all temples & tombs in the itinerary"
+            "4 nights accommodation aboard Sonesta St. George I (57 Suites) on full-board basis",
+            "Afternoon tea on the sundeck & nightly onboard shows (Nubian Show, Galabia Party, Belly Dancer)",
+            "Guided shore excursions per itinerary with licensed Egyptologist tour guide",
+            "Private air-conditioned transfers for all scheduled temple visits",
+            "Entrance fees for all scheduled sites & all service charges and taxes"
           ],
           "excluded": [
-            "Optional tours (Sunrise Hot Air Balloon, Abu Simbel, Nubian Village)",
-            "Beverages & personal laundry",
-            "Gratuities / Tipping"
+            "Optional tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
+            "Beverages & items of personal nature",
+            "Spa, massage treatments & laundry charges",
+            "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
+              "id": "triple-suite",
+              "name": "Deluxe Suite — Triple Sharing",
               "priceDelta": -25,
-              "desc": "Spacious panoramic cabin for 3 guests sharing."
+              "desc": "Elegant river-view suite accommodating 3 guests sharing on full-board basis."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen by Couples)",
+              "id": "double-suite",
+              "name": "Deluxe Suite — Double Occupancy (57 Suites)",
               "priceDelta": 0,
-              "desc": "Panoramic river-view cabin with twin or king bed for 2 guests."
+              "desc": "Signature St. George panoramic suite for 2 guests with spa & lounge access."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
-              "priceDelta": 683,
-              "desc": "Sole occupancy river-view cabin."
+              "id": "single-suite",
+              "name": "Deluxe Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite aboard Sonesta St. George I."
             },
             {
-              "id": "royal-suite",
-              "name": "Royal Presidential Suite",
-              "priceDelta": 480,
-              "desc": "Upper deck corner suite with private terrace & VIP dining."
+              "id": "presidential-royal-suite",
+              "name": "Presidential / Royal Suite",
+              "priceDelta": 450,
+              "desc": "Top-tier ultra-luxury suite with expansive living area and VIP amenities."
             }
           ],
           "routeStops": [
             {
-              "stop": "Luxor East",
-              "day": "Day 1"
+              "stop": "Luxor East Bank",
+              "day": "Day 1 (Mon)"
             },
             {
-              "stop": "Luxor West",
-              "day": "Day 2"
+              "stop": "West Bank & Esna",
+              "day": "Day 2 (Tue)"
             },
             {
               "stop": "Edfu & Kom Ombo",
-              "day": "Day 3"
+              "day": "Day 3 (Wed)"
             },
             {
-              "stop": "Aswan",
-              "day": "Day 4"
+              "stop": "Aswan & Philae",
+              "day": "Day 4 (Thu)"
             },
             {
               "stop": "Disembarkation",
-              "day": "Day 5"
+              "day": "Day 5 (Fri)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
-              "stop": "Luxor East",
-              "title": "Arrival at Luxor — Karnak Temple and Luxor Temple",
-              "meals": "Lunch · Dinner",
-              "desc": "Welcome to Luxor! Our representative meets you at Luxor Airport or railway station and transfers you to Grand Sanctuary Luxury Cruise for check-in before lunch. In the afternoon, visit the monumental Temple of Karnak and the majestic Temple of Luxor linked by the Avenue of Sphinxes. Dinner and overnight onboard in Luxor."
+              "stop": "Luxor East Bank",
+              "title": "Monday · Embarkation in Luxor — East Bank (Karnak & Luxor Temples)",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "12:00 Embarkation before lunch. 13:00 Lunch on board. 14:30 Visit East Bank (Karnak & Luxor Temples). 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
             },
             {
               "day": "Day 2",
-              "stop": "Luxor West",
-              "title": "Luxor West Bank Tour (Valley of the Kings, Hatshepsut & Memnon) & Sail to Edfu",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Optional pre-dawn Sunrise Hot Air Balloon ride. After breakfast onboard, cross to the West Bank to visit the Valley of the Kings, the cliffside Temple of Queen Hatshepsut, and the Colossi of Memnon. Return for lunch as we set sail across Esna Lock toward Edfu. Dinner and overnight in Edfu."
+              "stop": "West Bank & Esna",
+              "title": "Tuesday · Luxor West Bank (Kings, Habu, Hatshepsut, Memnon) & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Breakfast on board. 07:30 Visit the West Bank: Valley of Kings, Habu Temple, Temple of Queen Hatshepsut at El-Deir El Bahari, and The Colossi Memnon. 13:00 Sail to Esna & Lunch on board. 16:00 Afternoon tea on Sundeck. 19:30 Captain's welcome cocktail. 20:00 A la carte dinner on board. 21:30 Karaoke Night. Overnight in Esna."
             },
             {
               "day": "Day 3",
               "stop": "Edfu & Kom Ombo",
-              "title": "Temple of Horus in Edfu & Temple of Kom Ombo",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy breakfast onboard, then visit the remarkably preserved Temple of Horus in Edfu. Sail along the palm-lined Nile to Kom Ombo with lunch on deck, then visit the double Temple of Sobek and Horus and the Crocodile Museum at sunset. Continue sailing to Aswan with an Egyptian Galabeya Party tonight."
+              "title": "Wednesday · Horus Temple in Edfu & Kom Ombo Temple",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Dinner Buffet",
+              "desc": "05:00 Sail to Edfu. 08:00 Breakfast on board. 10:00 Visit Horus Temple in Edfu. 12:30 Sail to Kom Ombo. 13:00 Lunch on board. 15:00 Ship tour with the captain. 16:30 Afternoon tea. 18:00 Cooking Class. 18:30 Visit the Kom Ombo Temple featuring the 2 Gods Sobek & Haeroris. 20:00 Oriental band & Oriental dinner buffet on sundeck. 21:30 Galabia party. Overnight in Kom Ombo."
             },
             {
               "day": "Day 4",
               "stop": "Aswan",
-              "title": "Aswan City Tour — High Dam, Philae Temple & Unfinished Obelisk",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "After breakfast, discover Aswan’s highlights with your Egyptologist: the Aswan High Dam, the granite quarries of the Unfinished Obelisk, and a motorboat ride to the island Temple of Philae dedicated to Isis. Afternoon free for an optional Nubian Village sail. Evening Nubian folkloric show and overnight in Aswan."
+              "title": "Thursday · High Dam, Philae Temple, Motorboat & Botanical Garden",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Aswan. 06:30 Breakfast on board. 07:30 Visit the High Dam & Philae Temple. 13:00 Lunch on board. 14:30 Sail on the Nile by motor boat and visit the botanical garden. 16:00 Afternoon tea. 19:30 Nubian show. 20:00 A la carte dinner on board. Overnight in Aswan."
             },
             {
               "day": "Day 5",
               "stop": "Disembarkation",
-              "title": "Disembarkation in Aswan (Optional Abu Simbel Excursion)",
+              "title": "Friday · Breakfast & Disembarkation in Aswan",
               "meals": "Breakfast",
-              "desc": "Breakfast onboard and check-out at 08:00 AM (with optional early excursion to the Great Temples of Abu Simbel by road or flight), followed by private transfer to Aswan Airport or railway station."
+              "desc": "06:30 Breakfast on board. 08:00 Disembarkation. *Slight changes might occur due to circumstances beyond our control."
             }
           ]
         },
         {
-          "id": "luxury-nile-cruise-7-nights-prog-7n",
-          "slug": "7-nights-round-trip-cruise",
-          "tabLabel": "7 Nights",
-          "tabSub": "Round trip",
-          "title": "8 Days / 7 Nights — Complete Round-Trip Nile Cruise Program",
-          "badge": "Extended Round Trip",
+          "id": "st-george-prog-7n-aswan",
+          "slug": "7-nights-aswan-roundtrip",
+          "tabLabel": "7 Nights (Aswan)",
+          "tabSub": "Aswan Roundtrip (Each Friday)",
+          "title": "7 Nights / 8 Days — Aswan Roundtrip (Each Friday)",
+          "badge": "Aswan Roundtrip · Fri",
           "duration": "8 Days / 7 Nights",
           "nights": 7,
-          "route": "Luxor ↔ Edfu ↔ Kom Ombo ↔ Aswan ↔ Abu Simbel",
-          "departureDays": "Every Saturday & Monday",
+          "route": "Aswan → Kom Ombo → Edfu → Esna → Luxor → Aswan",
+          "departureDays": "Each Friday (Aswan Roundtrip)",
           "heroVideo": "assets/videos/hero-cruise-2.mp4",
           "basePrice": 1690,
           "pricingSeasons": {
@@ -2640,161 +2795,344 @@
               "single": 3211
             }
           },
-          "summary": "An unhurried 8-day / 7-night round-trip voyage aboard Grand Sanctuary Luxury Cruise giving you double the sailing time on the Nile plus dedicated days for West Bank treasures, Aswan islands and Abu Simbel.",
-          "canBeAddonForOthers": true,
+          "summary": "Complete 7 Nights / 8 Days Aswan roundtrip aboard Sonesta St. George 1 departing every Friday. Covers Kom Ombo, Edfu, Luxor West Bank & East Bank, return via Esna, Edfu & Kom Ombo, plus Aswan High Dam, Philae Temple and the Botanical Garden.",
+          "canBeAddonForOthers": false,
           "allowedAddonIds": [
             "ALL"
           ],
           "facilities": [
-            "Large panoramic / ultra-violet river-view windows",
+            "57 luxury river-view Suites with panoramic windows",
+            "Full-service Spa, massage suites, sauna & steam",
+            "Well-equipped onboard Fitness Center / Gym",
+            "Fine Dining Main Restaurant with A la carte & oriental buffets",
+            "Panoramic lounge, piano bar & expansive sundeck bar",
+            "Swimming pool & sun deck loungers overlooking the Nile",
+            "Nightly onboard entertainment (Nubian Show, Galabia Party, Belly Dancer, Karaoke & Cooking Class)",
+            "Ship tour with the Captain & Captain's Welcome Cocktail",
+            "Guided shore excursions with licensed Egyptologist tour guide",
             "Private en-suite bath with bathtub, shower & hair dryer",
-            "All cabins air-conditioned with individual climate controls",
-            "Swimming pool, Jacuzzi & expansive sun deck with lounge bar",
-            "Full-board fine dining restaurant (Egyptian & international cuisine)",
-            "Certified English & multilingual Egyptologist tour guide onboard",
-            "Complimentary high-speed Wi-Fi & internet access in public areas",
-            "Panoramic lounge bar, reading library & evening dance floor",
-            "Spa, massage treatment suite & fitness gym room",
-            "Mini-bar, personal electronic safe box & 24-hour room service",
-            "Colored LCD TV with satellite, movie & music channels",
-            "Doctor on call 24/7 & express onboard laundry service",
-            "Non-smoking cabins & UV-treated water filtration system",
-            "Evening Nubian folkloric show & traditional Egyptian Galabeya party"
+            "Individually controlled air conditioning, satellite LCD TV, minibar & safety box",
+            "24-hour reception, laundry service & doctor on call"
           ],
           "highlights": [
-            "7 Nights Round-Trip — Unhurried pace along the Nile",
-            "Full Board — 21 freshly prepared onboard meals",
-            "Egyptologist — Dedicated private guided tours",
-            "Time for Abu Simbel, Nubian Village & Dendera"
+            "8-Day Roundtrip from Aswan (Each Friday)",
+            "All Major Temples + Habu Temple & Botanical Garden",
+            "Ship Tour with Captain & Cooking Classes",
+            "A la carte Dinners & Sundeck Oriental Buffets"
           ],
           "included": [
-            "Airport meet & assist on arrival and departure",
-            "7 nights full-board accommodation aboard Grand Sanctuary Luxury Cruise",
-            "All guided shore excursions in Luxor, Edfu, Kom Ombo & Aswan",
-            "All temple & tomb entry tickets per itinerary",
-            "Licensed Egyptologist guide & private A/C vehicles",
-            "All service charges and local taxes"
+            "7 nights accommodation aboard Sonesta St. George I (57 Suites) on full-board basis",
+            "Afternoon tea on the sundeck & nightly onboard shows (Nubian Show, Galabia Party, Belly Dancer)",
+            "Guided shore excursions per itinerary with licensed Egyptologist tour guide",
+            "Private air-conditioned transfers for all scheduled temple visits",
+            "Entrance fees for all scheduled sites & all service charges and taxes"
           ],
           "excluded": [
-            "Optional excursions (Abu Simbel, Hot Air Balloon, Dendera & Abydos)",
-            "Personal beverages & tipping"
+            "Optional tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
+            "Beverages & items of personal nature",
+            "Spa, massage treatments & laundry charges",
+            "Tipping for crew and guide"
           ],
           "cabins": [
             {
-              "id": "triple-cabin",
-              "name": "Triple Cabin (3 Persons Sharing)",
-              "priceDelta": -45,
-              "desc": "7 nights full-board for 3 guests sharing."
+              "id": "triple-suite",
+              "name": "Deluxe Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "Elegant river-view suite accommodating 3 guests sharing on full-board basis."
             },
             {
-              "id": "double-cabin",
-              "name": "Double Cabin (Most Chosen)",
+              "id": "double-suite",
+              "name": "Deluxe Suite — Double Occupancy (57 Suites)",
               "priceDelta": 0,
-              "desc": "7 nights full-board panoramic cabin for 2 guests."
+              "desc": "Signature St. George panoramic suite for 2 guests with spa & lounge access."
             },
             {
-              "id": "single-cabin",
-              "name": "Single Cabin (Private Occupancy)",
-              "priceDelta": 1099,
-              "desc": "7 nights sole-use panoramic cabin."
+              "id": "single-suite",
+              "name": "Deluxe Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite aboard Sonesta St. George I."
             },
             {
-              "id": "royal-suite",
-              "name": "Royal Nile Suite",
-              "priceDelta": 780,
-              "desc": "7 nights luxury suite with private deck lounge & VIP perks."
+              "id": "presidential-royal-suite",
+              "name": "Presidential / Royal Suite",
+              "priceDelta": 450,
+              "desc": "Top-tier ultra-luxury suite with expansive living area and VIP amenities."
             }
           ],
           "routeStops": [
             {
-              "stop": "Embarkation",
-              "day": "Day 1"
+              "stop": "Aswan",
+              "day": "Day 1 (Fri)"
+            },
+            {
+              "stop": "Kom Ombo / Esna",
+              "day": "Day 2 (Sat)"
             },
             {
               "stop": "West Bank",
-              "day": "Day 2"
-            },
-            {
-              "stop": "Edfu",
-              "day": "Day 3"
-            },
-            {
-              "stop": "Aswan",
-              "day": "Day 4"
-            },
-            {
-              "stop": "Abu Simbel",
-              "day": "Day 5"
-            },
-            {
-              "stop": "Kom Ombo",
-              "day": "Day 6"
+              "day": "Day 3 (Sun)"
             },
             {
               "stop": "East Bank",
-              "day": "Day 7"
+              "day": "Day 4 (Mon)"
+            },
+            {
+              "stop": "Esna",
+              "day": "Day 5 (Tue)"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 6 (Wed)"
+            },
+            {
+              "stop": "Aswan & Philae",
+              "day": "Day 7 (Thu)"
             },
             {
               "stop": "Disembarkation",
-              "day": "Day 8"
+              "day": "Day 8 (Fri)"
             }
           ],
           "itinerary": [
             {
               "day": "Day 1",
-              "stop": "Embarkation",
-              "title": "Embarkation at Nile Cruise",
-              "meals": "Lunch · Dinner",
-              "desc": "Our representative meets and assists you at the airport or train station, then transfers you to Grand Sanctuary Luxury Cruise for check-in before lunch. Enjoy a welcome cocktail, dinner and overnight onboard."
+              "stop": "Aswan",
+              "title": "Friday · Embarkation in Aswan — Welcome Cocktail & Nubian Show",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "12:00 Embarkation before lunch. 12:30 Lunch on board — free time at leisure. 16:00 Afternoon tea on sundeck. 19:00 Captain's welcome cocktail. 19:30 Nubian Show. 20:00 A la carte dinner on board. Overnight in Aswan."
             },
             {
               "day": "Day 2",
-              "stop": "West Bank",
-              "title": "Tour of the West Bank (Valley of the Kings, Hatshepsut & Memnon)",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Breakfast on board, then enjoy a guided tour to the West Bank of Luxor to visit the Valley of the Kings, the Temple of Queen Hatshepsut, and the Colossi of Memnon. Lunch before sailing across Esna Lock to Edfu."
+              "stop": "Kom Ombo & Edfu",
+              "title": "Saturday · Kom Ombo Temple, Edfu Temple & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Dinner",
+              "desc": "06:00 Sail to Kom Ombo. 07:30 Breakfast on board. 09:00 Visit the Kom Ombo Temple featuring the two Gods Sobek & Haeroris. 10:30 Sail to Edfu. 11:00 Ship tour with the captain. 13:00 Lunch on board. 14:30 Visit Edfu Temple. 16:30 Sail to Esna / Afternoon tea. 18:00 Cooking class. 19:30 Sundeck oriental dinner. 21:00 Galabia party. Overnight in Esna."
             },
             {
               "day": "Day 3",
-              "stop": "Edfu",
-              "title": "Temple of Horus in Edfu & Sail to Aswan",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Visit the wonderfully preserved Temple of Horus in Edfu after breakfast, then enjoy a full scenic day of sailing south to Aswan with afternoon tea on the sun deck and evening Galabeya party."
+              "stop": "Luxor West Bank",
+              "title": "Sunday · Luxor West Bank (Valley of Kings, Habu, Hatshepsut & Memnon)",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Early morning sail to Luxor. 06:30 Breakfast on board. 07:30 Visit the West Bank: Valley of Kings, Habu Temple, Temple of Queen Hatshepsut at El-Deir El Bahari, and The Colossi Memnon. 13:00 Lunch on board. 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
             },
             {
               "day": "Day 4",
-              "stop": "Aswan",
-              "title": "Aswan Visits (High Dam, Unfinished Obelisk & Philae Temple)",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Guided morning visit to the Aswan High Dam, the Unfinished Obelisk, and the island Temple of Philae by motorboat. Afternoon optional felucca sail to the Nubian Village."
+              "stop": "Luxor East Bank",
+              "title": "Monday · Leisure Morning & East Bank (Karnak & Luxor Temples)",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Breakfast on board — Free time at leisure. 13:00 Lunch on Board. 14:30 Visit the East Bank (Karnak & Luxor Temples). 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
             },
             {
               "day": "Day 5",
-              "stop": "Abu Simbel",
-              "title": "Free Leisure Day in Aswan / Optional Tour of Abu Simbel Temples",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Enjoy free time in Aswan or join the excursion to the magnificent rock-cut Temples of Ramesses II and Queen Nefertari at Abu Simbel. Evening Nubian folkloric show onboard in Aswan."
+              "stop": "Esna",
+              "title": "Tuesday · Leisure Morning, Sail to Esna & Karaoke Night",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Breakfast on board — Free time at leisure. 13:00 Sail to Esna & Lunch on board — free time at leisure. 16:00 Afternoon tea on Sundeck. 19:30 Captain's welcome cocktail. 20:00 A la carte dinner on board. 21:30 Karaoke Night. Overnight in Esna."
             },
             {
               "day": "Day 6",
-              "stop": "Kom Ombo",
-              "title": "Sail to Kom Ombo Temple & Return Toward Luxor",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Sail to Kom Ombo during breakfast and visit the double Temple of Sobek and Horus with its Crocodile Museum. Continue sailing north to Edfu and Esna with afternoon tea on deck."
+              "stop": "Edfu & Kom Ombo",
+              "title": "Wednesday · Horus Temple in Edfu, Cooking Class & Kom Ombo Sundeck Buffet",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Buffet",
+              "desc": "05:00 Sail to Edfu. 08:00 Breakfast on board. 10:00 Visit Horus Temple in Edfu. 12:30 Sail to Kom Ombo. 13:00 Lunch on board — Free time. 15:00 Ship tour with the captain. 16:00 Afternoon tea. 18:00 Cooking Class. 20:00 Oriental band & Oriental dinner buffet on sundeck. 21:30 Galabia party. Overnight in Kom Ombo."
             },
             {
               "day": "Day 7",
-              "stop": "East Bank",
-              "title": "East Bank Tour — Karnak Temples & Luxor Temple",
-              "meals": "Breakfast · Lunch · Dinner",
-              "desc": "Arrive in Luxor and enjoy a guided tour of the monumental Karnak Temple complex and Luxor Temple on the East Bank. Farewell gala dinner and overnight onboard in Luxor."
+              "stop": "Aswan",
+              "title": "Thursday · High Dam, Philae Temple, Motorboat & Botanical Garden",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Aswan. 06:30 Breakfast on board. 07:30 Visit the High Dam & Philae Temple. 13:00 Lunch on board. 14:30 Sail on the Nile by motor boat and visit the botanical garden. 16:00 Afternoon tea. 19:30 Nubian show. 20:00 A la carte dinner on board. Overnight in Aswan."
             },
             {
               "day": "Day 8",
               "stop": "Disembarkation",
-              "title": "Disembarkation & Departure Transfer",
+              "title": "Friday · Breakfast & Disembarkation in Aswan",
               "meals": "Breakfast",
-              "desc": "Breakfast onboard, check-out at 08:00 AM and private transfer to the airport, train station, or your chosen extension program."
+              "desc": "06:30 Breakfast on board. 08:00 Disembarkation. *Slight changes might occur due to circumstances beyond our control."
+            }
+          ]
+        },
+        {
+          "id": "st-george-prog-7n-luxor",
+          "slug": "7-nights-luxor-roundtrip",
+          "tabLabel": "7 Nights (Luxor)",
+          "tabSub": "Luxor Roundtrip (Each Monday)",
+          "title": "7 Nights / 8 Days — Luxor Roundtrip (Each Monday)",
+          "badge": "Luxor Roundtrip · Mon",
+          "duration": "8 Days / 7 Nights",
+          "nights": 7,
+          "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan → Luxor",
+          "departureDays": "Each Monday (Luxor Roundtrip)",
+          "heroVideo": "assets/videos/hero-cruise-2.mp4",
+          "basePrice": 1690,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 1606,
+              "double": 1690,
+              "single": 2789
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 1943,
+              "double": 1994,
+              "single": 3211
+            }
+          },
+          "summary": "Complete 7 Nights / 8 Days Luxor roundtrip aboard Sonesta St. George 1 departing every Monday. Sails south via Esna, Edfu & Kom Ombo to Aswan (with a leisure Friday in Aswan) and returns downstream to Luxor.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "57 luxury river-view Suites with panoramic windows",
+            "Full-service Spa, massage suites, sauna & steam",
+            "Well-equipped onboard Fitness Center / Gym",
+            "Fine Dining Main Restaurant with A la carte & oriental buffets",
+            "Panoramic lounge, piano bar & expansive sundeck bar",
+            "Swimming pool & sun deck loungers overlooking the Nile",
+            "Nightly onboard entertainment (Nubian Show, Galabia Party, Belly Dancer, Karaoke & Cooking Class)",
+            "Ship tour with the Captain & Captain's Welcome Cocktail",
+            "Guided shore excursions with licensed Egyptologist tour guide",
+            "Private en-suite bath with bathtub, shower & hair dryer",
+            "Individually controlled air conditioning, satellite LCD TV, minibar & safety box",
+            "24-hour reception, laundry service & doctor on call"
+          ],
+          "highlights": [
+            "8-Day Roundtrip from Luxor (Each Monday)",
+            "All Major Temples + Habu Temple & Botanical Garden",
+            "Relaxed Leisure Day in Aswan with Nubian Show",
+            "A la carte Dining, Spa & Fitness Center"
+          ],
+          "included": [
+            "7 nights accommodation aboard Sonesta St. George I (57 Suites) on full-board basis",
+            "Afternoon tea on the sundeck & nightly onboard shows (Nubian Show, Galabia Party, Belly Dancer)",
+            "Guided shore excursions per itinerary with licensed Egyptologist tour guide",
+            "Private air-conditioned transfers for all scheduled temple visits",
+            "Entrance fees for all scheduled sites & all service charges and taxes"
+          ],
+          "excluded": [
+            "Optional tours (Abu Simbel, Hot Air Balloon, Nubian Village)",
+            "Beverages & items of personal nature",
+            "Spa, massage treatments & laundry charges",
+            "Tipping for crew and guide"
+          ],
+          "cabins": [
+            {
+              "id": "triple-suite",
+              "name": "Deluxe Suite — Triple Sharing",
+              "priceDelta": -25,
+              "desc": "Elegant river-view suite accommodating 3 guests sharing on full-board basis."
+            },
+            {
+              "id": "double-suite",
+              "name": "Deluxe Suite — Double Occupancy (57 Suites)",
+              "priceDelta": 0,
+              "desc": "Signature St. George panoramic suite for 2 guests with spa & lounge access."
+            },
+            {
+              "id": "single-suite",
+              "name": "Deluxe Suite — Single Private Use",
+              "priceDelta": 579,
+              "desc": "Private sole-occupancy suite aboard Sonesta St. George I."
+            },
+            {
+              "id": "presidential-royal-suite",
+              "name": "Presidential / Royal Suite",
+              "priceDelta": 450,
+              "desc": "Top-tier ultra-luxury suite with expansive living area and VIP amenities."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor",
+              "day": "Day 1 (Mon)"
+            },
+            {
+              "stop": "West Bank & Esna",
+              "day": "Day 2 (Tue)"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 3 (Wed)"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4 (Thu)"
+            },
+            {
+              "stop": "Aswan Leisure",
+              "day": "Day 5 (Fri)"
+            },
+            {
+              "stop": "Kom Ombo / Esna",
+              "day": "Day 6 (Sat)"
+            },
+            {
+              "stop": "Luxor East Bank",
+              "day": "Day 7 (Sun)"
+            },
+            {
+              "stop": "Disembarkation",
+              "day": "Day 8 (Mon)"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor",
+              "title": "Monday · Embarkation in Luxor — Leisure & Belly Dancer Show",
+              "meals": "Lunch · Afternoon Tea · Dinner",
+              "desc": "12:00 Embarkation before lunch. 13:00 Lunch on board — free time at leisure. 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
+            },
+            {
+              "day": "Day 2",
+              "stop": "West Bank & Esna",
+              "title": "Tuesday · West Bank (Kings, Habu, Hatshepsut, Memnon) & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "06:30 Breakfast on board — free time. 07:30 Visit the West Bank: Valley of Kings, Habu Temple, Temple of Queen Hatshepsut at El-Deir El Bahari, and The Colossi Memnon. 13:00 Sail to Esna & Lunch on board — free time. 16:00 Afternoon tea on Sundeck. 19:30 Captain's welcome cocktail. 20:00 A la carte dinner on board. 21:30 Karaoke Night. Overnight in Esna."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu & Kom Ombo",
+              "title": "Wednesday · Horus Temple in Edfu, Ship Tour & Sundeck Buffet",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Buffet",
+              "desc": "05:00 Sail to Edfu. 08:00 Breakfast on board. 10:00 Visit Horus Temple in Edfu. 12:30 Sail to Kom Ombo. 13:00 Lunch on board — Free time at leisure. 15:00 Ship tour with the captain. 16:00 Afternoon tea. 18:00 Cooking Class. 20:00 Oriental band & Oriental dinner buffet on sundeck. 21:30 Galabia party. Overnight in Kom Ombo."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "Thursday · High Dam, Philae Temple, Motorboat & Botanical Garden",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Sail to Aswan. 06:30 Breakfast on board. 07:30 Visit the High Dam & Philae Temple. 13:00 Lunch on board. 14:30 Sail on the Nile by motor boat and visit the botanical garden. 16:00 Afternoon tea. 19:30 Nubian show. 20:00 A la carte dinner on board. Overnight in Aswan."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Aswan",
+              "title": "Friday · Aswan Leisure Day, Welcome Cocktail & Nubian Show",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "08:00 Breakfast on board — free time at leisure. 12:30 Lunch on board — free time at leisure. 16:00 Afternoon tea on sundeck. 19:00 Captain's welcome cocktail. 19:30 Nubian Show. 20:00 A la carte dinner on board. Overnight in Aswan."
+            },
+            {
+              "day": "Day 6",
+              "stop": "Kom Ombo & Edfu",
+              "title": "Saturday · Kom Ombo Temple, Edfu Temple & Sail to Esna",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Sundeck Dinner",
+              "desc": "06:00 Sail to Kom Ombo. 07:30 Breakfast on board. 09:00 Visit the Kom Ombo Temple featuring the two Gods Sobek & Haeroris. 10:30 Sail to Edfu. 11:00 Ship tour with the captain. 13:00 Lunch on board. 14:30 Visit Edfu Temple. 16:30 Sail to Esna / Afternoon tea. 18:00 Cooking class. 19:30 Sundeck oriental dinner. 21:00 Galabia party. Overnight in Esna."
+            },
+            {
+              "day": "Day 7",
+              "stop": "Luxor East Bank",
+              "title": "Sunday · Morning Sail to Luxor & East Bank (Karnak & Luxor Temples)",
+              "meals": "Breakfast · Lunch · Afternoon Tea · Dinner",
+              "desc": "03:30 Early morning sail to Luxor. 06:30 Breakfast on board. 13:00 Lunch on board. 14:30 Visit the East Bank (Karnak & Luxor Temples). 16:00 Afternoon tea. 20:00 A la carte dinner on board. 21:30 Belly Dancer. Overnight in Luxor."
+            },
+            {
+              "day": "Day 8",
+              "stop": "Disembarkation",
+              "title": "Monday · Breakfast & Disembarkation in Luxor",
+              "meals": "Breakfast",
+              "desc": "06:30 Breakfast on Board. 08:00 Disembarkation. Slight changes might occur due to circumstances beyond our control."
             }
           ]
         }
@@ -3317,6 +3655,1016 @@
         }
       ],
       "basePrice": 540
+    },
+    {
+      "id": "cruise-7",
+      "slug": "jaz-elite-regent",
+      "title": "JAZ Elite Regent",
+      "tier": "Deluxe",
+      "route": "Aswan ↔ Luxor",
+      "nights": 4,
+      "image": "assets/jaz-elite-regent.jpg",
+      "heroVideo": "assets/videos/hero-cruise-1.mp4",
+      "tag": "5★ Deluxe · 23 Suites & 33 Cabins",
+      "kind": "cruise",
+      "sub": "5-Star Deluxe Nile cruise featuring 23 Suites (38 m² with private balconies) and 31 Double & 2 Single Cabins (19 m² with French balconies), swimming pool sundeck, gym, sauna & resort-style Nile service.",
+      "facilities": [
+        "23 Suites (38 m²) with private balconies (16 connected to double cabins, 2 connected to single cabins)",
+        "31 Double Cabins & 2 Single Cabins (19 m²) with large panoramic windows open to French balconies",
+        "Individually controlled air conditioning in all cabins & suites",
+        "Marine Satellite & TV in all cabins and suites",
+        "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+        "In-cabin safety box & minibar",
+        "Large sundeck with swimming pool & sundeck bar",
+        "Main Restaurant & Sun Deck dining experiences",
+        "GYM & Sauna on board",
+        "Massage & Hairdresser available upon request*",
+        "24 Hours Reception, Free Limited Wi-Fi & Laundry service*",
+        "Doctor on board*, local/international dial-up access*, major credit cards accepted & 220V/50Hz"
+      ],
+      "enabled": true,
+      "showOnHome": true,
+      "basePrice": 635,
+      "programs": [
+        {
+          "id": "jaz-regent-prog-3n",
+          "slug": "3-nights-aswan-to-luxor",
+          "tabLabel": "3 Nights",
+          "tabSub": "Aswan → Luxor",
+          "title": "3 Nights / 4 Days Classic Program — Aswan to Luxor",
+          "badge": "3 Nights Classic",
+          "duration": "4 Days / 3 Nights",
+          "nights": 3,
+          "route": "Aswan → Kom Ombo → Edfu → Esna → Luxor",
+          "departureDays": "Weekly Sailings (Check-In before Lunch)",
+          "heroVideo": "assets/videos/hero-cruise-1.mp4",
+          "basePrice": 635,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 610,
+              "double": 635,
+              "single": 1048
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 737,
+              "double": 762,
+              "single": 1238
+            }
+          },
+          "summary": "3 Nights / 4 Days Classic Program from Aswan to Luxor aboard JAZ Elite Regent (5-Star Deluxe). Includes High Dam, Unfinished Obelisk, Philae Temple, Kom Ombo, Edfu, West Bank & East Bank of Luxor.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "23 Suites (38 m²) with private balconies (16 connected to double cabins, 2 connected to single cabins)",
+            "31 Double Cabins & 2 Single Cabins (19 m²) with large panoramic windows open to French balconies",
+            "Individually controlled air conditioning in all cabins & suites",
+            "Marine Satellite & TV in all cabins and suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Large sundeck with swimming pool & sundeck bar",
+            "Main Restaurant & Sun Deck dining experiences",
+            "GYM & Sauna on board",
+            "Massage & Hairdresser available upon request*",
+            "24 Hours Reception, Free Limited Wi-Fi & Laundry service*",
+            "Doctor on board*, local/international dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "23 Suites (38 m²) + 31 Double & 2 Single Cabins",
+            "Balconies & French Balcony Panoramic Windows",
+            "Large Sundeck Pool, GYM & Sauna",
+            "Full Board + Tea Time & Evening Shows"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · French Balcony)",
+              "priceDelta": 0,
+              "desc": "31 Double Cabins (4 connected pairs) with bathtub, panoramic window, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Cabin (19 m² · French Balcony)",
+              "priceDelta": 413,
+              "desc": "Single cabin (including 2 connected to suites) with panoramic French balcony."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "23 Suites featuring private balcony, bathtub, separate shower cabin & minibar."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Aswan",
+              "day": "Day 1"
+            },
+            {
+              "stop": "Kom Ombo & Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Luxor",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Check Out",
+              "day": "Day 4"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Aswan",
+              "title": "Aswan Check-In, High Dam, Unfinished Obelisk & Philae Temple",
+              "meals": "Lunch · Dinner",
+              "desc": "Check In before Lunch. 12:30 Lunch. 14:00 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 19:30 Dinner. Overnight in Aswan."
+            },
+            {
+              "day": "Day 2",
+              "stop": "Kom Ombo & Edfu",
+              "title": "Kom Ombo Temple, Edfu Temple, Sail via Esna & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "Early sail to Kom Ombo (Approx. 3 hrs). 06:30 Breakfast. 07:30 Visit Kom Ombo Temple. 09:00 Sail to Edfu (Approx. 4.5 hrs). 12:30 Lunch. 14:00 Visit Edfu Temple. 16:00 Sail to Luxor via Esna (Approx. 8 hrs). 16:30 Tea Time (on Sundeck). 19:00 Cocktail Party in the Bar. 19:30 Dinner. 21:00 Galabya Party. Overnight in Luxor."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Luxor",
+              "title": "West Bank (Valley of the Kings, Memnon, Hatshepsut) & Karnak / Luxor Temples",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch. 14:30 Visit Karnak & Luxor Temples. 19:30 Dinner. 21:30 Belly Dance & Dervish Show. Overnight in Luxor."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Disembarkation",
+              "title": "Morning Breakfast & Check-Out in Luxor",
+              "meals": "Breakfast",
+              "desc": "A.M Breakfast. Check Out."
+            }
+          ]
+        },
+        {
+          "id": "jaz-regent-prog-4n",
+          "slug": "4-nights-luxor-to-aswan",
+          "tabLabel": "4 Nights",
+          "tabSub": "Luxor → Aswan",
+          "title": "4 Nights / 5 Days Classic Program — Luxor to Aswan",
+          "badge": "4 Nights Classic",
+          "duration": "5 Days / 4 Nights",
+          "nights": 4,
+          "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan",
+          "departureDays": "Weekly Sailings (Luxor / Aswan)",
+          "heroVideo": "assets/videos/hero-cruise-1.mp4",
+          "basePrice": 768,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 737,
+              "double": 768,
+              "single": 1267
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 891,
+              "double": 922,
+              "single": 1498
+            }
+          },
+          "summary": "4 Nights / 5 Days Classic Program from Luxor to Aswan aboard JAZ Elite Regent. Covers Karnak & Luxor, Valley of the Kings, Colossi of Memnon, Hatshepsut, Edfu, Kom Ombo, Aswan sites & Felucca ride to the Botanical Garden.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "23 Suites (38 m²) with private balconies (16 connected to double cabins, 2 connected to single cabins)",
+            "31 Double Cabins & 2 Single Cabins (19 m²) with large panoramic windows open to French balconies",
+            "Individually controlled air conditioning in all cabins & suites",
+            "Marine Satellite & TV in all cabins and suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Large sundeck with swimming pool & sundeck bar",
+            "Main Restaurant & Sun Deck dining experiences",
+            "GYM & Sauna on board",
+            "Massage & Hairdresser available upon request*",
+            "24 Hours Reception, Free Limited Wi-Fi & Laundry service*",
+            "Doctor on board*, local/international dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "23 Suites (38 m²) & 33 Cabins (19 m²)",
+            "Felucca Ride & Botanical Garden",
+            "Manager's Cocktail, Galabya & Nubian Show",
+            "Large Sundeck Pool, GYM & Sauna"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · French Balcony)",
+              "priceDelta": 0,
+              "desc": "31 Double Cabins (4 connected pairs) with bathtub, panoramic window, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Cabin (19 m² · French Balcony)",
+              "priceDelta": 413,
+              "desc": "Single cabin (including 2 connected to suites) with panoramic French balcony."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "23 Suites featuring private balcony, bathtub, separate shower cabin & minibar."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor East",
+              "day": "Day 1"
+            },
+            {
+              "stop": "West Bank → Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4"
+            },
+            {
+              "stop": "Check Out",
+              "day": "Day 5"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor East",
+              "title": "Check-In in Luxor & Karnak / Luxor Temples",
+              "meals": "Lunch · Dinner",
+              "desc": "Check In. 12:30 Lunch. 14:00 Visit Karnak & Luxor Temples. 19:30 Dinner. Overnight in Luxor."
+            },
+            {
+              "day": "Day 2",
+              "stop": "West Bank → Edfu",
+              "title": "West Bank (Kings, Memnon, Hatshepsut), Sail via Esna & Manager's Cocktail",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch and Sail to Edfu via Esna (Approx. 11 hrs). 16:30 Tea Time (On Sundeck). 19:00 Manager's Cocktail Party. 19:30 Dinner. Overnight in Edfu."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu & Kom Ombo",
+              "title": "Edfu Temple, Kom Ombo Temple, Sail to Aswan & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:30 Breakfast. 07:30 Visit Edfu Temple. 10:00 Sail to Kom Ombo (Approx. 6 hrs). 13:00 Lunch. 16:30 Tea Time (on Sundeck). 17:30 Visit Kom Ombo Temple. 19:00 Sail to Aswan (Approx. 4 hrs). 19:30 Dinner. 21:00 Galabya Party. Overnight in Aswan."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "Aswan High Dam, Unfinished Obelisk, Philae, Felucca & Nubian Show",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 13:00 Lunch. 15:00 Felucca Ride & Visit the botanical garden. 19:30 Dinner. 21:00 Nubian Show. Overnight in Aswan."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Disembarkation",
+              "title": "Breakfast & Check-Out in Aswan",
+              "meals": "Breakfast",
+              "desc": "A.M Breakfast. Check Out."
+            }
+          ]
+        },
+        {
+          "id": "jaz-regent-prog-7n",
+          "slug": "7-nights-luxor-roundtrip",
+          "tabLabel": "7 Nights",
+          "tabSub": "Luxor ↔ Luxor Roundtrip",
+          "title": "7 Nights / 8 Days Classic Program — Luxor / Luxor",
+          "badge": "7 Nights Roundtrip",
+          "duration": "8 Days / 7 Nights",
+          "nights": 7,
+          "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan → Kom Ombo → Edfu → Luxor",
+          "departureDays": "Weekly Roundtrip from Luxor",
+          "heroVideo": "assets/videos/hero-cruise-1.mp4",
+          "basePrice": 1290,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 1238,
+              "double": 1290,
+              "single": 2129
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 1496,
+              "double": 1548,
+              "single": 2516
+            }
+          },
+          "summary": "7 Nights / 8 Days Luxor roundtrip aboard JAZ Elite Regent. Includes full Luxor & Aswan sightseeing, Optional A.M. Abu Simbel excursion on Day 5, Felucca to Botanical Garden, Tea Time & evening shows.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "23 Suites (38 m²) with private balconies (16 connected to double cabins, 2 connected to single cabins)",
+            "31 Double Cabins & 2 Single Cabins (19 m²) with large panoramic windows open to French balconies",
+            "Individually controlled air conditioning in all cabins & suites",
+            "Marine Satellite & TV in all cabins and suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Large sundeck with swimming pool & sundeck bar",
+            "Main Restaurant & Sun Deck dining experiences",
+            "GYM & Sauna on board",
+            "Massage & Hairdresser available upon request*",
+            "24 Hours Reception, Free Limited Wi-Fi & Laundry service*",
+            "Doctor on board*, local/international dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "8-Day Luxor/Luxor Classic Roundtrip",
+            "Optional A.M. Abu Simbel Excursion (Day 5)",
+            "Suites (38 m²) with Private Balconies",
+            "Sundeck Swimming Pool, GYM & Sauna"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · French Balcony)",
+              "priceDelta": 0,
+              "desc": "31 Double Cabins (4 connected pairs) with bathtub, panoramic window, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Cabin (19 m² · French Balcony)",
+              "priceDelta": 413,
+              "desc": "Single cabin (including 2 connected to suites) with panoramic French balcony."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "23 Suites featuring private balcony, bathtub, separate shower cabin & minibar."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor",
+              "day": "Day 1"
+            },
+            {
+              "stop": "West Bank → Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4"
+            },
+            {
+              "stop": "Abu Simbel (Opt.)",
+              "day": "Day 5"
+            },
+            {
+              "stop": "Kom Ombo → Luxor",
+              "day": "Day 6"
+            },
+            {
+              "stop": "Luxor East",
+              "day": "Day 7"
+            },
+            {
+              "stop": "Check Out",
+              "day": "Day 8"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor",
+              "title": "Check-In in Luxor & Afternoon at Leisure",
+              "meals": "Lunch · Dinner",
+              "desc": "Check in. 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. Overnight in Luxor."
+            },
+            {
+              "day": "Day 2",
+              "stop": "West Bank → Edfu",
+              "title": "Valley of the Kings, Memnon, Hatshepsut & Sail to Edfu via Esna",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch & Sail to Edfu via Esna. 16:30 Tea Time (On Sundeck). 19:00 Manager's Cocktail Party. 19:30 Dinner. Overnight in Edfu."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu & Kom Ombo",
+              "title": "Edfu Temple, Free Time in Kom Ombo & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:30 Breakfast. 07:30 Visit Edfu Temple. 10:00 Sail to Kom Ombo. 13:00 Lunch. 16:30 Tea Time (on Sundeck). 17:00 Free Time (in Kom Ombo). 19:00 Sail to Aswan. 19:30 Dinner. 21:00 Galabya Party. Overnight in Aswan."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "High Dam, Unfinished Obelisk, Philae, Felucca & Botanical Garden",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:30 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 13:00 Lunch. 15:00 Felucca Ride & visit the botanical garden. 19:30 Dinner. 21:00 Nubian Show. Overnight in Aswan."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Abu Simbel / Aswan",
+              "title": "Optional Visit to Abu Simbel Temple & Afternoon at Leisure",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "Breakfast. A.M. Visit to Abu Simbel Temple (Optional). 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. Overnight in Aswan."
+            },
+            {
+              "day": "Day 6",
+              "stop": "Kom Ombo & Edfu",
+              "title": "Kom Ombo Temple, Free Time in Edfu & Sail via Esna to Luxor",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "Early sail to Kom Ombo. 06:00 Breakfast. 07:00 Visit Kom Ombo Temple. 08:30 Sail to Edfu. 12:30 Lunch. 13:30 Free Time (in Edfu). 16:00 Sail to Luxor via Esna. 16:30 Tea Time (on Sundeck). 19:30 Dinner. 21:00 Galabya Party. Overnight in Luxor."
+            },
+            {
+              "day": "Day 7",
+              "stop": "Luxor East",
+              "title": "Karnak & Luxor Temples & Belly Dance / Dervish Show",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "07:00 Breakfast. 08:00 Visit Karnak & Luxor Temples. 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. 21:00 Belly Dance & Dervish Show. Overnight in Luxor."
+            },
+            {
+              "day": "Day 8",
+              "stop": "Disembarkation",
+              "title": "Morning Check-Out in Luxor",
+              "meals": "Breakfast",
+              "desc": "Check Out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cruise-8",
+      "slug": "jaz-elite-viceroy",
+      "title": "JAZ Elite Viceroy",
+      "tier": "Deluxe",
+      "route": "Aswan ↔ Luxor",
+      "nights": 4,
+      "image": "assets/jaz-elite-viceroy.jpg",
+      "heroVideo": "assets/videos/hero-cruise-2.mp4",
+      "tag": "5★ Deluxe · 21 Suites & 16 Cabins",
+      "kind": "cruise",
+      "sub": "Part of the JAZ Elite fleet: a boutique 5-Star Deluxe Nile cruise featuring 21 Suites (38 m² with private balconies) & 16 Double Cabins (19 m² with sliding French balconies), 2-level sundeck pool, gym, sauna & clinic on board.",
+      "facilities": [
+        "21 Suites (38 m²) with private balconies (14 suites connected to double cabins)",
+        "16 Double Cabins (19 m²) with large panoramic sliding windows open to French balconies",
+        "2-Level Sundeck with swimming pool & sundeck bar",
+        "GYM, Sauna & dedicated Massage Room*",
+        "Individually controlled air conditioning, Marine Satellite & TV in all cabins & suites",
+        "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+        "In-cabin safety box & minibar",
+        "Main Restaurant, Lobby Lounge Bar, Bazar & Coiffure / Hairdresser*",
+        "Clinic / Doctor on board* & 24 Hours Reception",
+        "Free Limited Wi-Fi & Laundry service*",
+        "Local & International dial-up access*, major credit cards accepted & 220V/50Hz"
+      ],
+      "enabled": true,
+      "showOnHome": true,
+      "basePrice": 635,
+      "programs": [
+        {
+          "id": "jaz-viceroy-prog-3n",
+          "slug": "3-nights-aswan-to-luxor",
+          "tabLabel": "3 Nights",
+          "tabSub": "Aswan → Luxor",
+          "title": "3 Nights / 4 Days Classic Program — Aswan to Luxor",
+          "badge": "3 Nights Classic",
+          "duration": "4 Days / 3 Nights",
+          "nights": 3,
+          "route": "Aswan → Kom Ombo → Edfu → Esna → Luxor",
+          "departureDays": "Weekly Sailings (Check-In before Lunch)",
+          "heroVideo": "assets/videos/hero-cruise-2.mp4",
+          "basePrice": 635,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 610,
+              "double": 635,
+              "single": 1048
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 737,
+              "double": 762,
+              "single": 1238
+            }
+          },
+          "summary": "3 Nights / 4 Days Classic Program from Aswan to Luxor aboard the boutique design-forward JAZ Elite Viceroy. Visits Aswan High Dam, Unfinished Obelisk, Philae Temple, Kom Ombo, Edfu, and Luxor West & East Banks.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "21 Suites (38 m²) with private balconies (14 suites connected to double cabins)",
+            "16 Double Cabins (19 m²) with large panoramic sliding windows open to French balconies",
+            "2-Level Sundeck with swimming pool & sundeck bar",
+            "GYM, Sauna & dedicated Massage Room*",
+            "Individually controlled air conditioning, Marine Satellite & TV in all cabins & suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Main Restaurant, Lobby Lounge Bar, Bazar & Coiffure / Hairdresser*",
+            "Clinic / Doctor on board* & 24 Hours Reception",
+            "Free Limited Wi-Fi & Laundry service*",
+            "Local & International dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "21 Suites (38 m²) + 16 Double Cabins",
+            "2-Level Sundeck with Swimming Pool & Bar",
+            "GYM, Sauna, Massage Room & Clinic",
+            "Boutique Design-Forward JAZ Elite Ship"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic sliding French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · Sliding French Balcony)",
+              "priceDelta": 0,
+              "desc": "16 Double Cabins (19 m²) with panoramic sliding window, bathtub, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Occupancy Cabin",
+              "priceDelta": 413,
+              "desc": "Sole-occupancy panoramic cabin aboard the boutique JAZ Elite Viceroy."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "21 Suites (14 connected to double cabins) with balcony, bathtub & separate shower cabin."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Aswan",
+              "day": "Day 1"
+            },
+            {
+              "stop": "Kom Ombo & Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Luxor",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Check Out",
+              "day": "Day 4"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Aswan",
+              "title": "Aswan Check-In, High Dam, Unfinished Obelisk & Philae Temple",
+              "meals": "Lunch · Dinner",
+              "desc": "Check In before Lunch. 12:30 Lunch. 14:00 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 19:30 Dinner. Overnight in Aswan."
+            },
+            {
+              "day": "Day 2",
+              "stop": "Kom Ombo & Edfu",
+              "title": "Kom Ombo Temple, Edfu Temple, Sail via Esna & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "Early sail to Kom Ombo (Approx. 3 hrs). 06:30 Breakfast. 07:30 Visit Kom Ombo Temple. 09:00 Sail to Edfu (Approx. 4.5 hrs). 12:30 Lunch. 14:00 Visit Edfu Temple. 16:00 Sail to Luxor via Esna (Approx. 8 hrs). 16:30 Tea Time (on Sundeck). 19:00 Cocktail Party in the Bar. 19:30 Dinner. 21:00 Galabya Party. Overnight in Luxor."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Luxor",
+              "title": "West Bank (Valley of the Kings, Memnon, Hatshepsut) & Karnak / Luxor Temples",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch. 14:30 Visit Karnak & Luxor Temples. 19:30 Dinner. 21:30 Belly Dance & Dervish Show. Overnight in Luxor."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Disembarkation",
+              "title": "Morning Breakfast & Check-Out in Luxor",
+              "meals": "Breakfast",
+              "desc": "A.M Breakfast. Check Out."
+            }
+          ]
+        },
+        {
+          "id": "jaz-viceroy-prog-4n",
+          "slug": "4-nights-luxor-to-aswan",
+          "tabLabel": "4 Nights",
+          "tabSub": "Luxor → Aswan",
+          "title": "4 Nights / 5 Days Classic Program — Luxor to Aswan",
+          "badge": "4 Nights Classic",
+          "duration": "5 Days / 4 Nights",
+          "nights": 4,
+          "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan",
+          "departureDays": "Weekly Sailings (Luxor / Aswan)",
+          "heroVideo": "assets/videos/hero-cruise-2.mp4",
+          "basePrice": 768,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 737,
+              "double": 768,
+              "single": 1267
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 891,
+              "double": 922,
+              "single": 1498
+            }
+          },
+          "summary": "4 Nights / 5 Days Classic Program from Luxor to Aswan aboard JAZ Elite Viceroy. Includes Karnak & Luxor, Valley of the Kings, Hatshepsut, Edfu, Kom Ombo, Aswan sites, Felucca to Botanical Garden, and Optional A.M. Abu Simbel visit on Day 5.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "21 Suites (38 m²) with private balconies (14 suites connected to double cabins)",
+            "16 Double Cabins (19 m²) with large panoramic sliding windows open to French balconies",
+            "2-Level Sundeck with swimming pool & sundeck bar",
+            "GYM, Sauna & dedicated Massage Room*",
+            "Individually controlled air conditioning, Marine Satellite & TV in all cabins & suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Main Restaurant, Lobby Lounge Bar, Bazar & Coiffure / Hairdresser*",
+            "Clinic / Doctor on board* & 24 Hours Reception",
+            "Free Limited Wi-Fi & Laundry service*",
+            "Local & International dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "Boutique 37-Cabin Fleet (21 Suites + 16 Cabins)",
+            "Optional AM Abu Simbel Excursion (Day 5)",
+            "2-Level Sundeck Pool, GYM & Sauna",
+            "Manager's Cocktail, Galabya & Nubian Show"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic sliding French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · Sliding French Balcony)",
+              "priceDelta": 0,
+              "desc": "16 Double Cabins (19 m²) with panoramic sliding window, bathtub, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Occupancy Cabin",
+              "priceDelta": 413,
+              "desc": "Sole-occupancy panoramic cabin aboard the boutique JAZ Elite Viceroy."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "21 Suites (14 connected to double cabins) with balcony, bathtub & separate shower cabin."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor East",
+              "day": "Day 1"
+            },
+            {
+              "stop": "West Bank → Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4"
+            },
+            {
+              "stop": "Abu Simbel / Out",
+              "day": "Day 5"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor East",
+              "title": "Check-In in Luxor & Karnak / Luxor Temples",
+              "meals": "Lunch · Dinner",
+              "desc": "Check In. 12:30 Lunch. 14:00 Visit Karnak & Luxor Temples. 19:30 Dinner. Overnight in Luxor."
+            },
+            {
+              "day": "Day 2",
+              "stop": "West Bank → Edfu",
+              "title": "West Bank (Kings, Memnon, Hatshepsut), Sail via Esna & Manager's Cocktail",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch and Sail to Edfu via Esna (Approx. 11 hrs). 16:30 Tea Time (On Sundeck). 19:00 Manager's Cocktail Party. 19:30 Dinner. Overnight in Edfu."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu & Kom Ombo",
+              "title": "Edfu Temple, Kom Ombo Temple, Sail to Aswan & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:30 Breakfast. 07:30 Visit Edfu Temple. 10:00 Sail to Kom Ombo (Approx. 6 hrs). 13:00 Lunch. 16:30 Tea Time (on Sundeck). 17:30 Visit Kom Ombo Temple. 19:00 Sail to Aswan (Approx. 4 hrs). 19:30 Dinner. 21:00 Galabya Party. Overnight in Aswan."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "Aswan High Dam, Unfinished Obelisk, Philae, Felucca & Nubian Show",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 13:00 Lunch. 15:00 Felucca Ride & Visit the botanical garden. 19:30 Dinner. 21:00 Nubian Show. Overnight in Aswan."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Disembarkation",
+              "title": "Optional Abu Simbel & Check-Out in Aswan",
+              "meals": "Breakfast",
+              "desc": "AM Visit to Abu Simbel Temple (Optional). Check Out."
+            }
+          ]
+        },
+        {
+          "id": "jaz-viceroy-prog-7n",
+          "slug": "7-nights-luxor-roundtrip",
+          "tabLabel": "7 Nights",
+          "tabSub": "Luxor ↔ Luxor Roundtrip",
+          "title": "7 Nights / 8 Days Classic Program — Luxor / Luxor",
+          "badge": "7 Nights Roundtrip",
+          "duration": "8 Days / 7 Nights",
+          "nights": 7,
+          "route": "Luxor → Esna → Edfu → Kom Ombo → Aswan → Kom Ombo → Edfu → Luxor",
+          "departureDays": "Weekly Roundtrip from Luxor",
+          "heroVideo": "assets/videos/hero-cruise-2.mp4",
+          "basePrice": 1290,
+          "pricingSeasons": {
+            "summer": {
+              "label": "May – Aug",
+              "triple": 1238,
+              "double": 1290,
+              "single": 2129
+            },
+            "winter": {
+              "label": "Sep – Apr",
+              "triple": 1496,
+              "double": 1548,
+              "single": 2516
+            }
+          },
+          "summary": "7 Nights / 8 Days Luxor roundtrip aboard JAZ Elite Viceroy. Includes complete Luxor & Aswan temple sightseeing, Optional A.M. Abu Simbel excursion on Day 5, Felucca to Botanical Garden & full onboard dining and shows.",
+          "canBeAddonForOthers": false,
+          "allowedAddonIds": [
+            "ALL"
+          ],
+          "facilities": [
+            "21 Suites (38 m²) with private balconies (14 suites connected to double cabins)",
+            "16 Double Cabins (19 m²) with large panoramic sliding windows open to French balconies",
+            "2-Level Sundeck with swimming pool & sundeck bar",
+            "GYM, Sauna & dedicated Massage Room*",
+            "Individually controlled air conditioning, Marine Satellite & TV in all cabins & suites",
+            "Private W/C, bathtub & hair dryer in cabins (bathtub + separate shower cabin in suites)",
+            "In-cabin safety box & minibar",
+            "Main Restaurant, Lobby Lounge Bar, Bazar & Coiffure / Hairdresser*",
+            "Clinic / Doctor on board* & 24 Hours Reception",
+            "Free Limited Wi-Fi & Laundry service*",
+            "Local & International dial-up access*, major credit cards accepted & 220V/50Hz"
+          ],
+          "highlights": [
+            "8-Day Luxor/Luxor Classic Roundtrip",
+            "Optional A.M. Abu Simbel Excursion (Day 5)",
+            "21 Private-Balcony Suites (38 m²)",
+            "2-Level Sundeck Pool, GYM & Sauna"
+          ],
+          "included": [
+            "Accommodation aboard 5-Star Deluxe JAZ Elite cruise on full-board basis",
+            "All scheduled guided excursions with licensed Egyptologist guide",
+            "Onboard Afternoon Tea Time on the Sundeck & Manager's Cocktail Party",
+            "Evening entertainment: Nubian Show, Galabya Party & Belly Dance / Dervish Show",
+            "All service charges & applicable taxes"
+          ],
+          "excluded": [
+            "Optional Abu Simbel Temple excursion & Hot Air Balloon",
+            "Services marked (*): Massage, Hairdresser/Coiffure, Laundry, Doctor/Clinic & International calls",
+            "Beverages, minibar consumption & personal expenses",
+            "Gratuities / tipping"
+          ],
+          "cabins": [
+            {
+              "id": "triple-cabin",
+              "name": "Triple Occupancy Cabin",
+              "priceDelta": -25,
+              "desc": "19 m² cabin with large panoramic sliding French balcony window."
+            },
+            {
+              "id": "double-cabin",
+              "name": "Double Cabin (19 m² · Sliding French Balcony)",
+              "priceDelta": 0,
+              "desc": "16 Double Cabins (19 m²) with panoramic sliding window, bathtub, safe & minibar."
+            },
+            {
+              "id": "single-cabin",
+              "name": "Single Occupancy Cabin",
+              "priceDelta": 413,
+              "desc": "Sole-occupancy panoramic cabin aboard the boutique JAZ Elite Viceroy."
+            },
+            {
+              "id": "suite-balcony",
+              "name": "Suite with Private Balcony (38 m²)",
+              "priceDelta": 350,
+              "desc": "21 Suites (14 connected to double cabins) with balcony, bathtub & separate shower cabin."
+            }
+          ],
+          "routeStops": [
+            {
+              "stop": "Luxor",
+              "day": "Day 1"
+            },
+            {
+              "stop": "West Bank → Edfu",
+              "day": "Day 2"
+            },
+            {
+              "stop": "Edfu & Kom Ombo",
+              "day": "Day 3"
+            },
+            {
+              "stop": "Aswan",
+              "day": "Day 4"
+            },
+            {
+              "stop": "Abu Simbel (Opt.)",
+              "day": "Day 5"
+            },
+            {
+              "stop": "Kom Ombo → Luxor",
+              "day": "Day 6"
+            },
+            {
+              "stop": "Luxor East",
+              "day": "Day 7"
+            },
+            {
+              "stop": "Check Out",
+              "day": "Day 8"
+            }
+          ],
+          "itinerary": [
+            {
+              "day": "Day 1",
+              "stop": "Luxor",
+              "title": "Check-In in Luxor & Afternoon at Leisure",
+              "meals": "Lunch · Dinner",
+              "desc": "Check in. 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. Overnight in Luxor."
+            },
+            {
+              "day": "Day 2",
+              "stop": "West Bank → Edfu",
+              "title": "Valley of the Kings, Memnon, Hatshepsut & Sail to Edfu via Esna",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:00 Breakfast. 07:00 Visit Valley of the Kings, Colossi of Memnon and Queen Hatshepsut Temple. 13:00 Lunch & Sail to Edfu via Esna. 16:30 Tea Time (On Sundeck). 19:00 Manager's Cocktail Party. 19:30 Dinner. Overnight in Edfu."
+            },
+            {
+              "day": "Day 3",
+              "stop": "Edfu & Kom Ombo",
+              "title": "Edfu Temple, Free Time in Kom Ombo & Galabya Party",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "06:30 Breakfast. 07:30 Visit Edfu Temple. 10:00 Sail to Kom Ombo. 13:00 Lunch. 16:30 Tea Time (on Sundeck). 17:00 Free Time (in Kom Ombo). 19:00 Sail to Aswan. 19:30 Dinner. 21:00 Galabya Party. Overnight in Aswan."
+            },
+            {
+              "day": "Day 4",
+              "stop": "Aswan",
+              "title": "High Dam, Unfinished Obelisk, Philae, Felucca & Botanical Garden",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "06:00 Breakfast. 07:30 Visits of Aswan (High Dam, Unfinished Obelisk and Philae Temple). 13:00 Lunch. 15:00 Felucca Ride & visit the botanical garden. 19:30 Dinner. 21:00 Nubian Show. Overnight in Aswan."
+            },
+            {
+              "day": "Day 5",
+              "stop": "Abu Simbel / Aswan",
+              "title": "Optional Visit to Abu Simbel Temple & Afternoon at Leisure",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "Breakfast. A.M. Visit to Abu Simbel Temple (Optional). 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. Overnight in Aswan."
+            },
+            {
+              "day": "Day 6",
+              "stop": "Kom Ombo & Edfu",
+              "title": "Kom Ombo Temple, Free Time in Edfu & Sail via Esna to Luxor",
+              "meals": "Breakfast · Lunch · Tea Time · Dinner",
+              "desc": "Early sail to Kom Ombo. 06:00 Breakfast. 07:00 Visit Kom Ombo Temple. 08:30 Sail to Edfu. 12:30 Lunch. 13:30 Free Time (in Edfu). 16:00 Sail to Luxor via Esna. 16:30 Tea Time (on Sundeck). 19:30 Dinner. 21:00 Galabya Party. Overnight in Luxor."
+            },
+            {
+              "day": "Day 7",
+              "stop": "Luxor East",
+              "title": "Karnak & Luxor Temples & Belly Dance / Dervish Show",
+              "meals": "Breakfast · Lunch · Dinner",
+              "desc": "07:00 Breakfast. 08:00 Visit Karnak & Luxor Temples. 13:00 Lunch. Afternoon free at leisure. 19:30 Dinner. 21:00 Belly Dance & Dervish Show. Overnight in Luxor."
+            },
+            {
+              "day": "Day 8",
+              "stop": "Disembarkation",
+              "title": "Morning Check-Out in Luxor",
+              "meals": "Breakfast",
+              "desc": "Check Out."
+            }
+          ]
+        }
+      ]
     }
   ],
   "dahabiyas": [
@@ -5981,6 +7329,97 @@
       "question": "Do I pay online immediately when submitting a booking request?",
       "answer": "No immediate online charge is made. Submitting the booking form reserves your preferred program and selected add-ons in our system so our travel concierge can confirm exact cabin availability and issue your secure travel dossier.",
       "enabled": true
+    },
+    {
+      "id": "faq-star-goddess-1",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Where does the Star Goddess cruise sail?",
+      "answer": "Sailing the Nile River between Aswan and Luxor, the Star Goddess stops at some of Egypt's most celebrated ancient sites, including the temples of Philae, Kom Ombo, and Edfu, as well as the legendary Karnak Temple complex and the Valley of the Kings."
+    },
+    {
+      "id": "faq-star-goddess-2",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "How do I get to the Star Goddess departure point?",
+      "answer": "The Star Goddess departs from either Aswan or Luxor depending on your chosen itinerary. Star Goddess docks in front of Luxor Temple, before Luxor Bridge, and docks in Aswan at Nile Dream Dock (in front of Aswan Sport Club). Round trip 7-night cruises embark and disembark from the same location. Trains, buses, and taxis are common ways to travel between Egyptian cities, and private transfers can be arranged with the help of our staff."
+    },
+    {
+      "id": "faq-star-goddess-3",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Is full board included on the Star Goddess cruise?",
+      "answer": "Yes, full board is included as part of all Star Goddess cruise bookings, covering all meals on board, from breakfast and lunch to dinner and afternoon tea. In-suite dining is also available until midnight."
+    },
+    {
+      "id": "faq-star-goddess-4",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Is Star Goddess cruise family-friendly?",
+      "answer": "Absolutely. The Star Goddess is an all-suites ship, ideal for families looking to explore Egypt's ancient wonders in comfort. On board, the whole family can enjoy the beautiful sun deck & barbecue lounge and nightly entertainment shows."
+    },
+    {
+      "id": "faq-star-goddess-5",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Do I need a visa and passport to travel to Egypt?",
+      "answer": "Citizens of countries in North America are required to obtain a visa prior to entry, with a renewable 30-day visa typically issued. A valid passport is mandatory and must be valid for at least six months beyond your expected departure date from Egypt."
+    },
+    {
+      "id": "faq-star-goddess-6",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Can my girlfriend stay with me on the cruise?",
+      "answer": "Foreign guests are welcome to board the cruise ship as unmarried couples without a marriage certificate. Egyptian citizens are required to present a marriage certificate per government law."
+    },
+    {
+      "id": "faq-star-goddess-7",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "When is the best time to cruise the Nile?",
+      "answer": "The best time to cruise the Nile is during the winter months from October to April, when temperatures are mild and pleasant. December through January are peak tourist months, so expect larger crowds at temple sites along the way."
+    },
+    {
+      "id": "faq-star-goddess-8",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "Do you organize sightseeing excursions?",
+      "answer": "Daily guided excursions are available throughout your cruise, taking you through the region's most extraordinary temples, ancient tombs, and historic ruins scattered along the banks of the Nile."
+    },
+    {
+      "id": "faq-star-goddess-9",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "What should I wear on the cruise and during shore excursions?",
+      "answer": "Light fabrics such as linen and cotton are ideal for the Egyptian climate. When visiting temples and historical sites, shoulders and knees should be covered out of respect for local customs. Comfortable walking shoes are also highly recommended."
+    },
+    {
+      "id": "faq-star-goddess-10",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "What vaccinations are recommended for travel to Egypt?",
+      "answer": "There are no compulsory vaccinations required for Egypt, however we recommend consulting your local travel clinic for up-to-date recommendations. Proof of yellow fever vaccination is required if travelling from or transiting through a country where yellow fever occurs."
+    },
+    {
+      "id": "faq-star-goddess-11",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "What language is spoken in Egypt?",
+      "answer": "Egyptian Arabic is the official language, with English widely used for tourism purposes. Onboard the cruise, our staff is ready to assist English-speaking guests throughout the journey."
+    },
+    {
+      "id": "faq-star-goddess-12",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "What currency is used in Egypt?",
+      "answer": "The official currency is the Egyptian Pound. Credit cards are accepted at most hotels, restaurants, and shops along the cruise route, with ATMs available at major banks in Aswan and Luxor."
+    },
+    {
+      "id": "faq-star-goddess-13",
+      "scope": "nile-cruises/sonesta-star-goddess-5-luxury-cruise",
+      "enabled": true,
+      "question": "How welcoming is Egypt to LGBTQ travelers?",
+      "answer": "Egypt maintains conservative cultural values and all visitors are encouraged to practice discretion, particularly at sites of antiquity and during day-to-day touring. Regardless of orientation, cultural sensitivity is advised throughout your journey."
     }
   ],
   "textOverrides": {
