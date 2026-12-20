@@ -609,12 +609,51 @@ const server = http.createServer(async (req, res) => {
           return;
         }
         const enquiry = validated.enquiry;
+        let recipientEmail = 'sales@niletrails.com';
         await enqueueDiskWrite(() => {
           const cms = readCmsFromDisk() || { version: 3, enquiries: [] };
           if (!Array.isArray(cms.enquiries)) cms.enquiries = [];
           cms.enquiries.unshift(enquiry);
+          if (cms?.settings?.contactEmail) recipientEmail = cms.settings.contactEmail;
           atomicWriteJson(CMS_FILE, cms);
         });
+        // Non-blocking optional email forward if RESEND_API_KEY or EMAIL_WEBHOOK_URL is configured on host
+        if (process.env.RESEND_API_KEY || process.env.EMAIL_WEBHOOK_URL) {
+          const subj = `[NileTrails Inquiry #${enquiry.id}] ${enquiry.clientName} — ${enquiry.vesselTitle}`;
+          const textBody = [
+            `Reference: #${enquiry.id}`,
+            `Page / Cruise: ${enquiry.vesselTitle}`,
+            `Name: ${enquiry.clientName}`,
+            `Email: ${enquiry.clientEmail}`,
+            `Phone: ${enquiry.clientPhone || '-'}`,
+            `Nationality: ${enquiry.nationality || '-'}`,
+            `Adults: ${enquiry.adults} | Children: ${enquiry.children}`,
+            `Arrival Date: ${enquiry.checkInDate || '-'}`,
+            `Message:\n${enquiry.notes || '-'}`
+          ].join('\n');
+          if (process.env.RESEND_API_KEY) {
+            fetch('https://api.resend.com/emails', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                from: process.env.RESEND_FROM || 'NileTrails Inquiries <onboarding@resend.dev>',
+                to: [recipientEmail],
+                reply_to: enquiry.clientEmail,
+                subject: subj,
+                text: textBody
+              })
+            }).catch(() => {});
+          } else if (process.env.EMAIL_WEBHOOK_URL) {
+            fetch(process.env.EMAIL_WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ to: recipientEmail, subject: subj, text: textBody, enquiry })
+            }).catch(() => {});
+          }
+        }
         sendJson(res, 201, { ok: true, enquiry });
       } catch (e) {
         sendJson(res, 400, { error: e.message });

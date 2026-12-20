@@ -746,16 +746,30 @@
     const waInquiryMsg = `Hello NileTrails! I would like to send an inquiry about ${pageTitleClean && pageTitleClean !== 'NileTrails' ? pageTitleClean : 'a Nile Cruise & Egypt Journey'}.`;
     const waFloatHref = buildWhatsAppUrl(waInquiryMsg);
     const waCtaLabel = s.whatsappCtaText || 'Send your inquiry';
+    const emailCtaLabel = s.emailCtaText || 'Send an email';
+    const hasContactEmail = Boolean(String(s.contactEmail || 'sales@niletrails.com').trim());
 
     return `
     ${liveSecWrap('footer', 'الفوتر ومعلومات التواصل والسوشيال', footerHtml)}
-    ${waFloatHref && !isPreviewFrame() ? `
-      <a class="nt-wa-float ${live ? 'is-live-edit' : ''}" href="${esc(waFloatHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(waCtaLabel)}"${live ? ' data-nt-wa-float-live="1"' : ''}>
-        <span class="nt-wa-ic" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.58 18.27c-.32.9-1.85 1.72-2.55 1.82-.65.1-1.48.14-2.38-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.73-.19-.25-1.54-2.05-1.54-3.91s.98-2.78 1.32-3.16c.35-.38.76-.48 1.01-.48.25 0 .5 0 .72.01.23.01.54-.09.85.65.32.76 1.08 2.63 1.17 2.82.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.63 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.73.44.1.16.1.92-.22 1.82z"/></svg>
-        </span>
-        <span class="nt-wa-label"${liveTextAttr('settings.whatsappCtaText')}>${esc(waCtaLabel)}</span>
-      </a>
+    ${(waFloatHref || hasContactEmail) && !isPreviewFrame() ? `
+      <div class="nt-float-stack ${live ? 'is-live-edit' : ''}" role="region" aria-label="Quick Contact Actions">
+        ${hasContactEmail ? `
+          <button type="button" class="nt-float-btn nt-email-float" id="nt-open-email-modal" aria-label="${esc(emailCtaLabel)}"${live ? ' data-nt-float-live="1"' : ''}>
+            <span class="nt-float-ic nt-email-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="nt-wa-label"${liveTextAttr('settings.emailCtaText')}>${esc(emailCtaLabel)}</span>
+          </button>
+        ` : ''}
+        ${waFloatHref ? `
+          <a class="nt-float-btn nt-wa-float" href="${esc(waFloatHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(waCtaLabel)}"${live ? ' data-nt-wa-float-live="1"' : ''}>
+            <span class="nt-float-ic nt-wa-ic" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.58 18.27c-.32.9-1.85 1.72-2.55 1.82-.65.1-1.48.14-2.38-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.73-.19-.25-1.54-2.05-1.54-3.91s.98-2.78 1.32-3.16c.35-.38.76-.48 1.01-.48.25 0 .5 0 .72.01.23.01.54-.09.85.65.32.76 1.08 2.63 1.17 2.82.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.63 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.73.44.1.16.1.92-.22 1.82z"/></svg>
+            </span>
+            <span class="nt-wa-label"${liveTextAttr('settings.whatsappCtaText')}>${esc(waCtaLabel)}</span>
+          </a>
+        ` : ''}
+      </div>
     ` : ''}
     ${isAdminAuthed() && s.showAdminBar !== false && !isPreviewFrame() && !live ? `
       <div class="floating-admin-bar" role="region" aria-label="Admin Quick Access">
@@ -5633,10 +5647,183 @@
       });
     });
 
-    // Floating WhatsApp button: avoid external jump while Live Edit is active
+    // Floating WhatsApp / Email buttons: avoid external actions while Live Edit is active
     $$('.nt-wa-float[data-nt-wa-float-live="1"]').forEach(el => {
       el.addEventListener('click', (e) => e.preventDefault());
     });
+
+    // Quick Email Inquiry Modal Form
+    const emailFloatBtn = $('#nt-open-email-modal');
+    if (emailFloatBtn && !isLiveEdit()) {
+      emailFloatBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        $('#nt-email-modal')?.remove();
+        const curSt = CMS.getState();
+        const toEmail = String(curSt.settings?.contactEmail || 'sales@niletrails.com').trim();
+        const pageCtx = String(document.title || 'NileTrails').split('|')[0].trim();
+        const todayIso = new Date().toISOString().split('T')[0];
+
+        const dlg = document.createElement('div');
+        dlg.id = 'nt-email-modal';
+        dlg.className = 'nt-email-modal';
+        dlg.setAttribute('role', 'dialog');
+        dlg.setAttribute('aria-modal', 'true');
+        dlg.setAttribute('aria-labelledby', 'nt-em-title');
+        dlg.innerHTML = `
+          <div class="nt-em-backdrop" data-em-close="1"></div>
+          <div class="nt-em-card">
+            <button type="button" class="nt-em-close" data-em-close="1" aria-label="Close email inquiry form">✕</button>
+            <div class="nt-em-head">
+              <span class="nt-em-eyebrow">✉ DIRECT EMAIL INQUIRY</span>
+              <h3 id="nt-em-title">Send Us an Email Inquiry</h3>
+              <p>Complete your details below and our travel specialist will reply to your inbox (<strong dir="ltr">${esc(toEmail)}</strong>).</p>
+            </div>
+            <form id="nt-quick-email-form" class="nt-em-form" novalidate>
+              <div class="nt-em-grid">
+                <label class="nt-em-field">
+                  <span>Full Name *</span>
+                  <input type="text" name="clientName" required placeholder="Your full name" autocomplete="name">
+                </label>
+                <label class="nt-em-field">
+                  <span>Email Address *</span>
+                  <input type="email" name="clientEmail" required placeholder="name@example.com" autocomplete="email" dir="ltr">
+                </label>
+                <label class="nt-em-field">
+                  <span>Phone Number *</span>
+                  <input type="tel" name="clientPhone" required placeholder="+1 / +44 / +20 ..." autocomplete="tel" dir="ltr">
+                </label>
+                <label class="nt-em-field">
+                  <span>Nationality *</span>
+                  <input type="text" name="nationality" required placeholder="e.g. British, American, German...">
+                </label>
+                <label class="nt-em-field">
+                  <span>Adults *</span>
+                  <input type="number" name="adults" min="1" max="30" value="2" required>
+                </label>
+                <label class="nt-em-field">
+                  <span>Children (if any)</span>
+                  <input type="number" name="children" min="0" max="20" value="0">
+                </label>
+                <label class="nt-em-field nt-em-full">
+                  <span>Arrival / Travel Date *</span>
+                  <input type="date" name="checkInDate" min="${todayIso}" required>
+                </label>
+                <label class="nt-em-field nt-em-full">
+                  <span>Your Message / Anything You Need *</span>
+                  <textarea name="notes" rows="3" required placeholder="Tell us what you are looking for (cruise, dates, cabin type, questions...)"></textarea>
+                </label>
+              </div>
+              <div id="nt-em-err" class="nt-em-err" role="alert" hidden></div>
+              <div class="nt-em-actions">
+                <button type="button" class="button btn-outline" data-em-close="1">Cancel</button>
+                <button type="submit" class="button btn-gold" id="nt-em-submit">✉ Send Email Inquiry ↗</button>
+              </div>
+            </form>
+          </div>
+        `;
+        document.body.appendChild(dlg);
+
+        const closeEm = () => {
+          document.removeEventListener('keydown', onEmKey);
+          dlg.remove();
+        };
+        const onEmKey = (ev) => {
+          if (ev.key === 'Escape') closeEm();
+        };
+        document.addEventListener('keydown', onEmKey);
+        $$('[data-em-close]', dlg).forEach(b => b.addEventListener('click', closeEm));
+
+        const qForm = $('#nt-quick-email-form', dlg);
+        qForm?.addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const errEl = $('#nt-em-err', dlg);
+          if (!qForm.reportValidity()) return;
+          const submitBtn = $('#nt-em-submit', dlg);
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+          }
+          if (errEl) errEl.hidden = true;
+          const fd = new FormData(qForm);
+          const refId = 'NT-MAIL-' + Math.floor(1000 + Math.random() * 9000);
+          const clientName = String(fd.get('clientName') || '').trim();
+          const clientEmail = String(fd.get('clientEmail') || '').trim();
+          const clientPhone = String(fd.get('clientPhone') || '').trim();
+          const nationality = String(fd.get('nationality') || '').trim();
+          const adults = Math.max(1, Number(fd.get('adults')) || 2);
+          const children = Math.max(0, Number(fd.get('children')) || 0);
+          const checkInDate = String(fd.get('checkInDate') || '').trim();
+          const notes = String(fd.get('notes') || '').trim();
+
+          const res = await CMS.submitEnquiry({
+            id: refId,
+            createdAt: new Date().toISOString().replace('T', ' ').slice(0, 16),
+            status: 'New',
+            vesselTitle: pageCtx && pageCtx !== 'NileTrails' ? pageCtx : 'Direct Email Inquiry',
+            programTitle: 'Floating Email Inquiry Form',
+            cabinName: 'On Request',
+            checkInDate,
+            adults,
+            children,
+            selectedAddons: [],
+            estimatedTotal: 'Email Inquiry',
+            clientName,
+            clientEmail,
+            clientPhone,
+            nationality,
+            notes
+          });
+
+          if (!res?.ok) {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '✉ Send Email Inquiry ↗';
+            }
+            if (errEl) {
+              errEl.textContent = res?.error || 'Could not send your inquiry right now. Please check your details and try again.';
+              errEl.hidden = false;
+            }
+            return;
+          }
+
+          const mailSubject = `NileTrails Inquiry #${refId} — ${clientName} (${checkInDate})`;
+          const mailBody = [
+            `Reference: #${refId}`,
+            `Page / Voyage: ${pageCtx}`,
+            `Name: ${clientName}`,
+            `Email: ${clientEmail}`,
+            `Phone: ${clientPhone}`,
+            `Nationality: ${nationality}`,
+            `Adults: ${adults}`,
+            `Children: ${children}`,
+            `Arrival Date: ${checkInDate}`,
+            ``,
+            `Message:`,
+            notes
+          ].join('\n');
+          const mailtoHref = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+          const waConfirmHref = buildWhatsAppUrl(`Hello NileTrails! I just sent email inquiry #${refId} (${clientName}, ${adults} Adults${children ? `, ${children} Children` : ''}, Arrival: ${checkInDate}).`);
+
+          const card = $('.nt-em-card', dlg);
+          if (card) {
+            card.innerHTML = `
+              <button type="button" class="nt-em-close" data-em-close="1" aria-label="Close">✕</button>
+              <div class="nt-em-done">
+                <div class="nt-em-done-ic">✓</div>
+                <span class="nt-em-eyebrow">INQUIRY SENT · #${esc(refId)}</span>
+                <h3>Thank you, ${esc(clientName)}!</h3>
+                <p>Your inquiry has been received by our Egypt travel specialists and recorded for <strong>${esc(toEmail)}</strong>. Arrival: <strong>${esc(checkInDate)}</strong> (${adults} Adult${adults > 1 ? 's' : ''}${children ? `, ${children} Child${children > 1 ? 'ren' : ''}` : ''}).</p>
+                <div class="nt-em-done-btns">
+                  <a href="${esc(mailtoHref)}" class="button btn-gold">✉ Open in Email App ↗</a>
+                  ${waConfirmHref ? `<a href="${esc(waConfirmHref)}" target="_blank" rel="noopener noreferrer" class="button btn-outline">💬 Chat on WhatsApp ↗</a>` : ''}
+                </div>
+              </div>
+            `;
+            $$('[data-em-close]', card).forEach(b => b.addEventListener('click', closeEm));
+          }
+        });
+      });
+    }
 
     // Trip Photo Gallery Lightbox for Visitors
     const galSec = $('#trip-gallery');
