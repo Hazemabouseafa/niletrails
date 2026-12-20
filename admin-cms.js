@@ -44,6 +44,14 @@ window.NileTrailsAdmin = (() => {
     ['Nile Sailing (Dahabiya)', 'assets/nile-sailing.webp'],
     ['Ancient Egyptian Temple', 'assets/egypt-temple.webp'],
     ['Luxury Nile Cruise Ship', 'assets/nile-cruise.webp'],
+    ['JAZ Elite Regent Exterior', 'assets/jaz-elite-regent.jpg'],
+    ['JAZ Elite Regent Sun Deck', 'assets/jaz-regent-sundeck.jpg'],
+    ['JAZ Elite Regent Lounge', 'assets/jaz-regent-lounge.jpg'],
+    ['JAZ Elite Regent Bar', 'assets/jaz-regent-bar.jpg'],
+    ['JAZ Elite Regent Suite', 'assets/jaz-regent-suite.jpg'],
+    ['JAZ Elite Viceroy Exterior', 'assets/jaz-elite-viceroy.jpg'],
+    ['JAZ Elite Viceroy Sun Deck', 'assets/jaz-viceroy-sundeck.jpg'],
+    ['JAZ Elite Viceroy Lounge', 'assets/jaz-viceroy-lounge.jpg'],
     ['Karnak Temple Complex', 'assets/sight-karnak.jpg'],
     ['Temple of Hatshepsut', 'assets/sight-hatshepsut.jpg'],
     ['Valley of the Queens', 'assets/sight-queens.jpg'],
@@ -273,6 +281,16 @@ window.NileTrailsAdmin = (() => {
             summer: { triple: Math.max(99, bp - 20), double: bp, single: Math.round(bp * 1.65) },
             winter: { triple: Math.round(bp * 1.25), double: Math.round(bp * 1.29), single: Math.round(bp * 1.98) }
           };
+        } else if (seg === 'gallery' && (!Array.isArray(cur.gallery) || !cur.gallery.length)) {
+          const leadImg = cur.image && !/\.(mp4|webm|mov|m4v|ogv)/i.test(cur.image) ? cur.image : 'assets/nile-cruise.webp';
+          const title = cur.title || cur.name || 'Nile Voyage';
+          const pool = [leadImg, 'assets/nile-cruise.webp', 'assets/nile-sailing.webp', 'assets/egypt-temple.webp'];
+          const seen = new Set();
+          cur.gallery = pool.filter(u => u && !seen.has(u) && seen.add(u)).map((u, idx) => ({
+            id: `gal-def-${idx + 1}`,
+            image: u,
+            caption: idx === 0 ? `${title} — Signature View` : `Onboard & Nile View ${idx + 1}`
+          }));
         }
         if (cur[seg] == null && createMissing) {
           cur[seg] = typeof parts[i + 1] === 'string' ? {} : [];
@@ -2749,11 +2767,24 @@ window.NileTrailsAdmin = (() => {
               `).join('')}
             </div>
           ` : ''}
+          <hr class="adm-sep">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div>
+              <strong style="font-size:13px;color:#0b2638">🖼 معرض صور الرحلة أسفل الـ Hero</strong>
+              <small style="display:block;color:#64748b">عدد الصور الحالي: ${(Array.isArray(v.gallery) && v.gallery.length) ? v.gallery.length : 'افتراضي (4)'}</small>
+            </div>
+            <button type="button" class="adm-btn-primary" id="btn-jump-vessel-gallery">🖼 إدارة ورفع صور المعرض</button>
+          </div>
         </form>
       `,
       footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-vessel-drawer-form" class="adm-btn-gold">حفظ وتحديث فوراً ✓</button>`,
       onOpen: (dlg) => {
         $('#btn-drawer-cancel', dlg)?.addEventListener('click', () => dlg.close());
+        $('#btn-jump-vessel-gallery', dlg)?.addEventListener('click', () => {
+          const coll = v.kind === 'dahabiya' ? 'dahabiyas' : 'cruises';
+          dlg.close();
+          openGalleryDrawer(st, `${coll}[id=${v.id}]`, targetOrCb);
+        });
         $$('[data-jump-prog]', dlg).forEach(btn => {
           btn.addEventListener('click', () => {
             const pid = btn.dataset.jumpProg;
@@ -2783,6 +2814,160 @@ window.NileTrailsAdmin = (() => {
           v.showOnHome = fd.get('showOnHome') === 'on';
           dlg.close();
           await finishSave(targetOrCb, `تم تحديث "${v.title}" بنجاح`, beforeSnap);
+        });
+      }
+    });
+  }
+
+  /**
+   * Opens slide-over Gallery Manager drawer for any trip/vessel/journey/page.
+   * Supports multi-image file upload, URL/preset selection, captions, reorder & delete.
+   */
+  function openGalleryDrawer(st, basePath, targetOrCb) {
+    const res = resolvePathContainer(st, `${basePath}.gallery`, true);
+    const owner = res?.container;
+    if (!owner) return;
+    const beforeSnap = captureSnapshot();
+    const initialArr = Array.isArray(owner.gallery) ? owner.gallery : [];
+    const items = initialArr.map((it, idx) => (
+      typeof it === 'string'
+        ? { id: `gal-${idx + 1}`, image: it, caption: `${owner.title || owner.name || 'Voyage'} — Photo ${idx + 1}` }
+        : {
+            id: it?.id || `gal-${idx + 1}`,
+            image: it?.image || it?.url || 'assets/nile-sailing.webp',
+            caption: it?.caption || it?.title || `${owner.title || owner.name || 'Voyage'} — Photo ${idx + 1}`
+          }
+    ));
+
+    openSlideDrawer({
+      title: `🖼 إدارة معرض الصور (Gallery): ${owner.title || owner.name || basePath}`,
+      subtitle: 'إضافة، رفع متعدد، ترتيب، تعديل أو حذف صور المعرض أسفل البانر مباشرة',
+      bodyHtml: `
+        <form id="adm-gallery-drawer-form" class="adm-drawer-form">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:14px">
+            <div>
+              <strong style="font-size:13px;color:#0b2638">رفع صور جديدة للمعرض مباشرة</strong>
+              <small style="display:block;color:#64748b;font-size:11.5px">يمكنك اختيار صورة واحدة أو عدة صور دفعة واحدة</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <label class="adm-btn-gold" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px">
+                <input type="file" id="adm-gal-multi-upload" accept="image/*" multiple hidden>
+                <span>📤 رفع صور (صورة أو أكثر)</span>
+              </label>
+              <button type="button" class="adm-btn-outline-sm" id="adm-gal-add-empty">+ إضافة عنصر بالرابط</button>
+            </div>
+          </div>
+          <div id="adm-gal-rows" style="display:grid;gap:12px"></div>
+        </form>
+      `,
+      footerHtml: `<button type="button" class="adm-btn-outline" id="btn-drawer-cancel">إلغاء</button><button type="submit" form="adm-gallery-drawer-form" class="adm-btn-gold">حفظ معرض الصور (${items.length}) ✓</button>`,
+      onOpen: (dlg) => {
+        const rowsHost = $('#adm-gal-rows', dlg);
+        const submitBtn = $('button[type="submit"][form="adm-gallery-drawer-form"]', dlg);
+
+        const syncSubmitLabel = () => {
+          if (submitBtn) submitBtn.textContent = `حفظ معرض الصور (${items.length}) ✓`;
+        };
+
+        const captureInputsToItems = () => {
+          $$('[data-gal-row]', rowsHost).forEach(row => {
+            const idx = Number(row.dataset.galRow);
+            if (!Number.isInteger(idx) || !items[idx]) return;
+            const urlInp = $('input[name="galImg"]', row);
+            const capInp = $('input[name="galCap"]', row);
+            if (urlInp) items[idx].image = urlInp.value.trim();
+            if (capInp) items[idx].caption = capInp.value.trim();
+          });
+        };
+
+        const paintRows = () => {
+          syncSubmitLabel();
+          if (!items.length) {
+            rowsHost.innerHTML = `<div style="padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;color:#64748b;font-size:13px">لا توجد صور حالياً في هذا المعرض — اضغط "📤 رفع صور" أو "+ إضافة عنصر بالرابط" لإضافة صور.</div>`;
+            return;
+          }
+          rowsHost.innerHTML = items.map((it, idx) => `
+            <div class="adm-gal-row" data-gal-row="${idx}" style="border:1px solid #dbe4ec;border-radius:12px;padding:12px;background:#fff;display:grid;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <strong style="font-size:12.5px;color:#0b2638">صورة #${idx + 1}</strong>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="adm-btn-outline-sm" data-gal-move="-1" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''}>▲</button>
+                  <button type="button" class="adm-btn-outline-sm" data-gal-move="1" data-idx="${idx}" ${idx === items.length - 1 ? 'disabled' : ''}>▼</button>
+                  <button type="button" class="adm-btn-outline-sm" data-gal-del="${idx}" style="color:#b91c1c;border-color:#fecaca">🗑 حذف</button>
+                </div>
+              </div>
+              ${mediaFieldHtml('galImg', 'الصورة (رفع أو اختيار أو رابط)', it.image, false)}
+              <label style="font-size:12px;font-weight:700;color:#334155">وصف الصورة (Caption)
+                <input type="text" name="galCap" value="${esc(it.caption)}" placeholder="وصف مختصر للصورة يظهر للزائر" style="margin-top:4px;width:100%">
+              </label>
+            </div>
+          `).join('');
+          bindMediaUploadFields(rowsHost);
+          $$('[data-gal-move]', rowsHost).forEach(b => {
+            b.addEventListener('click', () => {
+              captureInputsToItems();
+              const idx = Number(b.dataset.idx);
+              const next = idx + Number(b.dataset.galMove);
+              if (next < 0 || next >= items.length) return;
+              const [moved] = items.splice(idx, 1);
+              items.splice(next, 0, moved);
+              paintRows();
+            });
+          });
+          $$('[data-gal-del]', rowsHost).forEach(b => {
+            b.addEventListener('click', () => {
+              captureInputsToItems();
+              const idx = Number(b.dataset.galDel);
+              items.splice(idx, 1);
+              paintRows();
+            });
+          });
+        };
+
+        paintRows();
+
+        $('#adm-gal-add-empty', dlg)?.addEventListener('click', () => {
+          captureInputsToItems();
+          items.push({
+            id: `gal-${Date.now().toString(36)}-${items.length + 1}`,
+            image: 'assets/nile-sailing.webp',
+            caption: `${owner.title || owner.name || 'Voyage'} — Photo ${items.length + 1}`
+          });
+          paintRows();
+        });
+
+        $('#adm-gal-multi-upload', dlg)?.addEventListener('change', async (ev) => {
+          const files = [...(ev.target.files || [])];
+          if (!files.length) return;
+          captureInputsToItems();
+          showToast(`جاري رفع ${files.length} صورة...`);
+          let okCount = 0;
+          for (const f of files) {
+            try {
+              const url = await uploadMediaFile(f);
+              const cleanName = String(f.name || '').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+              items.push({
+                id: `gal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`,
+                image: url,
+                caption: cleanName || `${owner.title || owner.name || 'Voyage'} — Photo ${items.length + 1}`
+              });
+              okCount++;
+            } catch (err) {
+              showToast(err.message || `تعذر رفع ${f.name}`, 'error');
+            }
+          }
+          ev.target.value = '';
+          paintRows();
+          if (okCount) showToast(`تم رفع ${okCount} صورة بنجاح ✓`);
+        });
+
+        $('#btn-drawer-cancel', dlg)?.addEventListener('click', () => dlg.close());
+        $('#adm-gallery-drawer-form', dlg)?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          captureInputsToItems();
+          owner.gallery = items.filter(it => it && String(it.image || '').trim());
+          dlg.close();
+          await finishSave(targetOrCb, `تم حفظ معرض الصور (${owner.gallery.length} صورة) ✓`, beforeSnap);
         });
       }
     });
@@ -4434,6 +4619,9 @@ window.NileTrailsAdmin = (() => {
     if (targetId === 'tripadvisorReviews' || targetId === 'tripadvisor') {
       return openTripadvisorDrawer(st, targetCb);
     }
+    if (targetId.startsWith('gallery:')) {
+      return openGalleryDrawer(st, targetId.slice(8), targetCb);
+    }
     if (targetId.startsWith('create:')) {
       const [, kind, ...argParts] = targetId.split(':');
       const arg = argParts.join(':') || '';
@@ -5263,6 +5451,7 @@ window.NileTrailsAdmin = (() => {
             <label>البريد الإلكتروني <input type="email" name="contactEmail" value="${esc(s.contactEmail)}" dir="ltr"></label>
             <label>رقم الهاتف <input type="text" name="contactPhone" value="${esc(s.contactPhone)}" dir="ltr"></label>
             <label>رقم واتساب الرسمي (بالمفتاح الدولي) <input type="text" name="whatsapp" value="${esc(s.whatsapp || s.contactPhone || '')}" placeholder="+201005558899" dir="ltr"></label>
+            <label>نص زر واتساب الطائر <input type="text" name="whatsappCtaText" value="${esc(s.whatsappCtaText || 'Send your inquiry')}" placeholder="Send your inquiry" dir="ltr"></label>
             <label class="full-col">رابط فيديو يوتيوب (مصدر البرامج) <input type="text" name="youtubeHeroUrl" value="${esc(s.youtubeHeroUrl || '')}" dir="ltr"></label>
           </div>
 
@@ -6304,6 +6493,7 @@ window.NileTrailsAdmin = (() => {
           contactEmail: fd.get('contactEmail'),
           contactPhone: fd.get('contactPhone'),
           whatsapp: fd.get('whatsapp') || fd.get('contactPhone'),
+          whatsappCtaText: String(fd.get('whatsappCtaText') || 'Send your inquiry').trim() || 'Send your inquiry',
           youtubeHeroUrl: fd.get('youtubeHeroUrl'),
           showAdminBar: fd.get('showAdminBar') === 'on'
         };

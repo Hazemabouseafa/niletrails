@@ -177,16 +177,114 @@
     'addons': { id: 'addon-new', title: 'New Program Extension', category: 'VIP Extension', duration: '1 Day', price: 180, priceUnit: 'per person', summary: 'Tailored extension — click to edit inline.', image: 'assets/egypt-temple.webp', enabled: true, showOnHome: true },
     'sightseeingPlaces': { id: 'sight-new', slug: 'new-excursion', title: 'New Guided Excursion', location: 'Luxor – East Bank', duration: 'Half Day', price: 85, priceUnit: 'person', shortDesc: 'Private guided tour — click to edit inline.', image: 'assets/sight-karnak.jpg', enabled: true },
     'experiences': { id: 'exp-new', title: 'New Nile Experience', desc: 'Explore the river at your own pace.', url: 'nile-cruises', image: 'assets/nile-sailing.webp' },
-    'items': { num: '01', title: 'New Featured Experience', desc: 'Click to edit title, image and description — a dedicated link & page are created automatically.', text: 'Click to edit title, image and description.', image: 'assets/nile-sailing.webp' }
+    'items': { num: '01', title: 'New Featured Experience', desc: 'Click to edit title, image and description — a dedicated link & page are created automatically.', text: 'Click to edit title, image and description.', image: 'assets/nile-sailing.webp' },
+    'gallery': { id: 'gal-new', image: 'assets/nile-sailing.webp', caption: 'Onboard View — click to upload or edit photo' }
   };
+
+  function buildDefaultGalleryForBasePath(listPath = '') {
+    const cleanBase = String(listPath || '').replace(/\.gallery$/, '');
+    const st = CMS.getState();
+    let entity = null;
+    const m = cleanBase.match(/^(cruises|dahabiyas|journeys|customPages|destinations)\[id=([^\]]+)\]$/);
+    if (m) {
+      entity = (st[m[1]] || []).find(x => String(x.id) === m[2]) || null;
+    }
+    const leadImg = (entity?.image && !isVideoMediaUrl(entity.image)) ? entity.image : (cleanBase.startsWith('dahabiyas') ? IMG.sailing : IMG.cruise);
+    const title = entity?.title || entity?.name || 'Nile Voyage';
+    const rawPool = [
+      { image: leadImg, caption: `${title} — Signature View` },
+      { image: IMG.cruise, caption: 'Panoramic Nile Cruise & Sun Deck' },
+      { image: IMG.sailing, caption: 'Sailing the Nile Between Luxor & Aswan' },
+      { image: IMG.temple, caption: 'Guided Temple & Monument Excursions' }
+    ];
+    const seen = new Set();
+    return rawPool.filter(it => {
+      const k = String(it.image || '').trim();
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    }).map((it, i) => ({ id: `gal-def-${i + 1}`, image: it.image, caption: it.caption }));
+  }
 
   function getSampleForListPath(listPath, fallbackKey = '', basePrice = 750) {
     if (fallbackKey === 'DEFAULT_FACILITIES') return [...(CMS.DEFAULT_FACILITIES || [FALLBACK_SAMPLES.facilities])];
+    if (fallbackKey === 'DEFAULT_GALLERY') return buildDefaultGalleryForBasePath(listPath);
     if (fallbackKey === 'signaturePoints') return [...DEFAULT_SIG_POINTS];
     if (fallbackKey === 'DEFAULT_HOME_EXPERIENCES') return JSON.parse(JSON.stringify(DEFAULT_HOME_EXPERIENCES));
     if (fallbackKey === 'cabins') return getDefaultCabinsForPrice(basePrice);
     const tail = String(listPath || '').split('.').pop();
     return FALLBACK_SAMPLES[fallbackKey] || FALLBACK_SAMPLES[tail] || 'New Element — click to edit';
+  }
+
+  function renderTripGallery(entity, basePath = '', eyebrowText = 'ONBOARD & VOYAGE GALLERY') {
+    if (!entity) return '';
+    const hasCustomGal = Array.isArray(entity.gallery) && entity.gallery.length > 0;
+    const rawList = hasCustomGal
+      ? entity.gallery
+      : buildDefaultGalleryForBasePath(basePath ? `${basePath}.gallery` : '');
+    const normalized = rawList.map((item, idx) => {
+      if (typeof item === 'string') return { id: `gal-${idx + 1}`, image: item, caption: `${entity.title || entity.name || 'Voyage'} — Photo ${idx + 1}` };
+      return {
+        id: item?.id || `gal-${idx + 1}`,
+        image: item?.image || item?.url || IMG.sailing,
+        caption: item?.caption || item?.title || `${entity.title || entity.name || 'Voyage'} — Photo ${idx + 1}`
+      };
+    });
+    if (!normalized.length && !isLiveEdit()) return '';
+    const galListPath = basePath ? `${basePath}.gallery` : '';
+    const galFallbackKey = hasCustomGal ? '' : 'DEFAULT_GALLERY';
+    const countLabel = `${normalized.length} ${normalized.length === 1 ? 'Photo' : 'Photos'}`;
+    const lbPayload = JSON.stringify(normalized.map(x => ({ image: x.image, caption: x.caption })));
+
+    const galClass = normalized.length === 1
+      ? 'is-one'
+      : normalized.length === 2
+        ? 'is-two'
+        : normalized.length === 3
+          ? 'is-three'
+          : normalized.length === 4
+            ? 'is-four'
+            : normalized.length === 5
+              ? 'is-mosaic'
+              : normalized.length === 6
+                ? 'is-six'
+                : 'is-grid';
+    const hasFeat = normalized.length === 3 || normalized.length === 5 || normalized.length >= 7;
+
+    return `
+      <section class="nt-trip-gallery wrap" id="trip-gallery" aria-label="Trip Photo Gallery">
+        ${galListPath ? liveActionBar(`معرض صور الرحلة (${normalized.length} صور) — اضغط على أي صورة للتعديل أو الرفع`, [
+          { target: `gallery:${basePath}`, label: '🖼 إدارة ورفع صور المعرض (Gallery)', primary: true }
+        ]) : ''}
+        <div class="nt-gal-head">
+          <div>
+            ${label(eyebrowText)}
+            <h2 class="nt-gal-title">Visual Highlights &amp; <em>Ship Gallery.</em></h2>
+          </div>
+          <button type="button" class="nt-gal-open-all" data-open-lightbox="0" aria-label="View all ${normalized.length} photos">
+            <span>🖼 View All ${esc(countLabel)}</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <script type="application/json" class="nt-gal-json">${lbPayload.replace(/</g, '\\u003c')}</script>
+        <div class="nt-gal-grid ${galClass}">
+          ${normalized.map((item, idx) => {
+            const mediaPath = galListPath ? `${galListPath}.${idx}.image` : '';
+            const capPath = galListPath ? `${galListPath}.${idx}.caption` : '';
+            return `
+              <figure class="nt-gal-card ${idx === 0 && hasFeat ? 'is-featured' : ''}" data-open-lightbox="${idx}"${galListPath ? liveListAttr(galListPath, 'idx:' + idx, 'صورة معرض', { fallbackKey: galFallbackKey, preview: item.caption }) : ''}>
+                <div class="nt-gal-media">
+                  ${photo(item.image, item.caption, '', idx < 6, mediaPath)}
+                  ${!isLiveEdit() ? '<span class="nt-gal-zoom" aria-hidden="true">⤢</span>' : ''}
+                </div>
+                <figcaption class="nt-gal-cap"${capPath ? liveTextAttr(capPath) : ''}>${esc(item.caption)}</figcaption>
+              </figure>
+            `;
+          }).join('')}
+        </div>
+        ${galListPath ? liveListAddBtn(galListPath, 'صورة للمعرض', galFallbackKey) : ''}
+      </section>
+    `;
   }
 
   function liveListAttr(listPath, itemKey, kindLabel = 'عنصر', opts = {}) {
@@ -644,8 +742,21 @@
       </div>
     </footer>`;
 
+    const pageTitleClean = String(document.title || 'NileTrails').split('|')[0].trim();
+    const waInquiryMsg = `Hello NileTrails! I would like to send an inquiry about ${pageTitleClean && pageTitleClean !== 'NileTrails' ? pageTitleClean : 'a Nile Cruise & Egypt Journey'}.`;
+    const waFloatHref = buildWhatsAppUrl(waInquiryMsg);
+    const waCtaLabel = s.whatsappCtaText || 'Send your inquiry';
+
     return `
     ${liveSecWrap('footer', 'الفوتر ومعلومات التواصل والسوشيال', footerHtml)}
+    ${waFloatHref && !isPreviewFrame() ? `
+      <a class="nt-wa-float ${live ? 'is-live-edit' : ''}" href="${esc(waFloatHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(waCtaLabel)}"${live ? ' data-nt-wa-float-live="1"' : ''}>
+        <span class="nt-wa-ic" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16.04 29C23.22 29 29.04 23.18 29.04 16S23.22 3 16.04 3zm7.58 18.27c-.32.9-1.85 1.72-2.55 1.82-.65.1-1.48.14-2.38-.15-.55-.17-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.73-.19-.25-1.54-2.05-1.54-3.91s.98-2.78 1.32-3.16c.35-.38.76-.48 1.01-.48.25 0 .5 0 .72.01.23.01.54-.09.85.65.32.76 1.08 2.63 1.17 2.82.1.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.63 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.25-.38.51-.32.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.73.44.1.16.1.92-.22 1.82z"/></svg>
+        </span>
+        <span class="nt-wa-label"${liveTextAttr('settings.whatsappCtaText')}>${esc(waCtaLabel)}</span>
+      </a>
+    ` : ''}
     ${isAdminAuthed() && s.showAdminBar !== false && !isPreviewFrame() && !live ? `
       <div class="floating-admin-bar" role="region" aria-label="Admin Quick Access">
         <button type="button" class="fab-edit-btn ${live ? 'active' : ''}" data-toggle-live-edit="${live ? 'false' : 'true'}">
@@ -1253,6 +1364,7 @@
           { target: `page-options:${curScope}`, label: '⚙ خيارات وبلوكات الصفحة' },
           { target: `vessel:${vessel.id}`, label: `✏ بيانات المركب (${cur}${vessel.basePrice || activeProg.basePrice})` }
         ])}
+        ${renderTripGallery(vessel, vPath, isCruise ? 'NILE CRUISE PHOTO GALLERY' : 'DAHABIYA PHOTO GALLERY')}
         <section class="about-split wrap section-space" id="overview">
           <div class="about-image">${photo(vessel.image || IMG.cruise, vessel.title, '', false, `${vPath}.image`)}</div>
           <div>
@@ -1296,6 +1408,8 @@
         { target: `page-options:${curScope}`, label: '⚙ نوع وخيارات الصفحة (🚢 كروز ⇄ 📄 عادية)' },
         { target: `create:program:${vessel.id}`, label: '+ إضافة برنامج جديد' }
       ])}
+
+      ${renderTripGallery(vessel, vPath, isCruise ? 'NILE CRUISE PHOTO GALLERY' : 'DAHABIYA PHOTO GALLERY')}
 
       <!-- STICKY SECTION JUMP BAR (like nilecruisetrips.com) -->
       ${cs.subnav !== false ? `<nav class="nct-subnav" aria-label="Cruise sections">` : `<nav class="nct-subnav" aria-label="Cruise sections" hidden>`}
@@ -2337,6 +2451,8 @@
         { target: 'create:page:cruise', label: '+ صفحة كروز جديدة 🚢' }
       ])}
 
+      ${renderTripGallery(page, basePath, 'CRUISE PHOTO GALLERY')}
+
       ${cs.subnav !== false ? `
       <nav class="nct-subnav" aria-label="Cruise sections">
         <div class="wrap nct-subnav-inner">
@@ -2752,7 +2868,8 @@
   function journeyDetail(j) {
     const st = CMS.getState();
     const journeys = (st.journeys || []).filter(x => x.enabled !== false);
-    return `${pageHero(`<span${liveTextAttr(j.id ? `journeys[id=${j.id}].name` : '')}>${esc(j.name)}</span>`, 'TAILOR-MADE JOURNEY', `<span${liveTextAttr(j.id ? `journeys[id=${j.id}].route` : '')}>${esc(j.route)}</span>`, j.image, isVideoMediaUrl(j.image) ? j.image : V + 'hero-cruise-2.mp4', { bgMediaPath: j.id ? `journeys[id=${j.id}].image` : '' })}${liveActionBar(`تحرير برنامج الرحلة: ${j.name}`, [{ target: `collection:journeys:${j.id || j.slug}`, label: '✏ تعديل هذه الرحلة', primary: true }])}<section class="wrap journey-detail section-space"><div class="editorial-lede">${label('A JOURNEY TO MAKE YOUR OWN')}<h2>Explore more, <em>your way.</em></h2><p${liveTextAttr(j.id ? `journeys[id=${j.id}].summary` : '')}>${esc(j.summary)} We can adapt the pace, accommodation, Nile sailing experience and extensions to suit you.</p></div><div class="journey-details-grid"><div><h3>The journey at a glance</h3><div class="route-steps">${j.route.split(' · ').map((r, i) => `<div><span>0${i + 1}</span><strong>${esc(r)}</strong></div>`).join('')}</div><h3>Shape this experience around you</h3><p>Prefer longer on the river? Want time for a different part of Egypt? Each route is a suggested direction — not a rigid departure or fixed tour.</p></div><aside class="journey-aside"><h3>Your route. Your rhythm.</h3><p>Our travel designer will help turn this journey concept into a personalised itinerary.</p>${button('Customise This Journey', `plan-your-journey?interest=journey&experience=${j.slug}`, 'btn-gold')}</aside></div></section><section class="wrap related-section">${sectionTitle('KEEP DISCOVERING', 'More ideas, <em>more possibilities.</em>')}<div class="card-grid three">${journeys.filter(x => x.slug !== j.slug).slice(0, 3).map(x => miniCard(x, 'journey', false, { pageScoped: true })).join('')}</div></section>`;
+    const jPath = j.id ? `journeys[id=${j.id}]` : '';
+    return `${pageHero(`<span${liveTextAttr(jPath ? `${jPath}.name` : '')}>${esc(j.name)}</span>`, 'TAILOR-MADE JOURNEY', `<span${liveTextAttr(jPath ? `${jPath}.route` : '')}>${esc(j.route)}</span>`, j.image, isVideoMediaUrl(j.image) ? j.image : V + 'hero-cruise-2.mp4', { bgMediaPath: jPath ? `${jPath}.image` : '' })}${liveActionBar(`تحرير برنامج الرحلة: ${j.name}`, [{ target: `collection:journeys:${j.id || j.slug}`, label: '✏ تعديل هذه الرحلة', primary: true }])}${renderTripGallery(j, jPath, 'JOURNEY PHOTO GALLERY')}<section class="wrap journey-detail section-space"><div class="editorial-lede">${label('A JOURNEY TO MAKE YOUR OWN')}<h2>Explore more, <em>your way.</em></h2><p${liveTextAttr(jPath ? `${jPath}.summary` : '')}>${esc(j.summary)} We can adapt the pace, accommodation, Nile sailing experience and extensions to suit you.</p></div><div class="journey-details-grid"><div><h3>The journey at a glance</h3><div class="route-steps">${j.route.split(' · ').map((r, i) => `<div><span>0${i + 1}</span><strong>${esc(r)}</strong></div>`).join('')}</div><h3>Shape this experience around you</h3><p>Prefer longer on the river? Want time for a different part of Egypt? Each route is a suggested direction — not a rigid departure or fixed tour.</p></div><aside class="journey-aside"><h3>Your route. Your rhythm.</h3><p>Our travel designer will help turn this journey concept into a personalised itinerary.</p>${button('Customise This Journey', `plan-your-journey?interest=journey&experience=${j.slug}`, 'btn-gold')}</aside></div></section><section class="wrap related-section">${sectionTitle('KEEP DISCOVERING', 'More ideas, <em>more possibilities.</em>')}<div class="card-grid three">${journeys.filter(x => x.slug !== j.slug).slice(0, 3).map(x => miniCard(x, 'journey', false, { pageScoped: true })).join('')}</div></section>`;
   }
 
   function destinationsPage() {
@@ -2782,7 +2899,7 @@
     const st = CMS.getState();
     const journeys = (st.journeys || []).filter(j => j.enabled !== false);
     const selected = journeys.filter(j => j.route.toLowerCase().includes(d.name.split(' ')[0].toLowerCase())).slice(0, 2);
-    return `${pageHero(`<span${liveTextAttr(d.id ? `destinations[id=${d.id}].name` : '')}>${esc(d.name)}</span>`, 'BEYOND THE NILE', esc(d.subtitle), d.image, isVideoMediaUrl(d.image) ? d.image : V + 'hero-cruise-3.mp4', { bgMediaPath: d.id ? `destinations[id=${d.id}].image` : '' })}${liveActionBar(`تحرير الوجهة: ${d.name}`, [{ target: `collection:destinations:${d.id || d.slug}`, label: '✏ تعديل هذه الوجهة', primary: true }])}<section class="wrap section-space"><div class="editorial-lede">${label('DISCOVER THIS DESTINATION')}<h2>Every place has <em>a story.</em></h2><p${liveTextAttr(d.id ? `destinations[id=${d.id}].desc` : '')}>${esc(d.desc)}</p></div><div class="destination-detail-columns"><article><h3>Discover</h3><p>Explore the landscape, local culture and experiences that make ${esc(d.name)} distinctive. Travel details can be adjusted to your pace and interests.</p><h3>Experiences</h3><p>History, nature, food and local encounters can all add a richer perspective to your journey.</p><h3>Stay & travel</h3><p>Accommodation and transport recommendations will be matched to your travel dates and preferences.</p><h3>Suggested Journeys</h3><div class="related-journey-list">${(selected.length ? selected : journeys.slice(0, 2)).map(j => `<a href="${p('journeys/' + j.slug)}">${esc(j.name)}<span>↗</span></a>`).join('')}</div></article><aside class="destination-photo">${photo(IMG.sailing, 'Sailing on the Nile')}<div>Make this a part of your journey.${button('Plan Your Journey', 'plan-your-journey', 'btn-gold')}</div></aside></div></section>`;
+    return `${pageHero(`<span${liveTextAttr(d.id ? `destinations[id=${d.id}].name` : '')}>${esc(d.name)}</span>`, 'BEYOND THE NILE', esc(d.subtitle), d.image, isVideoMediaUrl(d.image) ? d.image : V + 'hero-cruise-3.mp4', { bgMediaPath: d.id ? `destinations[id=${d.id}].image` : '' })}${liveActionBar(`تحرير الوجهة: ${d.name}`, [{ target: `collection:destinations:${d.id || d.slug}`, label: '✏ تعديل هذه الوجهة', primary: true }])}${renderTripGallery(d, d.id ? `destinations[id=${d.id}]` : '', 'DESTINATION PHOTO GALLERY')}<section class="wrap section-space"><div class="editorial-lede">${label('DISCOVER THIS DESTINATION')}<h2>Every place has <em>a story.</em></h2><p${liveTextAttr(d.id ? `destinations[id=${d.id}].desc` : '')}>${esc(d.desc)}</p></div><div class="destination-detail-columns"><article><h3>Discover</h3><p>Explore the landscape, local culture and experiences that make ${esc(d.name)} distinctive. Travel details can be adjusted to your pace and interests.</p><h3>Experiences</h3><p>History, nature, food and local encounters can all add a richer perspective to your journey.</p><h3>Stay & travel</h3><p>Accommodation and transport recommendations will be matched to your travel dates and preferences.</p><h3>Suggested Journeys</h3><div class="related-journey-list">${(selected.length ? selected : journeys.slice(0, 2)).map(j => `<a href="${p('journeys/' + j.slug)}">${esc(j.name)}<span>↗</span></a>`).join('')}</div></article><aside class="destination-photo">${photo(IMG.sailing, 'Sailing on the Nile')}<div>Make this a part of your journey.${button('Plan Your Journey', 'plan-your-journey', 'btn-gold')}</div></aside></div></section>`;
   }
 
   function storyList() {
@@ -4805,14 +4922,18 @@
         body = home();
         title = 'Sailing the Nile';
         break;
-      case 'nile-cruises':
+      case 'nile-cruises': {
+        const crObj = seg[1] ? (st.cruises || []).find(v => v.slug === seg[1]) : null;
         body = seg[1] ? detail('cruise', seg[1]) : listings('cruise');
-        title = 'Nile Cruises & Programs';
+        title = crObj?.title || 'Nile Cruises & Programs';
         break;
-      case 'dahabiyas':
+      }
+      case 'dahabiyas': {
+        const dhObj = (seg[1] && seg[1] !== 'why-sail-by-dahabiya') ? (st.dahabiyas || []).find(v => v.slug === seg[1]) : null;
         body = seg[1] ? (seg[1] === 'why-sail-by-dahabiya' ? whyDahabiya() : detail('dahabiya', seg[1])) : listings('dahabiya');
-        title = 'Dahabiyas & Programs';
+        title = seg[1] === 'why-sail-by-dahabiya' ? 'Why Sail by Dahabiya' : (dhObj?.title || 'Dahabiyas & Programs');
         break;
+      }
       case 'journeys': {
         let j = (st.journeys || []).find(x => x.slug === seg[1] && (isLiveEdit() || x.enabled !== false));
         body = seg[1] ? (j ? journeyDetail(j) : notfound()) : journeyListing();
@@ -5462,7 +5583,7 @@
           const kind = btn.dataset.liveKind || 'عنصر جديد';
           const fbKey = btn.dataset.liveFallback || '';
           const bp = btn.dataset.liveBasePrice || 750;
-          const fbData = (fbKey === 'DEFAULT_FACILITIES' || fbKey === 'signaturePoints' || fbKey === 'cabins')
+          const fbData = (fbKey === 'DEFAULT_FACILITIES' || fbKey === 'DEFAULT_GALLERY' || fbKey === 'signaturePoints' || fbKey === 'cabins')
             ? getSampleForListPath(listPath, fbKey, bp)
             : undefined;
           let sampleItem = getSampleForListPath(listPath, fbKey, bp);
@@ -5511,6 +5632,84 @@
         await adm?.moveHomeSection?.(secId, Number(dirStr), () => route());
       });
     });
+
+    // Floating WhatsApp button: avoid external jump while Live Edit is active
+    $$('.nt-wa-float[data-nt-wa-float-live="1"]').forEach(el => {
+      el.addEventListener('click', (e) => e.preventDefault());
+    });
+
+    // Trip Photo Gallery Lightbox for Visitors
+    const galSec = $('#trip-gallery');
+    if (galSec && !isLiveEdit()) {
+      let galItems = [];
+      try {
+        galItems = JSON.parse($('.nt-gal-json', galSec)?.textContent || '[]');
+      } catch {
+        galItems = [];
+      }
+      if (galItems.length) {
+        const openLightbox = (startIdx = 0) => {
+          let curIdx = ((Number(startIdx) || 0) + galItems.length) % galItems.length;
+          $('#nt-gal-lightbox')?.remove();
+          const modal = document.createElement('div');
+          modal.id = 'nt-gal-lightbox';
+          modal.className = 'nt-gal-lightbox';
+          modal.setAttribute('role', 'dialog');
+          modal.setAttribute('aria-modal', 'true');
+          modal.setAttribute('aria-label', 'Trip Photo Gallery Preview');
+          modal.innerHTML = `
+            <div class="nt-lb-backdrop" data-lb-close="1"></div>
+            <div class="nt-lb-shell">
+              <button type="button" class="nt-lb-close" data-lb-close="1" aria-label="Close gallery">✕</button>
+              <button type="button" class="nt-lb-nav nt-lb-prev" aria-label="Previous photo">‹</button>
+              <figure class="nt-lb-stage">
+                <img class="nt-lb-img" src="" alt="">
+                <figcaption class="nt-lb-meta">
+                  <span class="nt-lb-cap"></span>
+                  <span class="nt-lb-count"></span>
+                </figcaption>
+              </figure>
+              <button type="button" class="nt-lb-nav nt-lb-next" aria-label="Next photo">›</button>
+            </div>
+          `;
+          document.body.appendChild(modal);
+
+          const imgEl = $('.nt-lb-img', modal);
+          const capEl = $('.nt-lb-cap', modal);
+          const cntEl = $('.nt-lb-count', modal);
+          const renderIdx = (i) => {
+            curIdx = ((i % galItems.length) + galItems.length) % galItems.length;
+            const item = galItems[curIdx];
+            if (imgEl) {
+              imgEl.src = item.image || IMG.sailing;
+              imgEl.alt = item.caption || 'Gallery photo';
+            }
+            if (capEl) capEl.textContent = item.caption || '';
+            if (cntEl) cntEl.textContent = `${curIdx + 1} / ${galItems.length}`;
+          };
+          const closeModal = () => {
+            document.removeEventListener('keydown', onKey);
+            modal.remove();
+          };
+          const onKey = (ev) => {
+            if (ev.key === 'Escape') closeModal();
+            else if (ev.key === 'ArrowRight') renderIdx(curIdx + 1);
+            else if (ev.key === 'ArrowLeft') renderIdx(curIdx - 1);
+          };
+          document.addEventListener('keydown', onKey);
+          $$('[data-lb-close]', modal).forEach(b => b.addEventListener('click', closeModal));
+          $('.nt-lb-prev', modal)?.addEventListener('click', () => renderIdx(curIdx - 1));
+          $('.nt-lb-next', modal)?.addEventListener('click', () => renderIdx(curIdx + 1));
+          renderIdx(curIdx);
+        };
+        $$('[data-open-lightbox]', galSec).forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            openLightbox(el.dataset.openLightbox || 0);
+          });
+        });
+      }
+    }
 
     $$('[data-live-sec-hide]').forEach(btn => {
       btn.addEventListener('click', async (e) => {

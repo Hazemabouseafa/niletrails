@@ -55,7 +55,8 @@
       "fontScale": 1.02,
       "radius": 6,
       "preset": "custom"
-    }
+    },
+    "whatsappCtaText": "Send your inquiry"
   },
   "homeConfig": {
     "heroEyebrow": "TRAVEL DEEPER. SAIL SLOWER.",
@@ -895,7 +896,29 @@
           ]
         }
       ],
-      "basePrice": 890
+      "basePrice": 890,
+      "gallery": [
+        {
+          "id": "gal-cruise-1-1",
+          "image": "assets/uploads/1796596792935-caption---2026-12-06t235934-165.jpg",
+          "caption": "Sonesta Star Goddess 5***** Luxury Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-1-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Sonesta Star Goddess 5***** Luxury Cruise — River Panorama"
+        },
+        {
+          "id": "gal-cruise-1-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-cruise-1-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-2",
@@ -1412,7 +1435,29 @@
           ]
         }
       ],
-      "basePrice": 635
+      "basePrice": 635,
+      "gallery": [
+        {
+          "id": "gal-cruise-2-1",
+          "image": "assets/uploads/1796852842832-zahra.avif",
+          "caption": "Oberoi Zahra Nile Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-2-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Oberoi Zahra Nile Cruise — River Panorama"
+        },
+        {
+          "id": "gal-cruise-2-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-cruise-2-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-3",
@@ -1929,7 +1974,29 @@
           ]
         }
       ],
-      "basePrice": 540
+      "basePrice": 540,
+      "gallery": [
+        {
+          "id": "gal-cruise-3-1",
+          "image": "assets/uploads/1796592093565-images-9-.jpeg",
+          "caption": "Movenpick Hamees Nile Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-3-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Movenpick Hamees Nile Cruise — River Panorama"
+        },
+        {
+          "id": "gal-cruise-3-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-cruise-3-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-4",
@@ -2446,7 +2513,24 @@
           ]
         }
       ],
-      "basePrice": 635
+      "basePrice": 635,
+      "gallery": [
+        {
+          "id": "gal-cruise-4-1",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Royal Deluxe Nile Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-4-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-cruise-4-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-5",
@@ -3137,7 +3221,24 @@
           ]
         }
       ],
-      "basePrice": 890
+      "basePrice": 890,
+      "gallery": [
+        {
+          "id": "gal-cruise-5-1",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sonesta St. George 1 — 5***** Ultra Luxury Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-5-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Sonesta St. George 1 — 5***** Ultra Luxury Cruise — River Panorama"
+        },
+        {
+          "id": "gal-cruise-5-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-6",
@@ -3654,7 +3755,24 @@
           ]
         }
       ],
-      "basePrice": 540
+      "basePrice": 540,
+      "gallery": [
+        {
+          "id": "gal-cruise-6-1",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Classic Superior Nile Cruise — Featured View"
+        },
+        {
+          "id": "gal-cruise-6-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-cruise-6-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "cruise-7",
@@ -4161,6 +4279,38 @@
             }
           ]
         }
+      ],
+      "gallery": [
+        {
+          "id": "gal-reg-1",
+          "image": "assets/jaz-elite-regent.jpg",
+          "caption": "JAZ Elite Regent — Sailing on the Nile"
+        },
+        {
+          "id": "gal-reg-2",
+          "image": "assets/jaz-regent-sundeck.jpg",
+          "caption": "Expansive Covered Sundeck & Outdoor Dining"
+        },
+        {
+          "id": "gal-reg-3",
+          "image": "assets/jaz-regent-lounge.jpg",
+          "caption": "Panoramic Main Lounge & Seating"
+        },
+        {
+          "id": "gal-reg-4",
+          "image": "assets/jaz-regent-bar.jpg",
+          "caption": "Cocktail Lounge & Sundeck Bar"
+        },
+        {
+          "id": "gal-reg-5",
+          "image": "assets/jaz-regent-suite.jpg",
+          "caption": "Suite with Private Balcony (38 m²)"
+        },
+        {
+          "id": "gal-reg-6",
+          "image": "assets/jaz-regent-cabin-twin.jpg",
+          "caption": "Panoramic Double Cabin (19 m² · French Balcony)"
+        }
       ]
     },
     {
@@ -4663,6 +4813,38 @@
               "desc": "Check Out."
             }
           ]
+        }
+      ],
+      "gallery": [
+        {
+          "id": "gal-vic-1",
+          "image": "assets/jaz-elite-viceroy.jpg",
+          "caption": "JAZ Elite Viceroy — Boutique Nile Cruise"
+        },
+        {
+          "id": "gal-vic-2",
+          "image": "assets/jaz-viceroy-sundeck.jpg",
+          "caption": "Two-Level Sundeck & River Terrace"
+        },
+        {
+          "id": "gal-vic-3",
+          "image": "assets/jaz-viceroy-lounge.jpg",
+          "caption": "Minimalist Design-Forward Main Lounge"
+        },
+        {
+          "id": "gal-vic-4",
+          "image": "assets/jaz-viceroy-bar.jpg",
+          "caption": "Evening Lounge Bar & Interior Detailing"
+        },
+        {
+          "id": "gal-vic-5",
+          "image": "assets/jaz-viceroy-library.jpg",
+          "caption": "Quiet Reading Corner & Library Lounge"
+        },
+        {
+          "id": "gal-vic-6",
+          "image": "assets/jaz-viceroy-cabin.jpg",
+          "caption": "Panoramic Twin Cabin (19 m² · Sliding Balcony)"
         }
       ]
     }
@@ -5183,7 +5365,29 @@
           ]
         }
       ],
-      "basePrice": 890
+      "basePrice": 890,
+      "gallery": [
+        {
+          "id": "gal-dahabiya-1-1",
+          "image": "assets/uploads/1796854379527-images.jpeg",
+          "caption": "Sonesta Dahabeya Amirat — Featured View"
+        },
+        {
+          "id": "gal-dahabiya-1-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Sonesta Dahabeya Amirat — River Panorama"
+        },
+        {
+          "id": "gal-dahabiya-1-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-dahabiya-1-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "dahabiya-2",
@@ -5700,7 +5904,29 @@
           ]
         }
       ],
-      "basePrice": 635
+      "basePrice": 635,
+      "gallery": [
+        {
+          "id": "gal-dahabiya-2-1",
+          "image": "assets/uploads/1796854713020-luxury-dahabiya-nile-cruise--terquaz.webp",
+          "caption": "Turquoise Dahabiya I Luxury Dahabiya Nile Cruise — Featured View"
+        },
+        {
+          "id": "gal-dahabiya-2-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Turquoise Dahabiya I Luxury Dahabiya Nile Cruise — River Panorama"
+        },
+        {
+          "id": "gal-dahabiya-2-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-dahabiya-2-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "id": "dahabiya-3",
@@ -6217,7 +6443,29 @@
           ]
         }
       ],
-      "basePrice": 1450
+      "basePrice": 1450,
+      "gallery": [
+        {
+          "id": "gal-dahabiya-3-1",
+          "image": "assets/uploads/1796592112821-1_slider_zekrayaat-1-.jpg",
+          "caption": "Merit Dahabiya luxury of adventure — Featured View"
+        },
+        {
+          "id": "gal-dahabiya-3-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Merit Dahabiya luxury of adventure — River Panorama"
+        },
+        {
+          "id": "gal-dahabiya-3-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-dahabiya-3-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     }
   ],
   "sightseeingPlaces": [
@@ -6669,7 +6917,24 @@
       "summary": "A considered introduction to Egypt, weaving the capital, timeless temples and Nile sailing into one meaningful experience.",
       "enabled": true,
       "showOnHome": true,
-      "price": 1450
+      "price": 1450,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Classic Nile Journey — Featured View"
+        },
+        {
+          "id": "gal-v-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Classic Nile Journey — River Panorama"
+        },
+        {
+          "id": "gal-v-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        }
+      ]
     },
     {
       "slug": "the-complete-nile",
@@ -6680,7 +6945,24 @@
       "summary": "A deeper experience of the river and its monumental history, designed around the places that make Egypt unforgettable.",
       "enabled": true,
       "showOnHome": true,
-      "price": 1890
+      "price": 1890,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/nile-cruise.webp",
+          "caption": "The Complete Nile — Featured View"
+        },
+        {
+          "id": "gal-v-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-v-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "slug": "nile-and-desert",
@@ -6691,7 +6973,24 @@
       "summary": "Combine the living rhythm of the Nile with the silence, space and sculptural beauty of the desert.",
       "enabled": true,
       "showOnHome": true,
-      "price": 1680
+      "price": 1680,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Nile & Desert — Featured View"
+        },
+        {
+          "id": "gal-v-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Nile & Desert — River Panorama"
+        },
+        {
+          "id": "gal-v-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        }
+      ]
     },
     {
       "slug": "nile-and-red-sea",
@@ -6702,7 +7001,24 @@
       "summary": "Balance ancient wonders and river days with time to relax beside the Red Sea.",
       "enabled": true,
       "showOnHome": true,
-      "price": 1590
+      "price": 1590,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Nile & Red Sea — Featured View"
+        },
+        {
+          "id": "gal-v-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Nile & Red Sea — River Panorama"
+        },
+        {
+          "id": "gal-v-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "slug": "nile-and-nubia",
@@ -6713,7 +7029,24 @@
       "summary": "Discover a more personal side of southern Egypt through its landscapes, traditions and vibrant communities.",
       "enabled": true,
       "showOnHome": true,
-      "price": 1420
+      "price": 1420,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Nile & Nubia — Featured View"
+        },
+        {
+          "id": "gal-v-2",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Nile & Nubia — River Panorama"
+        },
+        {
+          "id": "gal-v-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     },
     {
       "slug": "grand-egypt-journey",
@@ -6724,7 +7057,24 @@
       "summary": "An inspiring journey connecting ancient Egypt, life on the Nile and the beauty of the coast.",
       "enabled": true,
       "showOnHome": true,
-      "price": 2250
+      "price": 2250,
+      "gallery": [
+        {
+          "id": "gal-v-1",
+          "image": "assets/nile-cruise.webp",
+          "caption": "Grand Egypt Journey — Featured View"
+        },
+        {
+          "id": "gal-v-3",
+          "image": "assets/nile-sailing.webp",
+          "caption": "Sailing Between Luxor & Aswan"
+        },
+        {
+          "id": "gal-v-4",
+          "image": "assets/egypt-temple.webp",
+          "caption": "Guided Ancient Temple Excursions"
+        }
+      ]
     }
   ],
   "destinations": [
